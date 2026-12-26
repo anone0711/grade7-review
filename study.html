@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163f3b">
+  <title>國一期末抽考｜六科複習室</title>
+  <style>
+:root{--bg:#f4f6f3;--surface:#fff;--ink:#1c3230;--muted:#647571;--line:#dde6df;--primary:#18584c;--primary2:#0f453c;--soft:#e9f3ec;--warm:#f7edd9;--danger:#aa453d;--shadow:0 4px 20px #25452c08;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none;line-height:1.65}
+*{box-sizing:border-box}body{margin:0;font-size:15px}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:var(--primary);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #37a184;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.055em;line-height:1.25;font-weight:800}h2{font-size:23px;letter-spacing:-.04em;line-height:1.4}h3{font-size:17px;line-height:1.5}p{line-height:1.75}.muted{color:var(--muted)}.small{font-size:13px}.layout{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.sidebar{background:#183b35;color:#e6eee8;position:sticky;top:0;height:100vh;padding:30px 17px 16px;display:flex;flex-direction:column;gap:28px;overflow:auto}.brand{display:flex;align-items:center;gap:12px;color:white;padding:0 8px}.brand-mark{width:45px;height:45px;border-radius:13px;background:#e4efb7;color:#173e35;display:grid;place-content:center;position:relative;font-size:28px;font-weight:900;font-family:Georgia,serif;line-height:1}.brand-mark span{position:absolute;bottom:7px;right:8px;font-size:18px;color:#f18e67}.brand strong{font-size:17px;letter-spacing:.03em;display:block}.brand small{font-size:11px;color:#bccec3;display:block}.sidebar nav{display:grid;gap:6px}.sidebar nav a,.settings-link{display:flex;align-items:center;gap:13px;padding:12px 14px;font-size:14px;border-radius:9px;color:#c6d7cd;white-space:nowrap}.nav-icon{font-family:Arial,sans-serif;width:22px;text-align:center;font-size:21px;line-height:1;color:#a7c0ad}.sidebar nav a:hover,.settings-link:hover{background:#ffffff13;color:white}.sidebar nav a.active{background:#e3edcb;color:#214b3c;font-weight:800}.sidebar nav a.active .nav-icon{color:#245343}.side-bottom{margin-top:auto;display:grid;gap:10px}.side-bottom p{font-size:11px;color:#94afa2;padding-left:12px}.side-progress{border:1px solid #ffffff25;border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;color:#c6d7cd}.side-progress strong{color:#ecf6de}.mini-track,.progress-track{height:6px;background:#c7d6ca;border-radius:999px;overflow:hidden}.side-progress .mini-track{grid-column:1/-1;background:#ffffff22}.mini-track div,.progress-track div{height:100%;background:#b9de91;transition:width .25s;border-radius:999px;width:0}.progress-track div{background:var(--bar,var(--primary))}.settings-link{font-size:13px}.topbar{height:79px;border-bottom:1px solid #dde5dc;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,52px);color:#52665e;font-size:13px;gap:10px}.topbar>div{display:flex;gap:10px;align-items:center}.status-dot{width:8px;height:8px;background:#78a66e;border-radius:50%;box-shadow:0 0 0 4px #dfeadf}.text-button{border:0;background:transparent;color:var(--primary);font-weight:700;padding:8px}.text-button span{margin-left:5px}main{min-width:0;max-width:100%;display:flex;flex-direction:column}#app{padding:30px clamp(18px,3vw,52px) 40px;max-width:1460px;width:100%;margin:auto;flex:1;outline:none}footer{padding:15px clamp(18px,3vw,52px) 22px;border-top:1px solid var(--line);color:#7d8983;font-size:11px;display:flex;justify-content:space-between;gap:12px}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.page-heading .muted{margin-top:8px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.07em;color:var(--primary);margin-bottom:8px;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.55fr 1fr;background:#dbe9d8;border:1px solid #c9dec6;border-radius:22px;overflow:hidden;min-height:236px;margin-bottom:24px}.hero-copy{padding:28px clamp(22px,3vw,39px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}.hero-copy h1{font-size:clamp(29px,4vw,47px)}.hero-copy p{max-width:540px;color:#486354}.hero-meta{background:#234e41;color:#edf4e8;padding:26px;display:flex;align-items:center;justify-content:center;gap:21px;flex-direction:column;text-align:center}.count-ring{display:grid;place-items:center;position:relative;width:118px;height:118px;background:conic-gradient(#cbe99c var(--ring,70%),#ffffff22 0);border-radius:50%}.count-ring:before{position:absolute;content:"";inset:9px;border-radius:50%;background:#234e41}.ring-content{z-index:1;display:grid;line-height:1.2;gap:3px}.ring-content b{font-size:53px;font-family:Arial,sans-serif;letter-spacing:-.08em}.ring-content small{font-size:12px;color:#c6dec9}.hero-date{font-size:14px;color:#d6e7d4}.hero-meta .mini{font-size:12px;color:#b6cebf}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 13px}.section-head h2{font-size:23px}.section-head a,.section-head button{font-size:13px;color:var(--primary);font-weight:800}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:10px;padding:10px 18px;font-weight:750;line-height:1.4;min-height:44px;white-space:normal;text-align:center}.btn:hover{background:var(--primary2);border-color:var(--primary2)}.btn.secondary{background:var(--surface);color:var(--primary);border-color:#cbd9ce}.btn.secondary:hover{background:var(--soft);border-color:#9ab9a4}.btn.quiet{background:transparent;color:var(--primary);border-color:transparent}.btn.small{min-height:34px;padding:6px 12px;font-size:13px}.btn:disabled{opacity:.45;cursor:default}.btn.warning{background:#ad7333;border-color:#ad7333}.btn.danger{background:#9b473e;border-color:#9b473e}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:20px}.card h3{margin-bottom:4px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}.metric{padding:16px 19px}.metric-label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}.metric-value{display:block;font-size:29px;line-height:1.2;font-weight:820;letter-spacing:-.06em;color:var(--ink)}.metric-value small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:4px}.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.subject-card{color:var(--ink);display:block;position:relative;overflow:hidden;transition:transform .15s,border-color .15s;min-height:154px;padding:17px 18px 15px}.subject-card:hover{transform:translateY(-2px);border-color:var(--subject)}.subject-card .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.subject-icon{background:color-mix(in srgb,var(--subject) 13%,white);color:var(--subject);display:grid;place-items:center;width:43px;height:43px;border-radius:10px;font-size:21px;font-weight:800}.subject-card h3{font-size:18px;margin:0 0 4px}.subject-card p{font-size:12px;color:var(--muted);min-height:37px}.subject-card .progress-track{margin:8px 0 5px}.side-arrow{font-size:18px;color:var(--subject)}.subject-status{font-size:11px;color:var(--muted);display:flex;justify-content:space-between}.columns{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:17px}.task-list{display:grid;gap:10px}.task-row{display:grid;grid-template-columns:24px 1fr auto;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.task-row:last-child{border:0}.task-row input{width:18px;height:18px;accent-color:var(--primary)}.task-row.done .task-title{text-decoration:line-through;color:#6d8271}.task-title{font-size:15px;font-weight:700;display:block}.task-meta{font-size:12px;color:var(--muted)}.task-time{font-weight:750;color:var(--primary);font-size:13px;white-space:nowrap}.tag{display:inline-flex;gap:5px;align-items:center;padding:4px 9px;border-radius:50px;font-size:11px;font-weight:750;background:var(--soft);color:var(--primary);line-height:1.55}.tag.warn{background:#fcf0d9;color:#976221}.tag.red{background:#fce9e6;color:#a34c43}.tag.neutral{background:#f1f3ef;color:#62736a}.callout{border:1px solid #d8e7d7;background:#edf4e9;color:#365b47;border-radius:11px;padding:14px 16px;font-size:14px}.callout strong{color:#204d3d}.empty{padding:36px 20px;text-align:center;border:1px dashed #cad9ce;border-radius:13px;color:var(--muted)}.calendar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.day{background:white;border:1px solid var(--line);text-align:left;border-radius:13px;padding:14px;color:var(--ink);display:grid;gap:8px;min-height:118px}.day:hover,.day.active{border-color:var(--primary)}.day.active{box-shadow:inset 0 0 0 1px var(--primary);background:#f1f8ef}.day.holiday{background:#fffaf0}.day.holiday.active{background:#fff1d1}.day strong{font-size:23px;line-height:1.2;letter-spacing:-.05em}.day .day-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.day span{font-size:12px;color:var(--muted)}.day .tag{font-size:10px;padding:2px 6px}.detail-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.detail-head p{font-size:13px;color:var(--muted)}.filterbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:18px}.chip{border:1px solid #ccd9ce;border-radius:30px;background:white;color:#52665d;padding:7px 14px;font-size:13px;min-height:36px;font-weight:650}.chip.active{background:#204f43;color:white;border-color:#204f43}.chip:hover{border-color:#204f43}.searchrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.searchrow input{flex:1;min-width:160px}.field{display:grid;gap:6px}.field label{font-weight:700;font-size:13px}.input,select,textarea,input[type=date],input[type=number],input[type=search]{border:1px solid #cbd8cf;background:#fff;border-radius:9px;color:var(--ink);padding:10px 12px;min-height:43px;max-width:100%;width:100%}select{cursor:pointer}textarea{resize:vertical;min-height:122px;line-height:1.65}.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.unit-card{display:grid;gap:8px;min-height:170px;align-content:start}.unit-card h3{font-size:19px}.unit-card p{font-size:14px;color:var(--muted)}.unit-card .tag{justify-self:start}.unit-card .actions{margin-top:5px}.unit-label{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--subject,var(--primary))}.unit-label:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.unit-content{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:17px}.unit-content .section{margin-bottom:17px}.unit-content .section:last-child{margin-bottom:0}.source-line{font-size:12px;color:var(--muted);word-break:break-word;margin-top:12px}.source-line a{text-decoration:underline;text-underline-offset:3px}.notes-list{padding-left:22px;margin:12px 0 0;display:grid;gap:10px}.notes-list li::marker{color:var(--primary)}.notes-list li{padding-left:4px}.terms{display:grid;gap:0;margin-top:12px}.term-row{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(70px,.8fr) minmax(0,1.4fr);gap:12px;align-items:start}.term-row:last-child{border-bottom:0}.term-row strong{color:#276b59;font-size:14px}.term-row span{color:#364840;font-size:14px}.memo{background:#fbf6e9;border-color:#eadfc3}.memo .notes-list{font-size:14px}.memo h2{color:#80612c}.memo .mini-tip{font-size:12px;font-weight:700;color:#9b7338}.example{border-bottom:1px solid var(--line);padding:12px 0}.example:first-of-type{padding-top:5px}.example:last-child{border-bottom:0;padding-bottom:0}details summary{cursor:pointer;font-weight:700;color:var(--ink);line-height:1.6}details[open] summary{color:var(--primary)}.example .answer{margin-top:10px;background:var(--soft);border-radius:8px;padding:12px;font-size:14px}.check-list{list-style:none;margin:10px 0 13px;padding:0;display:grid;gap:8px}.check-list li{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px}.check-list li span{color:var(--primary);font-weight:800;margin-right:6px}.chart{display:grid;gap:12px;margin-top:16px}.chart-row{display:grid;grid-template-columns:72px 1fr 55px;gap:10px;align-items:center;font-size:14px}.chart-line{height:9px;border-radius:99px;background:#e5ebe5;overflow:hidden}.chart-line span{display:block;height:100%;background:var(--subject,var(--primary));border-radius:99px}.quiz-options{display:grid;gap:9px;margin-top:16px}.option{border:1px solid #d7e0d8;background:#fff;border-radius:10px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;text-align:left;color:var(--ink);line-height:1.55}.option.selected{background:#e6f2e8;border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}.option:hover{border-color:#608f77}.option-letter{width:26px;height:26px;flex:0 0 26px;background:#edf1ed;color:#3d5448;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800}.option.selected .option-letter{background:var(--primary);color:white}.question-card{padding:24px 26px;margin-bottom:12px}.question-card h2{font-size:23px;margin:13px 0}.quiz-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,1fr);gap:17px;align-items:start}.q-numbers{display:grid;grid-template-columns:repeat(5,minmax(25px,1fr));gap:7px;margin-top:12px}.q-number{border:1px solid var(--line);background:white;aspect-ratio:1.1;border-radius:6px;color:var(--muted);min-height:30px;font-weight:750;padding:4px}.q-number.answered{background:#e3f0e3;color:var(--primary)}.q-number.active{background:var(--primary);color:#fff;border-color:var(--primary)}.answer-field{margin:18px 0 0}.exam-config{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choice-card{display:block;border:1px solid var(--line);background:white;color:var(--ink);border-radius:13px;padding:17px;text-align:left}.choice-card:hover,.choice-card.active{border-color:var(--primary)}.choice-card.active{background:#edf6ed;box-shadow:inset 0 0 0 1px var(--primary)}.choice-card strong{display:block;font-size:17px;margin-bottom:5px}.choice-card small{color:var(--muted);line-height:1.6}.score-big{font-size:64px;line-height:1;letter-spacing:-.08em;font-weight:850;color:var(--primary);margin:13px 0}.result-list{display:grid;gap:10px}.result-item{padding:17px}.result-item .result-head{display:flex;align-items:center;gap:8px;justify-content:space-between}.result-item h3{margin:9px 0}.result-item .answer-box{background:#f3f6f1;padding:11px 13px;border-radius:9px;margin-top:10px;font-size:14px}.result-item .self-grade{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}.self-grade button.active{background:#dbeedb;border-color:#739c75}.flash-wrap{max-width:720px;margin:0 auto;display:grid;gap:16px}.flashcard{width:100%;min-height:300px;border:1px solid #ceded0;background:#fff;border-radius:22px;box-shadow:0 10px 35px #244b4310;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:36px;gap:18px;color:var(--ink);position:relative}.flashcard.flipped{background:#e6f2e6;border-color:#b6d1b9}.flashcard .flashface{color:var(--primary);font-size:12px;letter-spacing:.12em;font-weight:780;position:absolute;top:19px;left:24px}.flashcard .flashtext{font-size:clamp(22px,4vw,33px);font-weight:770;line-height:1.55;letter-spacing:-.04em}.flashcard .flash-hint{font-size:12px;color:var(--muted);position:absolute;bottom:20px}.rating{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.rating .btn{min-height:55px;display:flex;flex-direction:column;text-align:center;gap:1px}.rating small{font-size:11px;font-weight:500}.rating .hard{background:#fff2ed;color:#a45640;border-color:#edc7b9}.rating .medium{background:#fff9e9;color:#886323;border-color:#e6d3a6}.rating .easy{background:#e7f6e6;color:#286847;border-color:#b0d4ae}.split-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.teach-topic{background:#eaf2e9;padding:17px;margin:18px 0;border-radius:12px;border:1px solid #d8e8d9}.teach-topic h2{margin-bottom:4px}.eval-grid{display:grid;gap:8px;margin-top:10px}.rubric-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.rubric-row:last-child{border:0}.feedback{margin-top:18px}.feedback h3{margin:14px 0 4px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.checkbox-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.checkbox-grid label{padding:10px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:7px}.checkbox-grid input{accent-color:var(--primary);width:17px;height:17px}.profile-table{width:100%;border-collapse:collapse}.profile-table th,.profile-table td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;font-size:13px;vertical-align:top}.profile-table th{color:var(--muted);white-space:nowrap}.profile-table tr:last-child td{border:0}.profile-table td strong{font-size:14px}.history-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.history-row:last-child{border-bottom:0}.history-row p{font-size:12px;color:var(--muted)}.progress-bar-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin:8px 0}.notice{color:#795524;background:#fff8e7;border:1px solid #ead8aa;border-radius:9px;padding:13px;font-size:13px}.memo-print{display:none}#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,16px);background:#173f35;color:#fff;box-shadow:0 8px 20px #23483930;border-radius:10px;padding:11px 17px;opacity:0;visibility:hidden;transition:.15s;z-index:50;max-width:90vw;font-size:14px}#toast.show{visibility:visible;opacity:1;transform:translate(-50%,0)}
+@media(min-width:1450px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-meta{flex-direction:row;text-align:left}.hero-meta .count-ring{flex:none}}
+@media(max-width:1000px){.layout{grid-template-columns:194px 1fr}.sidebar{padding:22px 12px}.sidebar nav a{padding:11px 9px;gap:9px}.brand{padding:0 2px;gap:8px}.brand-mark{width:39px;height:39px}.brand strong{font-size:15px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.columns,.unit-content{grid-template-columns:1fr}.quiz-layout{grid-template-columns:1fr}.q-numbers{grid-template-columns:repeat(10,minmax(22px,1fr))}.hero{grid-template-columns:1.4fr 1fr}.hero-meta{padding:18px}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.layout{display:block}.sidebar{position:sticky;z-index:10;height:auto;padding:10px 12px 0;gap:8px;overflow:visible}.brand{padding:0 1px;gap:9px}.brand-mark{width:33px;height:33px;font-size:23px}.brand-mark span{bottom:5px;right:5px;font-size:15px}.brand strong{font-size:14px}.brand small{font-size:9px}.sidebar nav{display:flex;overflow-x:auto;scrollbar-width:thin;gap:5px;padding-bottom:9px}.sidebar nav a{padding:7px 10px;gap:5px;font-size:12px;flex:none;border-radius:7px}.sidebar nav .nav-icon{font-size:16px;width:13px}.side-bottom{display:none}.topbar{height:49px;padding:0 14px;font-size:11px}.topbar .text-button{font-size:11px}.status-dot{width:6px;height:6px}.page-heading{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:17px}#app{padding:19px 14px 34px}.hero{grid-template-columns:1fr;border-radius:15px}.hero-copy{padding:23px 18px}.hero-copy h1{font-size:32px}.hero-meta{flex-direction:row;min-height:112px;padding:15px;gap:18px;text-align:left;justify-content:flex-start}.count-ring{width:82px;height:82px;flex:none}.count-ring:before{inset:7px}.ring-content b{font-size:37px}.ring-content small{font-size:10px}.hero-date{font-size:13px}.metric-grid{gap:9px}.metric{padding:12px}.metric-value{font-size:25px}.section-head{margin-top:24px}.section-head h2{font-size:20px}.subject-grid{gap:9px}.subject-card{padding:13px;min-height:145px}.subject-card p{font-size:11px;min-height:42px}.subject-icon{width:34px;height:34px;font-size:18px}.unit-grid,.field-grid{grid-template-columns:1fr}.card,.panel{padding:16px}.question-card{padding:17px}.question-card h2{font-size:20px}.q-numbers{grid-template-columns:repeat(8,minmax(20px,1fr))}.exam-config{grid-template-columns:1fr}.checkbox-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-grid{gap:8px}.day{padding:11px;min-height:103px}.day strong{font-size:21px}.day-top{flex-wrap:wrap}.rating{gap:6px}.rating .btn{font-size:13px;padding:8px 6px}.flashcard{min-height:290px;padding:28px 16px}.split-controls{grid-template-columns:1fr}.field-grid textarea{min-height:100px}.profile-table th,.profile-table td{padding:8px 4px;font-size:12px}.profile-table td strong{font-size:13px}.chart-row{grid-template-columns:65px 1fr 53px;gap:7px}.unit-content{gap:12px}.task-row{grid-template-columns:22px 1fr auto;gap:8px}.task-row .task-title{font-size:13px}.task-time{font-size:12px}footer{font-size:10px;flex-wrap:wrap}.section-head .btn{font-size:12px}.btn{min-height:42px;padding:9px 13px}.task-row .btn{min-height:32px}.hero-copy p{font-size:14px}.source-line{font-size:11px}}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.flow-node{border:1px solid #c4d9ca;background:#eef5ed;color:#235747;border-radius:8px;padding:8px 12px;font-weight:680;font-size:13px}.flow-arrow{color:#6b9682;font-size:17px;font-weight:800}.compare-scroll{overflow-x:auto}.contour-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}.contour-example{border-radius:11px;background:#f0f5ee;padding:14px;text-align:center;font-size:13px}.contours{height:125px;position:relative;margin-bottom:8px}.contours span{position:absolute;left:calc(var(--i) * 12% + 5%);right:calc(var(--i) * 12% + 5%);top:calc(var(--i) * 12px + 8px);bottom:calc(var(--i) * 12px + 8px);border:2px solid #53836c;border-radius:50%;text-align:center;font-size:9px;color:#36725a;line-height:11px}.contours.dense span{left:calc(var(--i) * 4% + 15%);right:calc(var(--i) * 4% + 15%);top:calc(var(--i) * 5px + 20px);bottom:calc(var(--i) * 5px + 20px)}
+@media print{body{background:white;color:#000}.sidebar,.topbar,footer,#toast,.no-print{display:none!important}.layout,main,#app{display:block!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important}.memo-print{display:block!important;font-size:11pt;line-height:1.65}.memo-print h1{font-size:24pt}.memo-print .terms{font-size:10pt}.memo-print .term-row{padding:4px 0}.memo-print .notes-list{gap:5px}.print-hidden{display:none!important}@page{margin:15mm;size:A4}}
+.task-row.correct {
+  padding: 12px 10px;
+  border: 0;
+  background: #f0f7ed;
+  border-radius: 10px;
+}
+.task-row.correct .task-title a { color: #286746; }
+.task-row.break { padding: 8px 0; color: var(--muted); }
+.task-row.break .task-title { font-size: 13px; }
+.task-row > div { min-width: 0; }
+.paper-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.paper-links .paper-link {
+  display: inline-block;
+  border: 1px solid #c9ded5;
+  background: #fff;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.task-title .paper-link:hover { text-decoration: underline; }
+.task-title .paper-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.color-practice {
+  width: 100%;
+  height: 82vh;
+  min-height: 440px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: block;
+}
+
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="複習室首頁"><span class="brand-mark">R<span>.</span></span><div><strong>六科複習室</strong><small>國一 · 期末抽考</small></div></a>
+      <nav id="nav" aria-label="主選單">
+        <a href="#home" data-page="home"><span class="nav-icon">⌂</span>學習首頁</a>
+        <a href="#plan" data-page="plan"><span class="nav-icon">▤</span>學習日曆</a>
+        <a href="#chapters" data-page="chapters"><span class="nav-icon">▧</span>章節講義</a>
+        <a href="#exam" data-page="exam"><span class="nav-icon">✓</span>診斷與模考</a>
+        <a href="#cards" data-page="cards"><span class="nav-icon">◇</span>記憶閃卡</a>
+        <a href="#teach" data-page="teach"><span class="nav-icon">◎</span>從頭講解</a>
+        <a href="#review" data-page="review"><span class="nav-icon">↻</span>錯題與紀錄</a>
+      </nav>
+      <div class="side-bottom"><div class="side-progress"><span>章節複習進度</span><strong id="sidebarPercent">0%</strong><div class="mini-track"><div id="sidebarBar"></div></div></div><a class="settings-link" href="#settings"><span>⚙</span>讀書設定</a><p>作答進度自動儲存</p></div>
+    </aside>
+    <main>
+      <header class="topbar"><div><span class="status-dot"></span><span id="headerDate">期末抽考</span></div><button class="text-button" data-go="settings">調整計畫 <span>↗</span></button></header>
+      <div id="app" tabindex="-1" aria-live="off"></div>
+      <footer>國一上 · 115 學年度教材整理 <span>依通知範圍與本機 PDF 編製</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+<script src="progress.js"></script>
+<script>
+const SUBJECTS = [
+  {id:'ch',name:'國文',symbol:'文',color:'#DD7856',scope:'L7、L8、年齡代稱、段考作文',weight:4},
+  {id:'ma',name:'數學',symbol:'∑',color:'#6668B4',scope:'2-4～3-2',weight:4},
+  {id:'bi',name:'生物',symbol:'生',color:'#25896C',scope:'4-4～5-4（含 Ch.4 實驗）',weight:6},
+  {id:'hi',name:'歷史',symbol:'史',color:'#AF7F3B',scope:'p.134～145',weight:3},
+  {id:'ge',name:'地理',symbol:'地',color:'#3E80B2',scope:'L3～L5',weight:5},
+  {id:'ci',name:'公民',symbol:'公',color:'#A26893',scope:'L5',weight:3}
+];
+const Q = (prompt,answer,wrong,explain) => ({type:'mc',prompt,answer,options:[answer,...wrong],explain});
+const S = (prompt,answer,criteria,explain=answer) => ({type:'short',prompt,answer,criteria,explain});
+const T = (prompt,model,criteria,follow,confusions=[]) => ({prompt,model,criteria,follow,confusions});
+const UNITS = [];
+function unit(id,subject,code,title,source,pages,summary,connection,notes,terms,examples,questions,teach){
+  UNITS.push({id,subject,code,title,source,pages,summary,connection,notes,terms,examples,questions,teach});
+}
+const SRC = {
+  ch7:'09_115(1)國中國文1上課本_L07_兒時記趣.pdf',ch8:'10_115(1)國中國文1上課本_L08_紙船印象.pdf',
+  ma24:'09_115國中數學1上課本_2-4_指數律(學).pdf',ma31:'11_115國中數學1上課本_3-1_代數式的化簡(學).pdf',ma32:'12_115國中數學1上課本_3-2_一元一次方程式(學).pdf',
+  bi4:'05-115國中自然1上課本-CH4(114f760794).pdf',bi5:'06-115國中自然1上課本-CH5(114f760795).pdf',
+  hi4:'04-115國中社會1上歷史-L04-清帝國統治政策的變遷-課本-PDF-學用(115f316786).pdf',hi5:'05-115國中社會1上歷史-L05-清帝國時期農商業的發展-課本-PDF-學用(115f316787).pdf',
+  ge3:'03-115國中社會1上地理-L03-地形-課本-PDF-學用(115f316159).pdf',ge4:'04-115國中社會1上地理-L04-海岸與島嶼-課本-PDF-學用(115f316160).pdf',ge5:'05-115國中社會1上地理-L05-天氣與氣候-課本-PDF-學用(115f316161).pdf',
+  ci5:'05-115國中社會1上公民-L05-學生權利與校園生活-課本-PDF-學用(115f317185).pdf'
+};
+unit('ch7','ch','L7','兒時記趣',SRC.ch7,'p.110–121',
+ '沈復《浮生六記》選文。童年的沈復透過細心觀察與豐富想像，把蚊蟲、草木與土礫變成一個有趣的小世界，體會物外之趣。',
+ '接續前面課文對生活中人事物的觀察，本課進一步把真實景象轉為想像的世界，並練習閱讀文言文。',
+ ['總說：第一段說明物外之趣源於明察秋毫、細察紋理；二至四段分述三件童年趣事。','蚊子→群鶴／白鶴在青雲中飛舞；叢草→林、蟲蟻→獸、土礫凸者→丘、凹者→壑。','兩蟲相鬥正有趣，癩蝦蟆忽然吞蟲；由興味轉為驚嚇，最後捉住、鞭打並驅趕牠。','文言虛詞要看上下文。為之：因為這件事；盡為所吞：被吞；以……為……：把……當作……。','修辭：夏蚊成雷、拔山倒樹為誇飾；群鶴舞空、青雲白鶴是譬喻與想像。'],
+ [['物外之趣','事物本身以外的樂趣。'],['明察秋毫','能看清極微小的東西。'],['私擬','私自比擬。'],['昂首','抬頭。'],['項為之強','脖子因而僵硬，強讀 ㄐㄧㄤˋ。'],['素帳','白色蚊帳。'],['怡然','高興的樣子。'],['神遊','在想像中遊歷。'],['壑','山谷，讀 ㄏㄨㄛˋ。'],['龐然','巨大的樣子。'],['蓋','原來是，依文意判斷。'],['誇飾','刻意誇大或縮小以突出感受。']],
+ [['「以叢草為林」如何翻譯？','把一叢叢的草想像成樹林。以 A 為 B＝把 A 當作 B。'],['為什麼癩蝦蟆像能拔山倒樹？','孩子蹲下出神，將小景物放大；運用誇飾呈現突如其來的巨大感。'],['「怡然稱快」與「呀然驚恐」有何不同？','前者寫欣喜，後者寫吃驚、害怕，反映情緒隨事件改變。']],
+ [Q('本文全文中心是什麼？','物外之趣',['研究昆蟲生態','指責蛤蟆殘暴','描寫夏天炎熱'],'由總說到三件趣事，皆以物外之趣為核心。'),Q('哪一組是真實物體與想像正確配對？','凹陷的土礫－山谷',['蚊子－猛獸','叢草－白鶴','蟲蟻－青雲'],'凹者為壑，凸者為丘。'),Q('「項為之強」的「強」意思為何？','僵硬',['強壯','勉強','強迫'],'長時間昂首觀蚊導致脖子僵硬。'),S('用自己的話解釋物外之趣如何產生。','細心觀察微小事物，發揮想像力，把平凡事物看成別的景物，獲得額外樂趣。',['觀察|細察','想像|聯想','樂趣|趣味']),S('說出文章第三段的兩個物象轉換。','叢草→樹林，蟲蟻→野獸；也可答土礫凸→丘、凹→壑。',['叢草|草','林|樹林','蟲蟻|蟲','獸|野獸'])],
+ T('向同學解釋：什麼是物外之趣？用文章中的一個例子證明。','沈復細心觀察蚊群，再把蚊子想像成飛舞的白鶴，從平常的小物獲得額外樂趣。',['觀察|細察','想像|比擬|聯想','蚊|蟲|叢草|蛤蟆|土礫','鶴|獸|丘|壑|山','樂趣|趣味|物外之趣'],'如果只看到蚊子本身，還能說是物外之趣嗎？為什麼？',['只靠想像','真的是白鶴']));
+
+unit('ch8','ch','L8','紙船印象',SRC.ch8,'p.122–133',
+ '洪醒夫回憶童年雨天放紙船的快樂，長大才明白母親即使擔憂農作物受損，仍用粗糙的手摺出精緻紙船。紙船成為母愛的象徵，作者期許把愛傳給下一代。',
+ '與〈兒時記趣〉同樣回憶兒時樂趣。本課由童年遊戲推進到親情體會，學習記敘中融入抒情。',
+ ['首段分類人生的記憶，童年瑣事平時不起眼，想起時卻歷歷如繪；第二段帶出紙船。','第三段描寫農村屋簷下的水道與紙船競遊，速度、形態多彩，表現童年快樂。','第四段是全文轉折：紙船出自母親的巧手；雨水可能傷害莊稼，母親仍平心和氣摺船。','末段與開頭呼應。作者年過而立，期許摺堅固、能經風雨的船給子女，意指給予照顧與支持。','排比以結構相似的語句並列；譬喻把記憶比作煙、烙印、風、花草等；以物寄情。'],
+ [['倏忽','很快、短暫，倏讀 ㄕㄨˋ。'],['歷歷如繪','清晰地像畫面呈現眼前。'],['眷戀','懷念、留戀。'],['甫','剛剛，讀 ㄈㄨˇ。'],['比肩','並列，肩並肩。'],['儼然','莊重的樣子。'],['蔚為壯觀','匯聚成盛大的景觀。'],['排比','連續使用結構相似、性質相同的語句。'],['繭','手腳因摩擦生出的硬皮。'],['紙船','童年回憶及母愛的象徵。']],
+ [['分析母親手有厚繭卻能摺精美船的作用。','粗糙的手顯示勞苦，精美的船顯示母親投注心力，對比突顯親情。'],['「船能經得住風雨」有何象徵？','希望自己的照顧能幫子女面對未來的困難，延續母愛。'],['請仿造排比一句。','有的紙船急流勇進，有的紙船悠然前行，有的紙船原地打轉。三句結構一致。']],
+ [Q('全文從回憶轉入體悟母愛的關鍵為何？','想到紙船由辛勞的母親摺成',['雨水停止','船變得較多','與同伴比賽輸了'],'第四段將遊戲回憶連結母親心意。'),Q('記憶像「熱鐵烙膚」主要表示什麼？','印象深刻',['讓人受寒','記憶短暫','物品堅固'],'烙印不易消失，借以形容深刻記憶。'),Q('一連串「或……或……或……」描寫船的航行，主要修辭是？','排比',['轉品','設問','借代'],'相似結構依次排列，呈現多種情況。'),S('紙船為何不只是玩具？','紙船承載母親即使擔憂農務仍願給孩子快樂的愛，象徵母親的關懷。',['母|媽媽','愛|關懷|心意','快樂|摺|農']),S('結尾作者期許自己做什麼？','像母親一樣關愛子女，讓他們擁有面對風雨的力量。',['子女|孩子','愛|關懷|照顧','風雨|困難|堅強'])],
+ T('紙船為什麼能代表母愛？從童年與成年兩個時間點解釋。','小時候雨天放紙船很快樂；母親雖擔心農作物，仍摺船給孩子。成年後理解母親的用心，並想把同樣的愛傳給自己的子女。',['童年|小時候','紙船|摺船','農|莊稼|雨|擔心','母愛|關懷|心意','成年|長大|子女|下一代'],'母親擔心的事和她摺紙船的舉動，有什麼對照？'));
+
+unit('chage','ch','L8 補充','年齡代稱',SRC.ch8,'p.131（另附常見延伸稱謂）',
+ '課本由《論語》「而立」延伸：常用詞語可指代年齡。讀題先判斷男女及語境，再配對數字。',
+ '〈紙船印象〉末段的「年過而立」指出作者已過三十歲，與童年形成時間對照。',
+ ['《論語》順序：15 志學、30 而立、40 不惑、50 知命／知天命、60 耳順、70 從心。','課本 p.131：古稀70、花甲60、強仕（男）40、弱冠（男）20、及笄（女）15、始齔約7～8歲（傳統常指女7、男8）。','常見延伸：襁褓嬰兒、周晬一週歲、總角童年、豆蔻女子13～14歲、半百50、耄耋約80～90、期頤100。','辨別 20 弱冠與 30 而立；60 花甲、耳順；70 古稀、從心。'],
+ [['志學／及笄','志學15歲；及笄為女子15歲。'],['弱冠','男子20歲。'],['而立','30歲。'],['不惑／強仕','40歲，強仕指男子。'],['知命','50歲。'],['耳順／花甲','60歲。'],['從心／古稀','70歲。'],['始齔','換乳齒，約7～8歲。'],['期頤','100歲。'],['豆蔻','女子13～14歲。'],['耄耋','高齡，約80～90歲。']],
+ [['祖父過花甲生日，年齡？','60歲。同義代稱耳順。'],['小華說自己「年過而立」，至少約幾歲？','已過30歲。'],['成熟男子滿20歲，適用哪個稱謂？','弱冠；及笄用於女子15歲。']],
+ [Q('「四十而不惑」中的不惑是幾歲？','40',['30','50','60'],'四十不惑。'),Q('60歲適合下列何種稱謂？','花甲',['古稀','弱冠','豆蔻'],'六十花甲、耳順。'),Q('下列何者為女子15歲的代稱？','及笄',['強仕','弱冠','始齔'],'女子15歲及笄。'),S('依序寫出 30、50、70 歲各一個稱謂。','而立、知命、古稀（從心亦可）。',['而立','知命|知天命','古稀|從心']),S('強仕和弱冠分別為男子幾歲？','強仕40歲，弱冠20歲。',['40|四十','20|二十'])],
+ T('請由十五歲到七十歲，念出《論語》六個年齡代稱與數字。','十五志學、三十而立、四十不惑、五十知命、六十耳順、七十從心。',['志學','而立','不惑','知命|知天命','耳順','從心'],'若別人過古稀壽辰，和哪個《論語》代稱同歲？'));
+
+unit('chwrite','ch','段考','作文練習',SRC.ch8,'L7–L8 寫作技巧延伸，作文題目自訂練習',
+ '讀懂題目後，選一段真實的生活經驗，以具體場景與動作呈現情感，最後回扣題旨。從〈兒時記趣〉練想像，從〈紙船印象〉練由物寄情。',
+ '延伸兩課寫作技巧，將誇飾、譬喻、排比用在自己的經驗中。',
+ ['審題：圈主題詞和限制，例如「一次讓我成長的經驗」重點是改變。','起：交代人物與場景；承：描述事件；轉：寫遇到的困難、反思；合：回扣主旨。','細節用五感與動作呈現。例如寫關懷，可描寫一個動作、語句或表情。','一段集中一件事，段落有轉折。最後留時間檢查離題、錯別字、標點及重複。','自評滿分6級：題意與內容2、組織2、遣詞造句與標點2。每項0–2分。'],
+ [['審題','確認題旨、限制及寫作要求。'],['立意','想讓讀者知道的中心思想。'],['取材','選擇最能支持中心思想的事件。'],['起承轉合','開頭、發展、轉折、結尾。'],['細節描寫','以感官、動作、語言呈現場景。'],['以物寄情','透過物件承載感情與記憶。']],
+ [['題目「藏在生活裡的溫暖」，如何立意？','選生病時家人照顧的事，寫出從忽略到珍惜。'],['改善「媽媽很辛苦」。','每天清晨，媽媽一手拿著鍋鏟，一手把早餐裝好，催我趕快出門。具體描寫。'],['題目「我的小小發現」，結尾如何回扣？','回到仔細觀察的重要性：以前我匆匆走過，現在才知道平凡角落也藏著驚喜。']],
+ [Q('作文第一件應做的事？','審題、確認題旨',['先背名言','先寫結尾','堆疊修辭'],'先確認題意再取材。'),Q('下列哪句最能用具體描寫表現緊張？','手心冒汗，我捏緊講稿走向講臺。',['我很緊張。','我覺得不好。','緊張真可怕。'],'動作與感覺更具體。'),Q('結尾最重要的功能？','回扣題意與感悟',['引進無關新事件','重複題目十次','只寫完即可'],'讓文章有完整主旨。'),S('寫出「一件讓我懂得珍惜的事」的大綱。','開頭交代事件，正文寫具體行動與轉折，最後回扣珍惜的體悟。',['事件|場景|人物','轉折|改變|發現','珍惜|體悟|感悟']),S('把「天氣很熱」改寫成有感官或譬喻的句子。','例：烈日像火球，汗沿著額頭滴下來。（答案開放）',['像|彷彿|如同|汗|燙|炙'])],
+ T('說明你如何用四段完成〈那一次，我懂得了〉。','先審題，敘述真實事件的背景和過程，安排一個使想法改變的轉折，最後回扣自己懂得的道理。',['審題|題意','背景|場景|事件','過程|動作|細節','轉折|改變','回扣|道理|體悟'],'你會選哪個具體動作讓讀者感受到你的轉變？'));
+
+unit('ma24','ma','2-4','指數律',SRC.ma24,'p.147–161；數的乘方、指數律',
+ '把相同的數連乘寫成乘方，運用指數律簡化乘除計算。先確認底數與括號，再決定指數相加、相減或相乘。',
+ '前面學了整數及分數乘除，這裡把重複乘法壓縮成指數形式，也會用到負數奇偶性。',
+ ['aⁿ 是 n 個 a 相乘；負底數要加括號，(−a)² 為正而 −a² 為負（a≠0）。','同底數乘：aᵐ×aⁿ＝aᵐ⁺ⁿ。除：aᵐ÷aⁿ＝aᵐ⁻ⁿ（a≠0，m≥n）。','乘方的乘方：(aᵐ)ⁿ＝aᵐⁿ。指數相乘。','乘積的乘方：(ab)ⁿ＝aⁿbⁿ。分數乘方：(a/b)ⁿ＝aⁿ/bⁿ（b≠0）。','非零數的零次方為1。底數不同的乘積若指數相同，可先合併底數；加法不能直接套用乘法指數律。'],
+ [['底數','重複相乘的數。'],['指數','底數連乘的次數。'],['同底數相乘','指數相加。'],['同底數相除','指數相減（底數非0）。'],['乘方的乘方','指數相乘。'],['分數的乘方','分子與分母分別乘方。'],['零次方','a⁰＝1（a≠0）。'],['負數乘方','括號內負底數，偶次方為正，奇次方為負。']],
+ [['計算 (−2)³ × (−2)⁴。','同底數相乘，(−2)⁷＝−128。'],['化簡 (3²)⁴ ÷ 3⁵。','(3²)⁴＝3⁸，3⁸÷3⁵＝3³＝27。'],['計算 (−2/3)² × (3/2)²。','同指數合併：(−2/3×3/2)²＝(−1)²＝1。']],
+ [Q('2³ × 2⁵＝？','2⁸',['2¹⁵','4⁸','2²'],'同底數相乘，指數相加。'),Q('(−3)² 與 −3² 分別是多少？','9、−9',['−9、−9','9、9','−9、9'],'括號內負號也乘方，外面的負號不乘方。'),Q('(5³)² ÷ 5⁴ 可化簡為？','5²',['5⁵','5⁴','5⁶'],'3×2−4＝2。'),S('計算 (−2/5)³。','−8/125。',['-8/125|−8/125|負125分之8|負一百二十五分之八'],'分子 (−2)³＝−8，分母5³＝125。'),S('化簡 7⁴ ÷ 7⁴，並說明理由。','1，因為同一個非零數除以自身＝1，也可寫成7⁰。',['1|一','同|零次|0次|自身|相減'])],
+ T('用自己的話解釋三種指數律，並舉例說明相乘與乘方的乘方為何不同。','同底數乘法指數相加，因為合併連乘次數；同底數相除指數相減；乘方再乘方時，整組重複相乘，因此指數相乘。',['同底|底數相同','相加|加法','相減|減法','相乘|乘積','例|2|3|a'],'試說明為什麼 2³+2² 不能寫成 2⁵。',['加法也能','底數相加']));
+
+unit('ma31','ma','3-1','代數式的化簡',SRC.ma31,'p.166–186；文字式、求值、運算',
+ '用文字符號代表未知數或變量，把文字敘述寫成算式。相同文字部分的項能合併；分配律可去括號，再代入數字檢查。',
+ '由分數與指數的數值運算，進入含有 x 的代數式；原本的運算規則仍適用。',
+ ['乘號常省略：3×x＝3x，1×x＝x，−1×x＝−x；除法用分數表示。','項、係數、常數：例如 4x−7 有兩項，4 是 x 的係數，−7 是常數項。','同類項文字與次方相同，係數合併。3x+5x＝8x，但3x+5不能合併。','分配律：a(b+c)＝ab+ac；括號前是負號，每一項改變正負。','求值時用數字代入文字（負數加括號），先乘除、後加減。文字敘述「比 x 的兩倍少3」寫成2x−3。'],
+ [['代數式','含數字、文字符號與運算符號的式子。'],['係數','文字項前的數字因數。'],['常數項','不含文字符號的項。'],['同類項','文字部分及其次方相同的項。'],['分配律','係數須乘到括號每一項。'],['求代數式的值','以數值代入字母並計算。'],['化簡','用等值運算將代數式整理成簡單形式。']],
+ [['化簡 5x−3+2x+7。','(5+2)x+(−3+7)＝7x+4。'],['化簡 3(2x−4)−(x+5)。','6x−12−x−5＝5x−17。'],['x＝−2 時，求 4x−3。','4×(−2)−3＝−8−3＝−11。']],
+ [Q('3x+4+2x−7＝？','5x−3',['9x−7','5x+3','2x−3'],'同類項合併，常數另外合併。'),Q('−2(x−3)＝？','−2x+6',['−2x−6','−2x+3','2x−6'],'−2 乘到 x 與 −3。'),Q('「每枝筆 x 元，買5枝再加10元運費」列式為？','5x+10',['5(x+10)','x+15','10x+5'],'筆價乘5再加一次運費。'),S('化簡 4(2x−1)−3(x+2)。','5x−10。',['5x-10|5x−10'],'8x−4−3x−6＝5x−10。'),S('若 x＝−3，求 2x+8 的值。','2。',['2|二'],'2×(−3)+8＝2。')],
+ T('說明如何化簡 2(3x−4)−(x+1)，每一步為什麼可做。','分配律得到6x−8，減去括號內兩項變成−x−1，再合併同類項得5x−9。',['分配律|乘進','6x','-8|−8','-x|−x','5x-9|5x−9'],'若括號前是負號，為什麼兩項都要變號？',['只改第一項']));
+
+unit('ma32','ma','3-2','一元一次方程式',SRC.ma32,'p.187–202；列式與解方程式（範圍止於3-2）',
+ '方程式含有等號與未知數。一元表示只有一種未知數，一次表示最高次方為1。透過等量公理找到使等式成立的解。',
+ '3-1 練習整理代數式，這裡把兩個代數式用等號連起來並求未知數。',
+ ['一元一次方程式可整理為 ax+b＝0（a≠0）；解是讓左右兩式相等的數。','等量公理：等式兩邊同加、同減、同乘或同除一非零數，仍保持相等。','移項是等量公理的簡記，跨等號的項改變加減符號。','含括號先分配；含分母可將兩邊每一項同乘公分母，再合併同類項、求解。','驗算：把求得的 x 代回原式，左右值相同才正確。'],
+ [['等式','用等號連接兩個相等的式子。'],['未知數','方程式中待求的文字。'],['一元一次','只有一種未知數，化簡後最高次為1。'],['解','代入後使原方程式成立的數。'],['等量公理','等式兩側做相同允許的運算，仍相等。'],['移項','等號兩邊同加減的簡記。'],['驗算','代回原式檢查左右相等。']],
+ [['解 3x+5＝20。','兩邊減5，3x＝15；兩邊除3，x＝5。驗算20＝20。'],['解 2(x+3)＝x−4。','2x+6＝x−4，移項得x＝−10。'],['解 x/3−2＝4。','兩邊乘3：x−6＝12，x＝18。']],
+ [Q('下列何者是一元一次方程式？','3x−5＝7',['x²＝9','x+y＝8','2x+3'],'一種未知數、一次、有等號。'),Q('由 5x−3＝12 得哪個正確式子？','5x＝15',['5x＝9','x−3＝12/5','5x＝−15'],'等式兩邊加3，所以15。'),Q('x＝4 是下列哪個方程式的解？','2x+1＝9',['3x−2＝8','x+5＝8','5x＝15'],'代入4，兩邊均為9。'),S('解 4(x−2)＝2x+6。','x＝7。',['7|七'],'4x−8＝2x+6；2x＝14；x＝7。'),S('解 (x+2)/3＝5。','x＝13。',['13|十三'],'兩邊乘3：x+2＝15，x＝13。')],
+ T('教同學如何解方程式 3(x−2)＝x+8，說明每一步與驗算。','先分配得3x−6＝x+8，兩邊減x並加6得2x＝14，兩邊除2得x＝7。代回兩邊等於15。',['分配|展開','3x-6|3x−6','2x','14','7','驗算|代回'],'為什麼不能只把等號左邊乘2？',['只乘左邊']));
+
+unit('bi44','bi','4-4','人體的循環系統',SRC.bi4,'p.126–131、p.133 圖解',
+ '心血管系統使血液在心臟、全身與肺間循環；淋巴系統回收組織液並協助防禦病原體。記住血液路徑與三道防線。',
+ '4-3 心血管構造已介紹心臟、血管與血液成分。本節將它們串成完整循環路徑。',
+ ['體循環：左心室→主動脈→小動脈→全身微血管→小靜脈→大靜脈→右心房。氧擴散到組織，二氧化碳進血。','肺循環：右心室→肺動脈→肺部微血管→肺靜脈→左心房。肺泡氧進血、二氧化碳離血。','動脈與靜脈按血流方向命名。肺動脈含缺氧血，肺靜脈含充氧血。體、肺循環同步進行。','血漿由微血管滲出變組織液，其中一部分入淋巴管成淋巴，再經靜脈回到血液；淋巴結過濾病原體。','第一道皮膚黏膜；第二道非專一性防禦（如發炎、白血球吞噬）；第三道專一性防禦（特定病原體、抗體與免疫記憶）。'],
+ [['體循環','左心室→全身→右心房。'],['肺循環','右心室→肺→左心房。'],['肺動脈','血液離開右心室流向肺，含氧量較低。'],['肺靜脈','肺的血液流回左心房，含氧量較高。'],['組織液','由微血管滲出至組織細胞間的液體。'],['淋巴','組織液滲入淋巴管後的名稱。'],['淋巴結','協助過濾病原體。'],['第一道防線','皮膚、黏膜等阻擋外界病原體。'],['第二道防線','非專一性，如發炎、吞噬。'],['第三道防線','專一辨識病原體、產生抗體與免疫記憶。']],
+ [['肺循環從哪個心室出發？','右心室。右心室將缺氧血打進肺動脈，肺交換氣體後由肺靜脈回左心房。'],['皮膚受傷後傷口紅、腫、熱，是哪道防線？','第二道。發炎反應屬非專一性防禦。'],['為什麼淋巴系統和心血管系統有關？','將滲到組織間的液體收集起來，再經靜脈回到血液。']],
+ [Q('含氧量較低的血從右心室離開，經過何處？','肺動脈',['肺靜脈','主動脈','左心房'],'動脈以離心方向命名，右心室通往肺動脈。'),Q('體循環中，氧氣在哪裡進入組織細胞？','全身微血管',['主動脈','肺靜脈','右心房'],'微血管壁薄，便於物質交換。'),Q('淋巴液最後回到哪一類血管？','靜脈',['肺泡','動脈','尿道'],'淋巴最後流入靜脈。'),S('依序寫出肺循環的起點、兩條主要血管、終點。','右心室→肺動脈→肺部微血管→肺靜脈→左心房。',['右心室','肺動脈','肺靜脈','左心房']),S('用一句話說明第二道與第三道防線的差別。','第二道為非專一性（發炎、吞噬），第三道對特定病原體有專一性，可形成免疫記憶。',['非專一|吞噬|發炎','專一|特定','抗體|記憶|免疫'])],
+ T('從左心室開始完整說出一滴血的循環，並交代氧氣在哪裡交換。','左心室→主動脈→全身微血管，氧進入組織；大靜脈→右心房→右心室→肺動脈→肺部微血管，氧從肺泡進入血液；肺靜脈→左心房→左心室。',['左心室|主動脈','全身|組織','右心房|右心室','肺動脈','肺靜脈|左心房','氧|氣體交換'],'肺動脈與肺靜脈，哪一條含氧量較高？為什麼？',['所有動脈都是充氧血','肺動脈含氧高']));
+
+unit('biexp','bi','Ch.4 實驗','植物輸水與心音脈搏',SRC.bi4,'p.116–117、p.124–125、p.135；活動紀錄簿 p.49–55',
+ '實驗4-1藉有色溶液追蹤芹菜輸水及葉片作用；實驗4-2比較運動前後的心搏和脈搏，考變因、觀察與推論。',
+ '將 Ch.4 植物木質部與蒸散、動物心血管構造應用在實際測量。',
+ ['4-1：取粗細近似芹菜，在水中切葉柄約25cm（避免空氣進入）；甲保留葉片，乙剪除全部葉片；量筒起始液量同為10mL。','操作變因為葉片有無，控制莖粗細、長度、液量、時間與環境；應變變因為液面下降量。甲通常比乙降低更多，因有較多氣孔、蒸散旺盛。','有色溶液染色部位是木質部，水由根或切口向上；韌皮部運輸光合作用的養分。','4-2：以聽診器聽心音、食指中指測腕部脈搏，以相同時間分別計數；正常每一次心搏有兩個心音、一次脈搏。','同一人在安靜和運動後測量，運動後心搏／脈搏通常上升，以滿足肌肉氧氣與養分需求；注意同一時間換算為每分鐘。'],
+ [['木質部','運輸水與礦物質，實驗中被有色液染色。'],['韌皮部','運送光合作用製造的養分。'],['氣孔','氣體進出與水分散失門戶，由保衛細胞控制。'],['蒸散作用','水分以水蒸氣由植物體散失，主要經葉片氣孔。'],['操作變因','刻意改變的條件。'],['控制變因','各組保持一致的條件。'],['應變變因','實驗測量的結果。'],['脈搏','心臟收縮使動脈管壁規律搏動。'],['心音','瓣膜關閉等造成的聲音，每心搏通常有兩個。'],['心搏','心臟規律的收縮與舒張。']],
+ [['芹菜有葉與無葉兩組，哪組液面下降較多？','有葉組，葉片氣孔多，水分蒸散較快。'],['30秒測得脈搏42次，換算每分鐘？','42×2＝84次／分。正常情形心搏也約84次／分。'],['為何用粗細相同的芹菜？','控制變因，避免莖的粗細影響水分運輸。']],
+ [Q('芹菜橫切面被染紅的構造主要是？','木質部',['韌皮部','形成層','保衛細胞'],'木質部運輸水及礦物質。'),Q('實驗4-1的操作變因為何？','葉片有無',['葉柄長度','液面下降量','量筒容量'],'刻意剪去乙組葉片，其餘保持相同。'),Q('心臟正常搏動一次，通常可聽到幾個心音？','2',['1','3','4'],'一次心搏通常兩個心音，一次脈搏。'),S('小明運動後測15秒脈搏32次，他每分鐘脈搏多少？','128次／分。',['128'],'15秒×4＝1分鐘，32×4＝128。'),S('解釋有葉芹菜液量下降較快的原因。','有葉片的芹菜氣孔較多，蒸散較旺盛，因此水分散失較快、吸取溶液較多。',['葉|葉片','氣孔','蒸散|水分散失'])],
+ T('設計一個芹菜實驗來證明葉片會影響水分散失。說出操作、控制、應變及預期結果。','兩枝同樣粗細長度的芹菜，起始水量及時間相同，甲保留葉片，乙剪除葉片。量液面下降，甲因氣孔多蒸散旺盛而下降較多。',['有葉|保留|甲','無葉|剪除|切除|乙','相同|控制','液面|水量','蒸散|氣孔'],'如果把甲放在風扇前、乙放在無風處，這樣能只測葉片影響嗎？'));
+
+unit('bi51','bi','5-1','刺激與反應',SRC.bi5,'p.142–143',
+ '刺激是外在環境或內在狀態的改變。受器接收刺激，動器（肌肉、腺體）產生反應。受器持續接受同一刺激可能感覺疲勞。',
+ '循環系統負責物質運輸，協調作用則是生物接收訊息並調整活動以適應環境。',
+ ['內在刺激：飢餓等內部變化；外在刺激：光、聲、氣味、溫度、碰觸等。','受器常分布在眼、耳、鼻、舌、皮膚；受器接收刺激後產生訊息。','動器多為肌肉（動作）或腺體（分泌），例如見到美食流口水的動器是唾腺。','感覺疲勞：受器持續接受同一刺激，敏感度下降。例如久待嘈雜場所不覺得吵。','感覺實驗：手分別放入不同溫度的水，再同時放入同一溫水，兩手可能有不同感覺。'],
+ [['刺激','外界或生物體內發生的改變。'],['受器','接收刺激的部位。'],['動器','產生反應的肌肉或腺體。'],['反應','生物對刺激做出的改變。'],['感覺疲勞','連續相同刺激造成感受敏感度降低。'],['內在刺激','例如飢餓、血糖變化。'],['外在刺激','例如光、溫度或聲音。']],
+ [['看到強光瞳孔縮小，刺激是什麼？','光線強度改變，受器在眼睛，虹膜肌肉是動器之一。'],['聞到飯香而流口水，動器在哪？','唾腺負責分泌唾液。'],['為何香水聞久了味道變淡？','嗅覺受器持續接收相同刺激，敏感度降低。']],
+ [Q('下列何者屬於受器的作用？','眼睛接收光線',['腿部肌肉收縮','唾腺分泌','汗腺流汗'],'受器接收刺激，後三者是動器。'),Q('聞到香味開始分泌唾液，其動器為？','唾腺',['鼻子','腦幹','眼睛'],'腺體分泌就是動器反應。'),Q('剛進房間覺得很香，過一會兒就不明顯，原因？','感覺疲勞',['肌肉疲勞','受器消失','血液停止循環'],'相同刺激持續使敏感度下降。'),S('以手摸冷水為例，指出刺激、受器、動器（縮手時）。','低溫；皮膚的溫度受器；手臂肌肉。',['冷|低溫|溫度','皮膚|受器','肌肉']),S('為什麼同樣25°C的水，從熱水與冷水移入的手感覺不同？','先前不同溫度刺激使兩手受器敏感度改變，產生感覺適應／疲勞。',['溫度','受器|敏感','疲勞|適應|不同'])],
+ T('以聽到鐘聲走出教室為例，解釋刺激、受器、動器及反應的關係。','聲音是刺激，耳內受器接受聲音，神經系統傳遞處理訊息，再命令腿部肌肉活動，產生走路的反應。',['聲|鐘','耳|受器','神經|訊息','肌肉|動器','走|反應'],'只寫「耳朵聽到了」能完整解釋走出教室的過程嗎？'));
+
+unit('bi52','bi','5-2','神經系統',SRC.bi5,'p.144–152（含反應時間概念）',
+ '神經系統利用神經元快速傳遞訊息，中樞統整並發布指令。大腦、小腦、腦幹與脊髓分工，反射能快速避開危險。',
+ '5-1 認識受器與動器，本節補上兩者之間的神經傳導路徑。',
+ ['神經元＝細胞本體（含細胞核）＋神經纖維；神經纖維聚集成束稱神經。','中樞：腦與脊髓；周圍：12對腦神經、31對脊神經，負責傳遞訊息。','大腦管意識、思考、記憶、語言及運動感覺；小腦管肌肉協調與平衡；腦幹控制心跳、呼吸等生命功能，也有反射中樞。','傳導路徑：受器→感覺神經元→中樞→運動神經元→動器。','反射：不經大腦意識判斷的快速反應，例如縮手（脊髓），眨眼、咳嗽、打噴嚏（腦幹）；縮手後感覺疼痛、檢查傷口屬大腦意識。','反應時間是從接受刺激至產生反應所需時間，路徑較長可能反應較慢。'],
+ [['神經元','神經系統傳遞訊息的基本單位。'],['神經纖維','神經元細長突起，接收與傳遞訊息。'],['中樞神經','腦＋脊髓，統整訊息及發指令。'],['周圍神經','腦神經12對、脊神經31對。'],['大腦','意識、感覺、思考、記憶、運動等。'],['小腦','肌肉協調、平衡。'],['腦幹','控制心跳、呼吸等生命機能與部分反射。'],['脊髓','傳遞腦與身體訊息及部分反射中樞。'],['感覺神經元','受器傳向中樞。'],['運動神經元','中樞傳向動器。'],['反射作用','不經大腦意識思考的快速反應。']],
+ [['運動員走平衡木，哪個中樞最相關？','小腦維持平衡並協調肌肉。'],['手碰熱鍋先縮手再覺得痛，哪個是反射？','縮手由脊髓快速處理；感覺痛與後續判斷需大腦。'],['人持續呼吸和心跳，主要中樞？','腦幹。']],
+ [Q('以下哪項屬中樞神經系統？','脊髓',['脊神經','腦神經','手部神經'],'中樞包含腦及脊髓。'),Q('保持身體平衡主要與哪裡相關？','小腦',['大腦','腦幹','胰島'],'小腦協調肌肉並維持平衡。'),Q('摸到熱鍋立刻縮手的反射中樞在哪？','脊髓',['大腦','小腦','甲狀腺'],'縮手反射主要由脊髓控制。'),S('寫出由眼睛看到球後伸手接球的一般傳導路徑。','眼內受器→感覺神經元→中樞神經系統→運動神經元→手部肌肉。',['受器','感覺神經','中樞|大腦|脊髓','運動神經','肌肉|動器']),S('說明脊髓反射與大腦意識行為的差別。','反射快速且不經大腦意識判斷，由脊髓等中樞完成；有意識行為需大腦統整後決定。',['快速|快','脊髓','大腦','意識|思考'])],
+ T('你的手碰到熱物立即縮回，稍後才感到痛。說明神經傳導的兩條路徑。','皮膚受器接收高溫刺激，感覺神經傳到脊髓，經運動神經命令肌肉縮手；同時訊息傳至大腦而感到痛，之後有意識地檢查傷口。',['皮膚|受器','感覺神經','脊髓','運動神經','肌肉|縮手','大腦|痛'],'反射作用有沒有經過中樞神經？為什麼？',['不經任何中樞','不經過神經']));
+
+unit('bi53','bi','5-3','內分泌系統',SRC.bi5,'p.153–157',
+ '內分泌腺分泌激素到血液，傳到特定目標細胞調節生理。通常比神經反應慢、持續較久。考腺體、激素、功能及過多過少。',
+ '神經系統透過神經元傳遞訊息，內分泌系統透過血液中的激素協調，兩者相互配合。',
+ ['腦垂腺：生長激素，促進生長；成長期過多可造成巨人症、過少可造成生長遲緩；亦調控其他內分泌腺。','甲狀腺素促進代謝，過多可能心跳快、體重減輕；副甲狀腺素調節鈣濃度，不足可使血鈣過低。','胰島素降血糖（促進葡萄糖利用或合成肝糖）；升糖素升血糖（促進肝糖分解），兩者由胰島分泌。','腎上腺素在緊急狀況提高心跳、血壓和血糖，供應活動所需能量。','性腺：睪丸分泌雄性激素、製造精子；卵巢分泌雌性激素、製造卵，影響第二性徵。','激素不經導管進入血液；胰液則經導管入小腸以消化食物。'],
+ [['激素（荷爾蒙）','內分泌腺分泌，隨血液傳送並作用於特定細胞。'],['腦垂腺','生長激素等，調節多種內分泌腺。'],['甲狀腺','甲狀腺素，促進代謝。'],['副甲狀腺','副甲狀腺素，調節血鈣。'],['胰島素','降低血糖。'],['升糖素','升高血糖。'],['腎上腺素','緊急時提高心跳、血壓、血糖等。'],['睪丸','製造精子及分泌雄性激素。'],['卵巢','製造卵及分泌雌性激素。'],['胰島','分泌胰島素、升糖素。']],
+ [['飯後血糖上升，何種激素較重要？','胰島素，促進細胞利用葡萄糖及肝糖合成，使血糖下降。'],['長時間未進食血糖降低，何者作用？','升糖素促使肝糖分解、葡萄糖回到血液。'],['突然受到驚嚇、心跳加快，可能何激素上升？','腎上腺素，幫助應付緊急狀況。']],
+ [Q('生長激素由何者分泌？','腦垂腺',['甲狀腺','胰島','腎上腺'],'腦垂腺分泌生長激素。'),Q('吃完飯血糖上升，哪種激素能使其下降？','胰島素',['升糖素','腎上腺素','甲狀腺素'],'胰島素促進葡萄糖利用及儲存。'),Q('激素主要經哪種途徑送到目標細胞？','血液',['消化道','氣管','神經纖維'],'內分泌直接入血，送往特定目標細胞。'),S('比較神經系統和內分泌系統的訊息傳遞媒介與反應速度。','神經元傳遞快、作用通常短；激素經血液傳遞，通常較慢、持續較久。',['神經|神經元','快','激素|荷爾蒙','血|血液','慢|較久']),S('說明血糖太低時升糖素如何使它回升。','胰島分泌升糖素，促使肝糖分解成葡萄糖並釋放到血液，使血糖上升。',['胰島|升糖素','肝糖','葡萄糖','血糖|血液'])],
+ T('一個人先吃飯，幾小時後開始肚子餓。說明胰島兩種激素怎樣調節血糖。','飯後血糖高，胰島素促進葡萄糖利用與形成肝糖，讓血糖下降。幾小時後血糖低，升糖素讓肝糖分解成葡萄糖回到血液，使血糖上升。',['胰島素','降|下降','儲存|形成肝糖|合成肝糖|利用','升糖素','肝糖分解|分解肝糖','升|上升'],'為何胰島素與升糖素不能都讓血糖下降？',['胰島素使血糖上升','升糖素降低血糖']));
+
+unit('bi54','bi','5-4','行為與感應',SRC.bi5,'p.158–163',
+ '動物有先天行為及後天學習行為。植物沒有神經系統，但仍能因刺激產生向性生長或快速而可恢復的局部感應。',
+ '從個體內部神經與內分泌的協調，延伸至外在行為表現及植物適應環境的方式。',
+ ['動物先天行為如求偶、遷徙、反射與趨性；學習行為透過經驗與訓練改變。','趨性：動物朝向或背離刺激而移動，如飛蛾正趨光。','植物向性需較長生長時間、有方向性。根向地，莖背地且常向光；卷鬚具向觸性。','快速感應：含羞草觸發運動、酢漿草睡眠運動、捕蠅草捕蟲運動，常快速且可恢復。','側光實驗：不透光紙盒側邊開洞，豆苗莖向光彎曲；改變洞位置後觀察新生長方向。'],
+ [['先天行為','與生俱來，不需個體學習。'],['學習行為','透過練習或經驗改變。'],['趨性','動物朝向或背離刺激的移動。'],['向性','植物朝向或背離刺激來源生長。'],['向光性','莖朝光源生長。'],['向地性','根向重力方向生長。'],['背地性','莖背離重力方向生長。'],['向觸性','卷鬚等接觸物體後纏繞生長。'],['觸發運動','含羞草受碰觸迅速閉合。'],['睡眠運動','如酢漿草葉片夜間閉合。'],['捕蟲運動','如捕蠅草葉片合起捕捉昆蟲。']],
+ [['倒吊盆栽，數天後根莖怎樣長？','根仍傾向重力方向往下，莖有背地性而向上，並可能受到光照影響。'],['含羞草碰到便閉合，算向觸性嗎？','是快速觸發運動；向觸性是較長時間的方向性生長（如卷鬚）。'],['導盲犬學會引導人的行為是哪類？','經訓練學習而來。']],
+ [Q('豆苗莖朝側窗光源生長是何種感應？','向光性',['向地性','趨光性','觸發運動'],'植物方向性生長用向性。'),Q('含羞草接觸立即閉合屬？','觸發運動',['向觸性','睡眠運動','學習行為'],'快速且常可恢復的局部感應。'),Q('哪種行為主要由學習所得？','導盲犬受訓後帶路',['孔雀求偶','嬰兒吸吮','鳥類季節性遷徙'],'導盲行為需要訓練。'),S('說明植物向性與快速感應的不同。','向性是較長時間、具有方向性的生長；快速感應通常短時間、可恢復。',['長|生長','方向|朝向|背離','短|快速','恢復|閉合']),S('紙盒左側開洞，莖為何往左長？','光線從左側照入，莖具有向光性，因此朝光源生長。',['光','左','向光性|向光'])],
+ T('說明植物沒有神經系統，怎麼對光或碰觸做出反應？各舉一種向性與快速感應。','植物莖可因光刺激向光生長，需要較長時間；含羞草受碰觸後葉片很快閉合，屬可恢復的觸發運動。',['光|向光','生長|方向','長|較慢','含羞草|捕蠅草|酢漿草','快|立即','恢復|觸發|閉合'],'葡萄卷鬚纏住支架與含羞草閉合，哪個需要生長時間？'));
+
+unit('hi4','hi','L4 後半','行政改革與現代化建設',SRC.hi4,'p.134–139（前期政策僅供讀懂課後比較）',
+ '清廷面對外力侵擾，從防止臺灣動亂轉向積極建設。比較沈葆楨與劉銘傳入臺時期、行政區及軍事交通建設，以及課後史料中的棄留爭議。',
+ '前半章的渡臺禁令、劃界封山與民變政策是背景；本範圍從 p.134 的行政改革開始。',
+ ['沈葆楨：1874牡丹社事件來臺，廢渡臺禁令與劃界封山，開山撫番，1875增臺北府（二府八縣四廳），開北中南道路，築安平億載金城。','劉銘傳：1884清法戰爭來臺，1885臺灣建省、任首任巡撫；1887三府十一縣三廳一直隸州，設臺東直隸州。','劉銘傳築基隆至臺北鐵路（1891通車），繼任巡撫完成臺北至新竹（1893）；並架電報、購輪船、郵政、電燈、西學堂、電報學堂等。','p.136棄留爭議：康熙最初認為臺灣小、治理效益低；施琅強調土地物產、地理戰略及東南沿海安全，主張保留。','p.137–139：民變、外力侵擾促行政區調整；早期城牆從無到木柵，再改磚牆以因應民變；後期增臺北府、掌握港口及東部道路，反映國防與行政效能。'],
+ [['牡丹社事件','1874年，日本出兵臺灣南部，清廷派沈葆楨來臺。'],['沈葆楨','開山撫番、廢渡臺限制、開道路、修西式炮臺。'],['開山撫番','開放山地交通、強化對原住民族地區的管理（歷史用語）。'],['清法戰爭','1884年外力侵擾，促使清廷強化建設。'],['臺灣建省','1885年，劉銘傳任首任巡撫。'],['劉銘傳','基隆臺北鐵路、電報、輪船、郵政等現代化措施。'],['臺東直隸州','建省後加強東部治理。'],['施琅','在棄留爭議中主張保留臺灣以鞏固海防。'],['億載金城','沈葆楨在安平興建的西式炮臺。']],
+ [['某官員廢除劃界封山，開闢三條通山道路，他是誰？','沈葆楨。與牡丹社事件後的開山撫番有關。'],['1891 年基隆到臺北通車，屬何人推動？','劉銘傳；臺北到新竹由繼任巡撫完工。'],['地圖顯示清廷重視東部道路與港口，可能反映何種變化？','外力入侵促使重視海防與東部管理，政策轉向積極建設。']],
+ [Q('「開山撫番、修築億載金城、增設臺北府」指哪位官員？','沈葆楨',['劉銘傳','施琅','曹謹'],'牡丹社事件後沈葆楨推動的建設。'),Q('臺灣建省的年份與首任巡撫配對為何？','1885年－劉銘傳',['1874年－沈葆楨','1684年－施琅','1884年－曹謹'],'清法戰爭後1885建省。'),Q('何者是劉銘傳主要的交通建設？','基隆至臺北鐵路',['打通八堡圳','興建鹿耳門','初建億載金城'],'基隆臺北鐵路及電報是劉銘傳時期。'),S('說明清廷為什麼由被動防臺轉為積極建設臺灣。','牡丹社事件、清法戰爭等外力侵擾使清廷認識臺灣的國防戰略價值，因而加強治理與建設。',['外|日|法','國防|海防|戰略','建設|治理|管理']),S('舉出沈葆楨和劉銘傳各一項有代表性的建設或政策。','沈葆楨：開山撫番或億載金城；劉銘傳：鐵路、郵政或電報等。',['開山|億載|炮臺|渡臺|道路|臺北府','鐵路|電報|郵政|輪船|電燈|臺東'])],
+ T('比較沈葆楨與劉銘傳如何回應外力侵擾，說出各自的事件和建設。','牡丹社事件後沈葆楨開山撫番、築炮臺並增臺北府；清法戰爭後清廷建省，劉銘傳任首任巡撫，建鐵路和電報，強化治理與海防。',['牡丹社','沈葆楨','開山|炮臺|臺北府','清法','劉銘傳','建省|鐵路|電報'],'為何鐵路與電報能同時幫助行政管理和國防？',['沈葆楨完成基隆','劉銘傳建億載金城']));
+
+unit('hi5','hi','L5 前半','清帝國時期農商業的發展',SRC.hi5,'p.140–145（止於兩岸貿易、港市）',
+ '清代漢人移民開墾土地，合資及水圳建設擴大農田，稻米與蔗糖產量增加；對渡貿易帶動郊商及港市興盛。',
+ '政治秩序與移民政策影響開墾，農業與港口的發展又帶動人口、商業及行政區變化。',
+ ['漢人可向原住民承租土地，或向官府申請墾照開墾無主地；因資金大，合資開墾常見（如金廣福墾號；七股、頭份等地名）。','四大水圳：瑠公圳－郭錫瑠父子－臺北盆地；八堡圳－施世榜－彰化平原、規模最大；貓霧捒圳－張達京－臺中盆地、漢原合作；曹公圳－曹謹（鳳山知縣）－高雄、官辦。','灌溉改善使水田、稻米與蔗糖增加，除自足還可出口。','清初主要對中國大陸貿易，出口稻米、蔗糖；進口紡織品（衣物）、藥材及其他日用品。郊按貿易地區（泉郊、廈郊）或商品（糖郊、布郊）分組。','1684鹿耳門為最初唯一正港，後開鹿港、八里坌等，形成一府（臺南）二鹿（鹿港）三艋舺（臺北萬華）。新莊河道淤積使貿易轉往艋舺。'],
+ [['墾照','官方核發開墾無主地的許可證。'],['金廣福墾號','閩粵人士合資開墾新竹近山地區。'],['瑠公圳','郭錫瑠父子，臺北盆地。'],['八堡圳','施世榜，彰化平原，清代灌溉規模最大。'],['貓霧捒圳','張達京，臺中盆地，漢人與原住民合作。'],['曹公圳','曹謹，高雄，官方主導。'],['郊商','清代商人商業組織，依區域或商品劃分。'],['正港','清代官方指定合法對渡貿易港口。'],['一府二鹿三艋舺','臺南府城、彰化鹿港、臺北艋舺。'],['鹿耳門','1684最初對渡貿易正港。']],
+ [['彰化平原清代最大灌溉水圳是哪一座？','八堡圳，由施世榜興建。'],['官員曹謹主導水圳，在哪個地區？','高雄地區，曹公圳。'],['泉郊與糖郊分組依據有何不同？','泉郊依貿易地區（泉州），糖郊依販售商品（糖）。']],
+ [Q('漢人欲合法開墾清代無主地，需向官府申請？','墾照',['渡臺證照','郊商證書','土地稅單'],'墾照是開墾許可證。'),Q('下列水圳和特色配對正確？','貓霧捒圳－漢人與原住民合作',['曹公圳－彰化平原','八堡圳－官方主導','瑠公圳－高雄'],'臺中盆地張達京興建，為漢原合作例。'),Q('清代一府二鹿三艋舺中的「三艋舺」位於今日何地？','臺北萬華',['臺南安平','彰化鹿港','高雄鳳山'],'艋舺是今日臺北市萬華。'),S('清初兩岸貿易臺灣主要出口哪兩種商品？','稻米、蔗糖。',['米|稻米','糖|蔗糖']),S('合資開墾與興建水圳如何促進農業？','合資減少個別墾戶負擔，水圳供給灌溉用水，擴大水田提高稻米、蔗糖產量。',['合資|資金','灌溉|水源|用水','產量|水田|農業'])],
+ T('從移民、開墾、水圳到商業，說明四者如何互相連結。','漢人移入後向官府申請墾照或合資開墾；水圳供給農田灌溉，增加稻米、蔗糖產量；剩餘農產品銷往中國大陸，促成郊商與港口發展。',['移民|漢人','開墾|墾照|合資','水圳|灌溉','米|糖|產量','貿易|港口|郊商'],'為什麼開墾規模大時，墾戶通常需要合資？'));
+
+unit('ge3','ge','L3','地形',SRC.ge3,'p.34–47',
+ '認識地形、形塑力量及地圖表示方法，並理解臺灣地勢高低如何影響人口、農業、建設與環境。',
+ '延續地理位置與地圖判讀，運用地圖閱讀臺灣地表特徵。',
+ ['五大基本類型：山地、高原、丘陵、平原、盆地；臺灣沒有大規模高原，但有台地（頂部平、邊緣陡）。','內營力來自地球內部，例如板塊運動、火山；外營力作用地表，例如風、水造成侵蝕、搬運及堆積。','等高線同一線上等高、相鄰線高差固定。密＝陡、疏＝緩；V字尖端指高處為河谷，指低處為山脊。分層設色依高度著色，剖面圖呈現沿線高低。','衛星影像與航空照片可觀察地表、災前災後變化；臺灣位於歐亞與菲律賓海板塊交界，山多平原少，山脈大抵南北走向。','中央山脈是主要分水嶺；玉山3952公尺；山地丘陵約占70%，最大平原嘉南平原。西部較多平原，東有花東縱谷平原。','地勢與土地利用：盆地平坦但通風差；平原農業與都市；丘陵茶果園、梯田防水土流失；台地工農業、桃園埤塘蓄水。'],
+ [['山地','高度大、坡度陡，通常高於1000公尺。'],['丘陵','連綿低緩，高度通常低於1000公尺。'],['平原','低平開闊，常人口密集。'],['盆地','四周較高、中間低平。'],['台地','頂面平坦、邊緣較陡。'],['內營力','板塊運動、火山等內部力量。'],['外營力','侵蝕、搬運、堆積等地表力量。'],['等高線','連結相同海拔高度的閉合曲線。'],['等高線密疏','密集表示坡陡，稀疏表示坡緩。'],['分層設色圖','用不同色彩表示不同高度範圍。'],['地形剖面圖','沿剖面線畫出地表高度起伏。'],['歐亞／菲律賓海板塊','臺灣位於兩板塊接觸帶。']],
+ [['等高線甲區密、乙區疏，哪個坡度大？','甲區。相同高差下水平距離小，坡較陡。'],['河流出山口堆出沖積扇，主要何種力量？','外營力，河流搬運與堆積作用。'],['桃園台地多埤塘的原因？','地層抬升使河川水源較少，先民挖埤塘儲水灌溉。']],
+ [Q('四周山地較高，中間低平，稱為？','盆地',['高原','台地','丘陵'],'盆地像盆狀，周圍高、中間低。'),Q('臺灣多山且常地震的主要原因？','歐亞與菲律賓海板塊互相作用',['西南季風','河川堆積','珊瑚礁堆積'],'板塊擠壓形成山脈並伴隨地震。'),Q('等高線越密集，代表？','坡度越陡',['氣溫越高','坡度越緩','海拔一定越高'],'線密表示固定高差在更短距離內完成。'),S('臺灣主要平原為何多位於西部？','中央山脈偏東，西側有較廣闊空間，河川搬運沉積形成沖積平原。',['山脈|中央','西','河|沖積|堆積']),S('說明丘陵農田沿等高線做梯田的好處。','縮短坡長、減慢雨水流速，減少侵蝕與水土流失。',['坡|等高線','雨|水|沖刷','侵蝕|水土保持|流失'])],
+ T('解釋等高線密疏如何讀出坡度，再說出臺灣地形與人口分布的關係。','密集等高線代表相同高度差的水平距離短、坡陡；稀疏則坡緩。臺灣山地丘陵多，西部平原平坦利於農業和交通都市，因此人口較集中。',['密|近','陡','疏|遠','緩','西|平原','人口|交通|農業'],'等高線同樣密集的兩地，海拔一定相同嗎？'));
+
+unit('ge4','ge','L4','海岸與島嶼',SRC.ge4,'p.48–59',
+ '海岸是海陸交界，依構成和營力有沙岸、岩岸、珊瑚礁海岸。臺灣四段海岸有不同特色，離島依成因分三類。',
+ '把地形與內外營力的概念應用到海陸交界及島嶼。',
+ ['北部岬灣海岸：岬角海灣相間、天然良港多（基隆）；風化侵蝕造就奇岩，如野柳。','西部沙岸：泥沙堆積、岸線平直、淺水、沙洲潟湖多，利養殖、鹽業，較少天然深水良港。','南部珊瑚礁海岸：溫暖乾淨透光淺海，常見珊瑚礁地形（墾丁）；東部斷層海岸：板塊交界，地勢陡、天然港灣少（清水斷崖）。','大陸島為沿海陸地受海面上升形成（金門、馬祖）；火山島由火山活動形成（澎湖、龜山島、綠島、蘭嶼、釣魚臺列嶼）；珊瑚礁島由珊瑚礁露出海面（小琉球、東沙、太平島）。','課末問題探究：高山高麗菜利用較低氣溫，若山坡過度開發可能水土流失及土石流。'],
+ [['沙岸','泥沙堆積，岸線較平直且水淺。'],['岩岸','山丘逼近海岸，常有海蝕地形或港灣。'],['珊瑚礁海岸','珊瑚骨骼或礁體形成的岩石海岸。'],['沙洲','受波浪海流作用堆積的堤狀泥沙地形。'],['潟湖','沙洲和陸地間的水域。'],['岬灣海岸','北部岩岸，岬角海灣相間。'],['斷層海岸','東部岸線陡直，清水斷崖。'],['大陸島','金門、馬祖。'],['火山島','澎湖、綠島、蘭嶼、龜山島等。'],['珊瑚礁島','小琉球、東沙、太平島等。']],
+ [['在七股看到魚塭、沙洲、潟湖，是哪類海岸？','西部沙岸，河川及海水堆積作用。'],['珊瑚礁適合何種環境？','溫暖清澈、陽光充足的淺海。'],['澎湖柱狀玄武岩指向哪一種成因？','火山活動，岩漿凝固成玄武岩。']],
+ [Q('何地海灣較多、適合發展天然港口？','北部岬灣海岸',['西部沙岸','東部斷層海岸','高山山脊'],'岬灣相間有天然灣澳。'),Q('沙洲和陸地間水域稱為？','潟湖',['海蝕洞','斷崖','台地'],'沙洲阻隔海域成潟湖。'),Q('哪一組離島成因正確？','綠島－火山島',['金門－珊瑚礁島','小琉球－大陸島','澎湖－大陸島'],'綠島由火山作用形成。'),S('為何西部沿海養殖漁業興盛？','沙岸地勢低平、海水淺、沙洲與潟湖及魚塭多，適合水產養殖。',['沙岸|低平','淺|潟湖|沙洲','養殖|魚塭']),S('區分大陸島與火山島的成因，各舉一例。','大陸島由海水面上升使原陸地高處成島，如金門；火山島由火山活動形成，如澎湖。',['海|陸地','金門|馬祖','火山','澎湖|綠島|蘭嶼|龜山島'])],
+ T('說出臺灣四段海岸分布、代表景觀和可發展的產業。','北部岬灣良港適合漁港、海運；西部沙岸有沙洲潟湖可養殖；南部珊瑚礁海岸適合觀光；東部斷層海岸有陡崖、天然港灣少。',['北部|岬灣','港|海運','西部|沙岸','養殖|潟湖','南部|珊瑚','東部|斷層|斷崖'],'為何西部岸線較平直但天然深水港不多？'));
+
+unit('ge5','ge','L5','天氣與氣候',SRC.ge5,'p.60–75',
+ '天氣是短期大氣狀態，氣候是長期統計的特徵，從氣溫、降水、氣壓、風及地圖判讀臺灣氣候和季節性災害。',
+ '本節承接地形：山地高度影響氣溫，山脈阻擋季風造成迎風背風坡降雨差異。',
+ ['天氣要素：氣溫（℃）、降水量（mm）、氣壓（hPa）、風；風由高壓向低壓移動，風向指風來的方向。海拔越高氣溫、氣壓通常越低。','三種降雨：地形雨（濕空氣沿迎風坡抬升）、對流雨（地表受熱空氣上升）、鋒面雨（冷暖氣團交會，暖空氣上升）。','氣候是長期平均：年均溫＝12個月月均溫平均；年降水量＝12月降水量加總；年溫差＝最暖月均溫−最冷月均溫。','北回歸線以北副熱帶、以南熱帶；冬季南暖北冷、夏季多地炎熱，山區較涼，南部年溫差較小。','夏季西南季風、冬季東北季風；冬季北部東北部迎風多雨，西南部乾燥；夏季各地普遍有雨，多數地區夏雨冬乾。山區和迎風坡通常較多雨。','寒害（寒流）、旱災（降水季節不均／缺水）、水災（5–6月梅雨、夏季對流雨、夏秋颱風）；颱風與梅雨也是重要水資源來源。'],
+ [['天氣','某地短時間內的大氣狀態。'],['氣候','某地長期的天氣平均特徵。'],['地形雨','濕空氣受山地抬升、冷卻凝結成雨。'],['對流雨','地面受熱使空氣上升、冷卻凝結。'],['鋒面雨','冷暖空氣相遇，暖空氣抬升形成。'],['氣壓','單位面積上空氣的重量，常用hPa。'],['風向','風從哪個方向吹來。'],['年降水量','12個月降水量總和。'],['年溫差','最暖月均溫減最冷月均溫。'],['冬季季風','東北季風，北東迎風多雨、西南乾。'],['夏季季風','西南季風，常帶來暖濕空氣。'],['寒流／旱災／水災','低溫、長期缺水、短時豪雨等氣象災害。']],
+ [['甲最暖月30℃、最冷月18℃，年溫差？','30−18＝12℃。'],['夏日午後忽下雷陣雨，多是哪種雨？','對流雨。地表強烈受熱，使空氣迅速上升。'],['冬天基隆多雨、高雄較乾，為什麼？','冬季東北季風吹向北部、東北部迎風坡，西南部居背風側。']],
+ [Q('「五月至六月易出現梅雨」描述長期規律，是？','氣候',['單日天氣','海拔','地形'],'長期季節性規律屬氣候。'),Q('風由東北向西南吹，風向為？','東北風',['西南風','北南風','東南風'],'風向依來向命名。'),Q('冬季宜蘭比臺南更常下雨，主要因何？','東北季風迎風坡',['夏季西南季風','北部海拔皆更低','板塊擠壓'],'宜蘭位於東北季風迎風側。'),S('某地最暖月均溫29℃，最冷月均溫16℃，年溫差是多少？','13℃。',['13'],'29−16＝13。'),S('分別說明地形雨、對流雨與鋒面雨的空氣上升原因。','地形雨：山地阻擋；對流雨：地面受熱；鋒面雨：冷暖氣團相遇，暖空氣沿鋒面上升。',['山|地形','熱|受熱','冷暖|鋒面|冷空氣'])],
+ T('為什麼臺灣北東部冬季多雨，而西南部冬季容易缺水？並說明地形雨。','冬季盛行東北季風，濕空氣遇臺灣山地在迎風坡抬升、冷卻凝結成雨，北部東北部雨較多；西南部背風、降水少，加上雨季集中在夏季，容易缺水。',['東北季風|東北風','迎風','山|抬升|上升','冷卻|凝結','背風','西南|缺水'],'冬季的東北季風會從哪個方向吹來？'));
+
+unit('ci51','ci','L5-1','學生權利與維護',SRC.ci5,'p.204–209、214–215',
+ '學生享有受教育權、學習權、身體自主權及人格發展權。遭受霸凌或不當侵害時應尋求協助，並尊重他人權利與校園規範。',
+ '前面的群體與社會生活延伸到學校這個生活場域，練習權利與責任。',
+ ['學校提供知識技能、發掘才能、自我成長、互動合作與學習團體規範的機會。','受教育權是在憲法保障下接受教育的權利；學習權關於自主學習與知識取得。','身體自主權：個人有管理與決定自己身體的權利，碰觸須尊重同意；人格發展權：健康、名譽、隱私等人的價值與尊嚴。','霸凌指同儕故意且傷害性的行為持續或重複發生於固定受害者，如排擠、辱罵及網路攻擊。應關懷、告知家長師長尋求協助。','權益遭學校不當侵害，課本提供學生申訴評議委員會途徑；行使權利需尊重他人並遵守正當規範。'],
+ [['受教育權','人民接受教育的權利。'],['學習權','自主學習及獲取知識的權利。'],['身體自主權','本人管理、決定自己身體的權利。'],['人格發展權','維護健康、名譽、隱私等人格尊嚴。'],['霸凌','故意有傷害性，持續或反覆針對固定受害者。'],['申訴','權益受不當侵害時尋求救濟的方式。'],['學生申訴評議委員會','課本所列處理學生申訴的機制。']],
+ [['同學未經同意翻閱他人的私人訊息，侵害何權利？','人格發展權中的隱私。'],['有人反覆取笑同學外表、排擠他，可以怎樣協助？','關懷當事人、向可信任的師長或家長求助與反映。'],['上課自由發言是否能任意打斷別人？','不能任意干擾別人的學習權；需遵守合理共同規範。']],
+ [Q('同學公開他人的私人日記，主要侵害何種權利？','人格發展權（隱私）',['受教育權','選舉權','財產繼承權'],'隱私是人格發展權的一部分。'),Q('哪一情境主要侵犯身體自主權？','未獲同意強行碰觸同學',['同學一起討論','借書依規則歸還','提出班會意見'],'身體接觸需要尊重本人同意。'),Q('目睹持續言語霸凌時，適當做法為何？','關懷受害者並報告師長',['錄影取笑','以暴力報復','冷眼旁觀'],'向可信任的大人求助並關懷受害者。'),S('若學校不當措施侵害學生權益，課本提及的正式途徑為何？','學生申訴評議委員會，透過理性申訴處理。',['申訴','評議|委員會']),S('說明為什麼享有權利仍需遵守合理班規。','他人也有同樣權利，合理規範可兼顧個人自由與團體秩序，保障共同學習。',['他人|別人','權利','規範|秩序|學習'])],
+ T('舉例區分身體自主權、人格發展權與學習權，並說明遭侵犯時怎麼做。','未經同意碰觸涉及身體自主；偷看訊息涉及隱私與人格發展；妨礙正常學習涉及學習權。應尋求師長家長協助，必要時依程序申訴。',['身體|碰觸','隱私|人格|日記','學習|教育','師長|家長|老師','申訴|協助'],'尊重他人的身體自主權時，遇到對方表示不願意，應如何反應？'));
+
+unit('ci52','ci','L5-2','參與校園公共事務與班會',SRC.ci5,'p.210–213、215',
+ '透過共同規範、自治組織和班會，學生練習民主法治、公民德性、討論協商和表決，建立友善校園。',
+ '知道如何保障權利後，要兼顧公共利益，參與團體決策及自治。',
+ ['學生自治三步：成立自治組織（班會、社團）→訂定自治規範（公約、章程）→推展自治活動（班服、社團活動）。','班會流程：選出主席、司儀、紀錄→宣布開會→報告事項→討論事項（提案、附議、討論、表決）→臨時動議→散會。','主席主持及維持秩序、裁決權宜與秩序問題；司儀宣讀程序；紀錄記下報告、票數與決議；老師提示規則和講評，原則不加入表決。','會前書面「提案」須附署；會中口頭「動議」須附議；先提議先表決、多數決，同票時對事由主席是否加入投票決定，對人選舉抽籤。','權宜問題處理議場突發事故妨害權利（如太吵）；秩序問題糾正程序錯誤。共同討論時兼顧尊重少數、理性溝通及規範。'],
+ [['學生自治','學生在校規及社會規範下參與公共事務。'],['自治規範','班級公約、社團章程等共同規則。'],['主席','主持會議、維持秩序與宣布結果。'],['司儀','宣讀會議程序。'],['紀錄','詳實記載報告、票數、表決與決議。'],['附署','會前書面提案須有其他出席人支持。'],['附議','會中口頭動議須有其他出席人支持。'],['權宜問題','排除會場突發妨礙個人或團體權利的事故。'],['秩序問題','請主席糾正會議程序錯誤。'],['多數決','依表決多數作決議，同時尊重少數意見。']],
+ [['班會太吵，聽不見發言者，應提出什麼？','權宜問題，請主席排除妨礙會議的情況。'],['主席跳過討論流程直接表決，應提出？','秩序問題，請主席糾正程序。'],['班長選舉同票與班服選擇同票如何處理？','對人抽籤；對事由主席是否加入投票決定。']],
+ [Q('班會中某同學聽不見發言，欲請主席制止喧鬧，應提？','權宜問題',['秩序問題','書面提案','散會'],'權宜處理突發事故影響權利。'),Q('負責宣讀會議程序者為何？','司儀',['主席','紀錄','指導老師'],'主席主持，司儀宣讀，紀錄記載。'),Q('口頭提出動議，需要誰的何種支持？','至少一名出席人附議',['老師代為表決','至少一人附署','主席直接通過'],'附署為書面提案，附議是口頭動議。'),S('寫出學生自治三個步驟。','成立自治組織、訂定自治規範、推展自治活動。',['組織','規範|公約|章程','活動']),S('班會「多數決」之後，少數意見應如何處理？','尊重少數表達的權利，理性聆聽並遵守合法共同決議。',['尊重|聆聽','少數','決議|規範|多數'])],
+ T('你是班會主席，怎樣主持班服款式的提案、討論和表決才符合民主精神？','允許同學提出動議並附議，讓每人充分討論與尊重不同意見；依程序多數決，宣布結果並由紀錄記下，對事平票可看主席是否加入投票。',['動議|提案','附議|附署','討論','多數決|投票','尊重|少數','紀錄|宣布'],'如果班服表決時兩方同票，該用抽籤還是主席是否加入投票？'));
+
+UNITS.find(u=>u.id==='ma24').notes.push('正底數 a＞1 時，正整數指數越大乘方越大；0＜a＜1 時，指數越大乘方越小。先把乘方算完再做四則運算。');
+UNITS.find(u=>u.id==='ma24').teach.model+=' 例如 2²×2³＝2⁵，而 (2²)³＝2⁶。';
+UNITS.find(u=>u.id==='ch8').teach.model+=' 紙船因此象徵母愛。';
+UNITS.find(u=>u.id==='ma31').notes.push('含分母的一元一次式先通分，例如 (x−3)/6 − (x−1)/10＝[5(x−3)−3(x−1)]/30＝(x−6)/15。');
+UNITS.find(u=>u.id==='bi52').notes.push('實驗5-1 接尺：受試者手指對準尺的0刻度，看到尺落下立即夾住；量5次下落距離的平均值再查表。尺落距離越長通常代表反應時間越久，接尺屬有意識行為。');
+UNITS.find(u=>u.id==='biexp').notes.push('Ch.4 探討活動：向日葵莖維管束環狀排列、玉米散生排列；觀察魚尾血流時先找微血管，流入為小動脈、流出為小靜脈，複式顯微鏡下影像與實際方向相反。');
+
+// Additional vocabulary directly connected to the textbook exercises and review pages.
+const glossaryExtras = {
+  ch7:[['唳','鳥類高聲鳴叫，讀 ㄌㄧˋ。'],['徐','緩慢。'],['以','在「徐噴以煙」中表示用。'],['盡為所吞','全部被吞食，「為」表示被動。'],['呀然','吃驚的樣子，呀讀 ㄒㄧㄚ。'],['鞭數十','鞭打數十下，鞭作動詞。']],
+  ch8:[['斑雜','色彩雜亂。'],['年事','年齡。'],['涎著臉','厚著臉皮，涎讀 ㄒㄧㄢˊ。'],['以物寫情','藉由紙船這件物品和童年回憶呈現母愛。']],
+  chage:[['襁褓','嬰孩或嬰兒時期。'],['周晬','滿一周歲。'],['總角','幼年或童年。'],['半百','五十歲。']],
+  ma31:[['一元一次式','可以寫成 ax+b（且 a≠0）的一種文字的一次代數式。'],['係數為 −1','通常寫成 −x；係數為 1 則寫成 x。']],
+  bi44:[['抗體','能與特定病原體相關抗原結合的物質，與專一性防禦有關。'],['發炎反應','第二道防線，可能出現局部紅、腫、熱、痛。'],['過敏原','引起過敏反應的物質，例如花粉、塵蟎。']],
+  biexp:[['魚尾血液流動','微血管前為小動脈，後為小靜脈；顯微鏡中的影像與實際方向相反。'],['環狀、散生維管束','向日葵莖環狀，玉米莖散生。']],
+  bi52:[['反應時間','從接受刺激到產生反應經過的時間。']],
+  bi53:[['巨人症','成長期生長激素過多，骨骼過度增長。'],['侏儒症（教材用語）','成長期生長激素分泌過少造成身材過度矮小。']],
+  hi4:[['朱一貴事件','1721年民變，清廷其後增設彰化縣、淡水廳。'],['林爽文事件','1786年民變，城牆防禦政策的轉變與此等民變有關。']],
+  ge3:[['高原','地勢高而寬廣，地表起伏不大。'],['海拔高度','以海水面為基準測量的高度。'],['河谷與山脊','等高線V字尖端指高處為河谷，低處為山脊。']],
+  ge5:[['等壓線','連接相同氣壓處的線。'],['衛星雲圖','呈現雲層型態與動態，以了解天氣狀況。'],['北回歸線','臺灣南北氣候區分的參考線，約北緯23.5度。']],
+  ci52:[['臨時動議','討論事項後提出與原提案無關的其他議題。'],['公民德性','遵守共同規範、理性溝通、尊重不同意見並參與公共事務。']]
+};
+for(const [id,words] of Object.entries(glossaryExtras))UNITS.find(u=>u.id===id).terms.push(...words);
+UNITS.find(u=>u.id==='ge5').notes.push('地面天氣圖用等壓線表示氣壓，高低壓的位置與強弱可推測天氣；衛星雲圖顯示雲的分布與移動。');
+UNITS.find(u=>u.id==='bi44').notes.push('過敏是防禦系統將某些原本無害物質視為威脅而產生反應；疫苗原理利用專一性免疫記憶。');
+UNITS.find(u=>u.id==='ch7').questions[4].prompt='說出文章第三段中，叢草與蟲蟻分別被想像成什麼。';
+UNITS.find(u=>u.id==='ch7').questions[4].answer='叢草→樹林，蟲蟻→野獸。';
+UNITS.find(u=>u.id==='ge5').questions[3].prompt='根據表格中的最暖月和最冷月月均溫，求年溫差。';
+UNITS.find(u=>u.id==='ge5').questions[3].table={head:['月份','月均溫'],rows:[['1月','16℃'],['4月','22℃'],['7月','29℃'],['10月','24℃']]};
+UNITS.find(u=>u.id==='biexp').questions[1].table={head:['條件','甲','乙'],rows:[['葉片','有','無'],['葉柄長度','25cm','25cm'],['起始液量','10mL','10mL']]};
+UNITS.find(u=>u.id==='ma31').questions[3]=S('化簡 (x−3)/6 − (x−1)/10。','(x−6)/15。',['(x−6)/15|(x-6)/15|(2x−12)/30|(2x-12)/30'],'公分母30，分子5(x−3)−3(x−1)＝2x−12，約分得(x−6)/15。');
+
+UNITS.forEach(u => {
+  u.questions.forEach((q,i)=>{q.id=`${u.id}-q${i+1}`;q.unit=u.id;q.subject=u.subject;});
+  u.cards=u.terms.map(([front,back],i)=>({id:`${u.id}-f${i+1}`,unit:u.id,subject:u.subject,front:`「${front}」的意義、功能或對應為何？`,back,term:front}));
+});
+
+
+const $ = id => document.getElementById(id);
+const subject = id => SUBJECTS.find(s=>s.id===id);
+const chapter = id => UNITS.find(u=>u.id===id);
+const allQuestions = UNITS.flatMap(u=>u.questions);
+const allCards = UNITS.flatMap(u=>u.cards);
+const question = id => allQuestions.find(q=>q.id===id);
+const cardById = id => allCards.find(c=>c.id===id);
+const e = str => String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const asDate = value => new Date(value+'T12:00:00');
+const addDays = (value,n)=>{const d=asDate(value);d.setDate(d.getDate()+n);return dateKey(d);};
+const today = () => dateKey(new Date());
+const dateDiff = (a,b)=>Math.round((asDate(a)-asDate(b))/86400000);
+const md = d=>`${asDate(d).getMonth()+1}/${asDate(d).getDate()}`;
+const week = d=>`週${'日一二三四五六'[asDate(d).getDay()]}`;
+const percent = (n,d)=>d?Math.round(100*n/d):0;
+const clamp = (n,min,max)=>Math.min(max,Math.max(min,n));
+const storageKey='study';
+const defaultSettings={exam:'2026-12-31',regular:90,holiday:450,holidays:['2026-12-25','2026-12-26','2026-12-27'],weak:[]};
+const initialState={settings:defaultSettings,read:{},tasks:{},cards:{},wrong:{},attempts:[],teach:{},exam:null};
+let state;
+try{const saved=progress.read(storageKey);state={...initialState,...saved,settings:{...defaultSettings,...saved?.settings}};}catch{state=structuredClone(initialState);}
+let toastTimer;
+function save(){try{progress.write(storageKey,state);}catch{toast('瀏覽器目前無法儲存進度，可在設定頁下載備份。');}}
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2500);}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const activeWeak = () => {
+  const chosen=state.settings.weak||[];
+  const diag=state.attempts.findLast(a=>a.mode==='diagnostic');
+  const ranked=diag?SUBJECTS.filter(s=>diag.bySubject[s.id]?.possible).sort((a,b)=>diag.bySubject[a.id].score/diag.bySubject[a.id].possible-diag.bySubject[b.id].score/diag.bySubject[b.id].possible).filter(s=>diag.bySubject[s.id].score<diag.bySubject[s.id].possible*.8).slice(0,3).map(s=>s.id):[];
+  return [...new Set([...chosen,...ranked])];
+};
+function unitStats(u){const reviewed=u.cards.filter(c=>state.cards[c.id]?.rating==='easy').length;const checked=state.attempts.some(a=>a.units?.includes(u.id));return {read:!!state.read[u.id],reviewed,checked,maturity:state.teach[u.id]?.score||0};}
+function subjectProgress(id){const units=UNITS.filter(u=>u.subject===id);return percent(units.filter(u=>state.read[u.id]).length,units.length);}
+function uiSubject(s){return `style="--subject:${s.color};--bar:${s.color}"`;}
+const badge=(label,kind='')=>`<span class="tag ${kind}">${e(label)}</span>`;
+const label=u=>`<span class="unit-label" ${uiSubject(subject(u.subject))}>${subject(u.subject).name} · ${e(u.code)}</span>`;
+const track=(n,color='')=>`<div class="progress-track"${color?` style="--bar:${color}"`:''}><div style="width:${clamp(n,0,100)}%"></div></div>`;
+const button=(txt,route,kind='')=>`<button class="btn ${kind}" data-go="${e(route)}">${e(txt)}</button>`;
+const head=(title,sub,action='')=>`<div class="page-heading"><div><h1>${e(title)}</h1>${sub?`<p class="muted">${e(sub)}</p>`:''}</div>${action}</div>`;
+function chips(selected,all=true){return `<div class="filterbar">${(all?[{id:'all',name:'全部科目'},...SUBJECTS]:SUBJECTS).map(s=>`<button class="chip ${s.id===selected?'active':''}" data-filter="${s.id}">${s.name}</button>`).join('')}</div>`;}
+const assetPrefix=document.currentScript?.src?'../':'';
+function sourceLine(u){return `<p class="source-line">教材範圍 · ${e(u.pages)}</p>`;}
+function subjectCard(s){const units=UNITS.filter(u=>u.subject===s.id);const read=units.filter(u=>state.read[u.id]).length;return `<a class="card subject-card" href="#chapters/${s.id}" ${uiSubject(s)}><div class="card-top"><span class="subject-icon">${s.symbol}</span><span class="side-arrow">↗</span></div><h3>${s.name} ${activeWeak().includes(s.id)?badge('加強','warn'):''}</h3><p>${e(s.scope)}</p>${track(percent(read,units.length),s.color)}<div class="subject-status"><span>${read}/${units.length} 章節</span><span>${percent(read,units.length)}%</span></div></a>`;}
+
+// Each paper is followed by a separate correction task, so both can be checked off.
+const papersBySubject={
+  '國文':'先找出題幹關鍵字，核對課文或南叢對照表。閱讀題圈出支持答案的句子。',
+  '數學':'遮住詳解重算，寫出出錯的那一步。計算題核對過程分，再代回驗算。',
+  '生物':'重畫循環或神經路徑，對照實驗的操作、控制和應變變因。',
+  '社會':'分公民、歷史、地理整理錯因，回查題組圖表、關鍵年代與議事程序。'
+};
+const rounds=[
+  {title:'第一回 · 找出弱點',order:['數學','國文','生物','社會'],
+    before:['國文與南叢暖身','chapters/ch','回想兩課主旨與修辭，再比對十五歲、十六歲、二十歲的稱謂。'],
+    after:['整理第一回錯題','paper/全部/1','每科挑最不確定的一題，記下錯因、正確觀念和需要回看的章節。']},
+  {title:'第二回 · 檢查進步',order:['生物','數學','社會','國文'],
+    before:['回想第一回失分觀念','chapters/bi','閉書畫出體循環與肺循環，回想第一回最常錯的兩個觀念。'],
+    after:['重做第一回難題','paper/全部/1','遮住答案，重做第一回沒把握的題目。把仍答不出的概念標為難卡。']},
+  {title:'第三回 · 考前演練',order:['國文','社會','數學','生物'],
+    before:['考前圖表與公式','chapters/ge','先看等高線、海岸、氣候圖，再回想指數律和方程式的驗算步驟。'],
+    after:['彙整三回錯題','paper/全部','按科目記下三回重複出錯的題號，圈出接下來三天要重做的題目。']}
+];
+function roundTasks(round){
+  const plan=rounds[round-1];
+  const tasks=[{id:'prep',title:plan.before[0],route:plan.before[1],desc:plan.before[2],weight:40}];
+  plan.order.forEach((name,i)=>{
+    const title=name+'第'+['一','二','三'][round-1]+'回';
+    const paper={name,round};
+    tasks.push({id:'paper-'+name,kind:'paper',paper,title,desc:'閉書作答，先做有把握的題目，交卷前檢查漏答。',weight:50});
+    tasks.push({id:'correct-'+name,kind:'correct',paper,title:title+' · 訂正錯題',desc:papersBySubject[name],weight:35});
+    if(i<3)tasks.push({id:'break-'+i,kind:'break',title:'休息',desc:i===1?'午餐另計，回來再開始下半天的試卷。':'離開座位，讓眼睛休息。',weight:10});
+  });
+  tasks.push({id:'wrap',title:plan.after[0],route:plan.after[1],desc:plan.after[2],weight:40});
+  return tasks;
+}
+const fixedPlan=[
+  {title:'診斷與啟動',tasks:[['全科診斷','exam/diagnostic','20個單元各一題，找出弱點'],['訂正診斷與重寫','review','將錯題解釋寫成一句話'],['指數律＋兒時記趣','chapters/ma/ma24','公式、修辭與物外之趣']]},
+  {title:'語文與計算',tasks:[['國文 L7、L8','chapters/ch','閉書說主旨、修辭及例子'],['代數式的化簡','chapters/ma/ma31','分配律與同類項手算'],['生物循環路徑','chapters/bi/bi44','畫出血液路徑；翻卡']]},
+  ...rounds.map((round,i)=>({title:round.title,tasks:roundTasks(i+1)})),
+  {title:'數學與生物 · 錯題重做',tasks:[
+    ['數學三回錯題','paper/數學','重做三回失分最多的計算題與填充題，寫出完整過程。'],
+    ['生物三回錯題','paper/生物','重畫血液與神經傳導路徑，重做實驗圖表題。'],
+    ['訂正重做時仍答錯的題目','weak','對照詳解，寫下哪一步出錯，再閉書說出正確觀念。']
+  ]},
+  {title:'國文與社會 · 錯題重做',tasks:[
+    ['國文三回錯題','paper/國文','重做字音字形、南叢與閱讀失分題，找出判斷依據。'],
+    ['社會三回錯題','paper/社會','依序檢查公民情境、歷史年代與地理圖表的錯題。'],
+    ['訂正並回想易混淆的詞語','cards/hard','把不熟的詞義、年齡代稱與年代配對再練一次。']
+  ]},
+  {title:'考前收束 · 最後訂正',tasks:[
+    ['四科反覆出錯的題目','paper/全部','從四科各挑一至兩題，遮住答案重做。'],
+    ['最後一次訂正','weak','逐題核對正解，補上漏掉的公式、條件或判斷依據。'],
+    ['六科重點回想','chapters','用各章一頁備忘錄檢查公式、循環路徑、年代、地圖與班會用語。']
+  ]}
+];
+function routeWeak(index=0){
+  const weak=activeWeak();
+  const scores=new Map();
+  for(const a of state.attempts){
+    for(const [id,result] of Object.entries(a.byUnit||{})){
+      if(result.possible)scores.set(id,result.score/result.possible);
+    }
+  }
+  const candidates=UNITS.filter(u=>(scores.has(u.id)&&scores.get(u.id)<.8)||weak.includes(u.subject));
+  candidates.sort((a,b)=>(scores.get(a.id)??.7)-(scores.get(b.id)??.7));
+  const chosen=candidates[index]||candidates[0];
+  return chosen?`chapters/${chosen.subject}/${chosen.id}`:`chapters/${weak[0]||'all'}`;
+}
+function calendar(){
+  const start=addDays(state.settings.exam,-8);
+  return fixedPlan.map((p,i)=>{
+    const date=addDays(start,i);
+    const holiday=state.settings.holidays.includes(date);
+    const minutes=holiday?state.settings.holiday:state.settings.regular;
+    const blocks=p.tasks.map((task,j)=>{
+      if(!Array.isArray(task))return task;
+      const [title,route,desc]=task;
+      return {id:i<2?String(j):'review-'+j,title,desc,weight:30,route:route==='weak'?routeWeak():route};
+    });
+    const sum=blocks.reduce((n,b)=>n+b.weight,0);
+    let cumulative=0;
+    const tasks=blocks.map(b=>{
+      const previous=Math.round(cumulative*minutes/sum);
+      cumulative+=b.weight;
+      return {...b,id:date+'-'+b.id,minutes:Math.round(cumulative*minutes/sum)-previous};
+    });
+    return {...p,date,holiday,minutes,tasks};
+  });
+}
+const selectedPlan = ()=>{const days=calendar();return days.find(d=>d.date===today())||days.find(d=>d.date>today())||days.at(-1);};
+function paperLink(name,round,review,text){
+  const file=({國文:"chinese",數學:"math",生物:"biology",社會:"social"})[name]+".html";
+  const href=assetPrefix+file+'#paper-'+round+(review?'-review':'');
+  return '<a class="paper-link" href="'+href+'" target="_self">'+e(text)+' ↗</a>';
+}
+function taskLinks(t){
+  if(t.paper)return paperLink(t.paper.name,t.paper.round,t.kind==='correct',t.title);
+  if(t.kind==='break')return '<strong>'+e(t.title)+'</strong>';
+  if(t.route.startsWith('paper/')){
+    const [,name,roundNumber]=t.route.split('/');
+    const names=name==='全部'?Object.keys(papersBySubject):[name];
+    const numbers=roundNumber?[Number(roundNumber)]:[1,2,3];
+    return '<strong>'+e(t.title)+'</strong><div class="paper-links">'+names.flatMap(subject=>numbers.map(round=>paperLink(subject,round,true,(name==='全部'?subject+' ':'')+'第'+round+'回'))).join('')+'</div>';
+  }
+  return '<a href="#'+e(t.route)+'">'+e(t.title)+' ↗</a>';
+}
+function taskRows(day){
+  const rows=day.tasks.map(t=>{
+    const done=state.tasks[t.id];
+    const check='<input aria-label="完成'+e(t.title)+'" type="checkbox" data-task="'+t.id+'" '+(done?'checked':'')+'>';
+    return '<div class="task-row '+(done?'done ':'')+(t.kind||'')+'">'+check+'<div><div class="task-title">'+taskLinks(t)+'</div><span class="task-meta">'+e(t.desc)+'</span></div><span class="task-time">'+t.minutes+' 分</span></div>';
+  });
+  return '<div class="task-list">'+rows.join('')+'</div>';
+}
+function mockProgress(days){
+  const blocks=days.flatMap(day=>day.tasks);
+  const count=kind=>blocks.filter(t=>t.kind===kind&&state.tasks[t.id]).length;
+  return '試卷 '+count('paper')+' / 12 · 訂正 '+count('correct')+' / 12';
+}
+function home(){const day=selectedPlan();const remaining=dateDiff(state.settings.exam,today());const read=UNITS.filter(u=>state.read[u.id]).length;const reviewed=allCards.filter(c=>state.cards[c.id]).length;const hard=allCards.filter(c=>state.cards[c.id]?.rating==='hard').length;const last=state.attempts.at(-1);const weak=activeWeak();const diag=state.attempts.findLast(a=>a.mode==='diagnostic');const done=day.tasks.filter(t=>state.tasks[t.id]).length;return `<section class="hero"><div class="hero-copy"><span class="eyebrow">${md(state.settings.exam)}　期末抽考</span><h1>期末抽考<br>六科學習計畫</h1><p>三天完成十二份進階試卷，每回作答後立即訂正，再用考前三天重做錯題。</p><div class="actions">${button('查看今日計畫 →','plan')}${button('瀏覽章節','chapters','secondary')}</div></div><div class="hero-meta"><div class="count-ring" style="--ring:${clamp((8-Math.max(remaining,0))/8*100,0,100)}%"><div class="ring-content"><b>${Math.max(remaining,0)}</b><small>${remaining===0?'就是今天':'天倒數'}</small></div></div><div><div class="hero-date">${md(state.settings.exam)} ${week(state.settings.exam)}</div><div class="mini">${remaining<0?'考試日期已過':`${day.holiday?'假日加強':'每日練習'} ${day.minutes} 分鐘`}</div></div></div></section><div class="metric-grid"><div class="card metric"><span class="metric-label">已完成講義</span><span class="metric-value">${read}<small>/ ${UNITS.length} 章</small></span></div><div class="card metric"><span class="metric-label">已複習記憶卡</span><span class="metric-value">${reviewed}<small>/ ${allCards.length}</small></span></div><div class="card metric"><span class="metric-label">最近測驗</span><span class="metric-value">${last?last.score:'—'}<small>${last?'分':'尚未作答'}</small></span></div><div class="card metric"><span class="metric-label">最難卡片</span><span class="metric-value">${hard}<small>張</small></span></div></div><div class="section-head"><h2>今日複習 · ${md(day.date)} ${week(day.date)}</h2><a href="#plan/${day.date}">查看完整日曆 ↗</a></div><div class="columns"><section class="panel"><div class="detail-head"><div><h3>${e(day.title)}</h3><p>${day.minutes} 分鐘 · ${done}/${day.tasks.length} 已完成</p></div>${badge(day.holiday?'假日加強':'日常計畫',day.holiday?'warn':'')}</div>${track(percent(done,day.tasks.length))}${taskRows(day)}</section><section class="panel"><h3>你的加強方向</h3>${weak.length?`<p class="muted small">依最近診斷、設定科目安排。</p><div class="chart">${weak.map(id=>{const s=subject(id);const d=diag?.bySubject[id];return `<div class="chart-row" ${uiSubject(s)}><strong>${s.name}</strong><div class="chart-line"><span style="width:${d?percent(d.score,d.possible):20}%"></span></div><span>${d?percent(d.score,d.possible)+'%':'手動'}</span></div>`;}).join('')}</div><div class="actions" style="margin-top:18px">${button('優先加強',routeWeak(),'secondary')}</div>`:`<p class="muted" style="margin:9px 0 14px">先做診斷測驗，系統會依各科答題結果排序低分科目，安排錯題練習與考前難卡複習。</p>${button('做 20 題診斷','exam/diagnostic','secondary')}`}</section></div><div class="section-head"><h2>六科抽考範圍</h2><a href="#chapters">全部 ${UNITS.length} 個單元 ↗</a></div><div class="subject-grid">${SUBJECTS.map(subjectCard).join('')}</div>`;}
+function colorPractice(){
+  const src=assetPrefix+'chinese.html'+'#colors';
+  return head('南叢 · 顏色辨正','第 8 頁補充卷 · 50 題，作答後可逐題訂正。',button('回學習日曆','plan','secondary'))+
+    '<iframe class="color-practice" title="南叢顏色辨正補充卷" src="'+src+'"></iframe>';
+}
+function plan(date){
+  const days=calendar();
+  const day=days.find(d=>d.date===date)||selectedPlan();
+  const total=days.reduce((n,d)=>n+d.minutes,0);
+  const completed=days.flatMap(d=>d.tasks).filter(t=>state.tasks[t.id]).reduce((n,t)=>n+t.minutes,0);
+  const blocks=day.tasks;
+  const minutesFor=kind=>blocks.filter(t=>t.kind===kind).reduce((n,t)=>n+t.minutes,0);
+  const study=day.minutes-minutesFor('break');
+  const review=minutesFor('correct');
+  const details=review?'作答 '+minutesFor('paper')+' 分 · 訂正 '+review+' 分 · 暖身與複習 '+(study-review-minutesFor('paper'))+' 分 · 休息 '+minutesFor('break')+' 分':'複習 '+day.minutes+' 分鐘';
+  const dates=days.map(d=>{
+    const done=d.tasks.filter(t=>state.tasks[t.id]).length;
+    return '<button class="day '+(d.holiday?'holiday ':'')+(d.date===day.date?'active':'')+'" data-go="plan/'+d.date+'"><div class="day-top"><strong>'+md(d.date)+'</strong>'+(d.date===today()?badge('今天'):d.holiday?badge('假日','warn'):'')+'</div><span>'+week(d.date)+' · '+d.minutes+' 分鐘</span><b>'+e(d.title)+'</b>'+track(percent(done,d.tasks.length))+'<span>'+done+'/'+d.tasks.length+' 項完成</span></button>';
+  }).join('');
+  return head('學習日曆',md(days[0].date)+'–'+md(days.at(-1).date)+' · 考前八天 · '+(total/60).toFixed(1).replace(/\.0$/,'')+' 小時',button('調整時間','settings','secondary'))+
+    '<div class="callout"><strong>'+mockProgress(days)+'</strong><p>點試卷名稱開始作答。交卷後回到日曆，點「訂正錯題」查看該回失分題。作答與訂正完成後分別勾選。</p></div>'+
+    '<div class="actions" style="margin-top:12px">'+button('南叢補充卷 · 顏色辨正 50 題 →','exam/colors','secondary')+'</div>'+
+    '<div class="section-head"><h2>倒數計畫</h2><span class="small muted">已完成 '+completed+' / '+total+' 分鐘</span></div><div class="calendar-grid">'+dates+'</div>'+
+    '<section class="panel"><div class="detail-head"><div><h2>'+md(day.date)+' '+week(day.date)+' · '+e(day.title)+'</h2><p>'+details+'</p></div>'+badge('倒數 '+dateDiff(state.settings.exam,day.date)+' 天',day.holiday?'warn':'')+'</div>'+taskRows(day)+'</section>'+
+    '<div class="section-head"><h2>訂正方法</h2></div><div class="columns"><div class="panel"><h3>當天訂正</h3><p class="muted small">先遮住詳解再做一次。寫下錯因，核對課本或解析後，標出最需要重做的題號。猜對的題目也要檢查。</p></div><div class="panel"><h3>隔天回想</h3><p class="muted small">挑出反覆失分的題目，先閉書回答，再檢查能否說出做法或判斷依據。</p></div></div>';
+}
+function chapterList(filter='all'){const units=UNITS.filter(u=>filter==='all'||u.subject===filter);return `${head('章節講義','從基本概念到例題、理解檢查，照考試範圍逐一複習。')}${chips(filter)}<div class="searchrow"><input id="unitSearch" type="search" placeholder="搜尋章節關鍵字，例如 胰島素、等高線…" aria-label="搜尋章節"><span class="muted small" id="unitCount">${units.length} 個單元</span></div><div class="unit-grid" id="unitGrid">${units.map(unitTile).join('')}</div><div class="callout" style="margin-top:18px">每章使用課本、教材圖解與練習題型整理，題目為另外編寫。詳細來源可在各章底部開啟。年齡代稱另附常見詞彙，作文練習以 L7、L8 寫作技巧延伸。</div>`;}
+function unitTile(u){const st=unitStats(u);return `<article class="card unit-card">${label(u)}<h3><a href="#chapters/${u.subject}/${u.id}" style="color:var(--ink)">${e(u.title)}</a></h3><p>${e(u.summary)}</p><div class="actions">${button('開始閱讀',`chapters/${u.subject}/${u.id}`,'small')}${st.read?badge('已讀完'):badge('未完成','neutral')}${st.checked?badge('已測驗'):''}</div><span class="small muted">${u.terms.length} 概念 · 3 例題 · 5 檢測題</span></article>`;}
+function flow(parts){return `<div class="flow">${parts.map((p,i)=>`${i?'<span class="flow-arrow">→</span>':''}<span class="flow-node">${e(p)}</span>`).join('')}</div>`;}
+function compareTable(headings,rows){return `<div class="compare-scroll"><table class="profile-table"><thead><tr>${headings.map(h=>`<th>${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((v,i)=>`<td>${i===0?'<strong>':''}${e(v)}${i===0?'</strong>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+function unitDiagram(u){let markup='';switch(u.id){
+  case 'bi44':markup=`<h3>體循環</h3>${flow(['左心室','主動脈','全身微血管','大靜脈','右心房'])}<h3>肺循環</h3>${flow(['右心室','肺動脈','肺部微血管','肺靜脈','左心房'])}<h3>淋巴回流</h3>${flow(['血漿','組織液','淋巴','靜脈'])}`;break;
+  case 'bi52':markup=`<h3>有意識的動作</h3>${flow(['受器','感覺神經元','大腦（可經脊髓）','運動神經元','肌肉'])}<h3>脊髓反射</h3>${flow(['受器','感覺神經元','脊髓','運動神經元','動器'])}`;break;
+  case 'bi53':markup=compareTable(['腺體','激素','作用'],[['腦垂腺','生長激素','生長'],['甲狀腺','甲狀腺素','促進代謝'],['副甲狀腺','副甲狀腺素','調節血鈣'],['胰島','胰島素／升糖素','降／升血糖'],['腎上腺','腎上腺素','提高心跳、血糖'],['性腺','性激素','第二性徵']]);break;
+  case 'biexp':markup=compareTable(['項目','甲（有葉）','乙（無葉）'],[['開始液量','10 mL','10 mL'],['控制條件','長度、粗細、時間相同','同甲'],['結果','液面下降較多','液面下降較少'],['推論','葉片蒸散旺盛','蒸散較少']]);break;
+  case 'hi4':markup=compareTable(['時間','事件／建設'],[['1874','牡丹社事件 · 沈葆楨來臺'],['1875','二府八縣四廳，增設臺北府'],['1884','清法戰爭 · 劉銘傳來臺'],['1885','臺灣建省'],['1887','三府十一縣三廳一直隸州'],['1891','基隆至臺北鐵路通車'],['1893','臺北至新竹通車（繼任巡撫）']]);break;
+  case 'hi5':markup=compareTable(['水圳','地點','興建者'],[['瑠公圳','臺北盆地','郭錫瑠父子'],['貓霧捒圳','臺中盆地','張達京'],['八堡圳','彰化平原','施世榜'],['曹公圳','高雄地區','曹謹']]);break;
+  case 'ge3':markup=`<div class="contour-grid">${[true,false].map(dense=>`<div class="contour-example"><div class="contours ${dense?'dense':''}">${[0,1,2,3].map(i=>`<span style="--i:${i}">${100+i*100}</span>`).join('')}</div><strong>${dense?'線密 → 坡度陡':'線疏 → 坡度緩'}</strong></div>`).join('')}</div><p class="small muted">此為等高線示意，超過最內圈時，高度須依等高距推斷。</p>`;break;
+  case 'ge4':markup=compareTable(['海岸','代表地形','利用'],[['北部','岬灣','漁港、海運'],['西部','沙岸、潟湖','養殖、鹽業'],['南部','珊瑚礁','觀光'],['東部','斷層、海崖','港灣少']]);break;
+  case 'ge5':markup=compareTable(['季節','風向','降水'],[['冬季','東北季風','北、東北部迎風多雨；西南少雨'],['夏季','西南季風','雨量普遍增多'],['5–6月','梅雨鋒面','可能長時間降雨'],['夏秋','颱風','強風豪雨']]);break;
+  case 'ci52':markup=flow(['選出主席等','宣布開會','報告事項','討論及表決','臨時動議','散會']);break;
+  case 'chage':markup=compareTable(['年齡','《論語》','其他常考'],[['15','志學','女子及笄'],['20','—','男子弱冠'],['30','而立','—'],['40','不惑','男子強仕'],['50','知命','半百'],['60','耳順','花甲'],['70','從心','古稀']]);break;
+}
+return markup?`<section class="panel section"><h2 style="margin-bottom:12px">關鍵圖解與對照</h2>${markup}</section>`:'';}
+const writingTopics=['藏在生活裡的溫暖','一次讓我成長的經驗','我的小小發現'];
+function writingPractice(){const w=state.writing||{topic:0,body:'',scores:[0,0,0]};return `<section class="panel section"><h2>段考作文實作</h2><p class="small muted">挑一個題目，建議用 40 分鐘完整寫作，再用下列三項標準自評（每項 0–2 分）。</p><label class="field" style="margin-top:12px"><strong>練習題目</strong><select id="writingTopic">${writingTopics.map((t,i)=>`<option value="${i}" ${i===w.topic?'selected':''}>${e(t)}</option>`).join('')}</select></label><label class="field" style="margin-top:12px"><strong>開始寫作</strong><textarea id="writingBody" style="min-height:220px" placeholder="先列大綱，再用完整段落敘述。">${e(w.body)}</textarea></label><p class="small muted" id="writingCount">目前約 ${w.body.replace(/\s/g,'').length} 字 · 自動儲存</p><div class="field-grid" style="margin-top:14px">${['題意與具體內容','段落組織與轉折','遣詞造句與標點'].map((t,i)=>`<label class="field"><strong>${t}</strong><select data-writing-grade="${i}">${[0,1,2].map(n=>`<option value="${n}" ${w.scores[i]===n?'selected':''}>${n} 分${n===2?'（清楚完整）':n===1?'（尚待加強）':'（缺少）'}</option>`).join('')}</select></label>`).join('')}</div><div class="callout" style="margin-top:13px">作文自評 <strong id="writingScore">${w.scores.reduce((a,b)=>a+b,0)} / 6</strong></div></section>`;}
+function chapterDetail(u){const s=subject(u.subject);const st=unitStats(u);return `<div class="print-hidden">${head(u.title,`${s.name} · ${u.code} · ${u.pages}`,`<div class="actions">${button('← 章節列表',`chapters/${s.id}`,'secondary')}<button class="btn ${st.read?'secondary':''}" data-mark-read="${u.id}">${st.read?'✓ 已完成閱讀':'標記完成閱讀'}</button></div>`)}<div class="unit-content"><div><section class="panel section"><h2>先讀懂</h2><p style="margin-top:8px">${e(u.summary)}</p><h3 style="margin-top:16px">和前面學過的內容</h3><p class="muted">${e(u.connection)}</p><h3 style="margin-top:16px">必考觀念</h3><ul class="notes-list">${u.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul>${sourceLine(u)}</section>${unitDiagram(u)}${u.id==='chwrite'?writingPractice():''}<section class="panel section"><h2>三個練習例題</h2><p class="muted small">先在心裡作答，再展開解法。</p>${u.examples.map(([p,a],i)=>`<details class="example"><summary>例 ${i+1}　${e(p)}</summary><div class="answer"><strong>解法</strong><p>${e(a)}</p></div></details>`).join('')}</section><section class="panel section"><h2>理解檢查</h2><p class="muted small">五道題目涵蓋基本概念與應用。</p><ol class="check-list">${u.questions.map((q,i)=>`<li><span>${i+1}. ${q.type==='mc'?'選擇':'簡答'}</span>${e(q.prompt)}</li>`).join('')}</ol>${button('開始 5 題檢查',`exam/unit/${u.id}`)}</section></div><div><section class="panel section memo"><div class="detail-head"><div><h2>一頁備忘錄</h2><p class="mini-tip">考前快速回想</p></div><button class="btn small secondary" id="printMemo">列印／PDF</button></div><ul class="notes-list">${u.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul></section><section class="panel section"><h2>術語詞典</h2><div class="terms">${u.terms.map(([a,b])=>`<div class="term-row"><strong>${e(a)}</strong><span>${e(b)}</span></div>`).join('')}</div><div class="actions" style="margin-top:15px">${button('練本章閃卡',`cards/unit/${u.id}`,'secondary')}${button('從頭講解',`teach/${u.id}`,'secondary')}</div></section></div></div></div><section class="memo-print"><h1>${e(s.name)} ${e(u.code)} · ${e(u.title)}</h1><p>${e(u.summary)}</p><h2>重要觀念</h2><ul class="notes-list">${u.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul><h2>必懂術語</h2><div class="terms">${u.terms.map(([a,b])=>`<div class="term-row"><strong>${e(a)}</strong><span>${e(b)}</span></div>`).join('')}</div><p class="small">教材 ${e(u.pages)} · ${md(state.settings.exam)} 期末抽考</p></section>`;}
+
+// Diagnostic, mixed assessments, and chapter practice.
+const modes=[{id:'diagnostic',name:'全科診斷',desc:'20題選擇題 · 約25分鐘 · 每個單元各一題'},{id:'full',name:'全科模擬考',desc:'40題混合 · 建議60分鐘 · 六科依範圍分配'},{id:'subject',name:'單科練習',desc:'該科全部理解題 · 選擇＋簡答'},{id:'weak',name:'弱點加強',desc:'依診斷或手動選擇科目抽題'},{id:'wrong',name:'錯題再測',desc:'從尚未掌握的錯題重新作答'}];
+const modeName=(mode,id)=>mode==='unit'?`${chapter(id).code} ${chapter(id).title}理解檢查`:mode==='subject'?`${subject(id).name}單科練習`:modes.find(m=>m.id===mode)?.name||'測驗';
+function fullCounts(){const sum=SUBJECTS.reduce((n,s)=>n+s.weight,0);const raw=SUBJECTS.map(s=>({id:s.id,count:Math.floor(40*s.weight/sum),remainder:(40*s.weight/sum)%1}));let missing=40-raw.reduce((n,s)=>n+s.count,0);[...raw].sort((a,b)=>b.remainder-a.remainder).slice(0,missing).forEach(s=>s.count++);return Object.fromEntries(raw.map(s=>[s.id,s.count]));}
+function topicAllocation(counts){return `<details class="example" style="margin-top:14px"><summary>各章主題出題配置</summary>${compareTable(['範圍','每單元約題數'],SUBJECTS.flatMap(s=>{const us=UNITS.filter(u=>u.subject===s.id);const min=Math.floor(counts[s.id]/us.length),max=Math.ceil(counts[s.id]/us.length);return us.map(u=>[`${s.name} ${u.code} ${u.title}`,min===max?String(min):`${min}–${max}`]);}))}<p class="small muted">每個單元至少一題，低分科目可另外進行弱點加強測驗。</p></details>`;}
+function pickMixed(units,count){const picks=[];const queues=units.map(u=>shuffle(u.questions).sort((a,b)=>Number(Boolean(state.wrong[b.id]&&!state.wrong[b.id].mastered))-Number(Boolean(state.wrong[a.id]&&!state.wrong[a.id].mastered))));units.forEach((u,i)=>{const idx=queues[i].findIndex(q=>q.type==='mc');picks.push(queues[i].splice(idx,1)[0]);});while(picks.length<count&&queues.some(q=>q.length)){for(const queue of shuffle(queues)){if(!queue.length||picks.length>=count)continue;const want=picks.filter(q=>q.type==='short').length<picks.length*.33?'short':'mc';const idx=queue.findIndex(q=>q.type===want);picks.push(queue.splice(idx<0?0:idx,1)[0]);}}return picks;}
+function buildExam(mode,id){let questions=[];if(mode==='diagnostic'){questions=UNITS.map(u=>shuffle(u.questions.filter(q=>q.type==='mc'))[0]);}else if(mode==='full'){const counts=fullCounts();for(const s of SUBJECTS)questions.push(...pickMixed(UNITS.filter(u=>u.subject===s.id),counts[s.id]));}else if(mode==='subject'){questions=UNITS.filter(u=>u.subject===id).flatMap(u=>u.questions);}else if(mode==='unit'){questions=chapter(id).questions;}else if(mode==='wrong'){questions=Object.entries(state.wrong).filter(([,v])=>!v.mastered).map(([key])=>question(key)).filter(Boolean);}else if(mode==='weak'){const weak=activeWeak();const units=UNITS.filter(u=>weak.includes(u.subject));questions=units.length?pickMixed(units,Math.min(units.length*5,Math.max(14,units.length*2))):[];}if(!questions.length)return null;
+  return {id:String(Date.now()),mode,scope:id||'',title:modeName(mode,id),items:shuffle(questions).map(q=>({id:q.id,options:q.type==='mc'?shuffle(q.options):[]})),responses:{},index:0,started:Date.now(),suggested:mode==='full'?60:mode==='diagnostic'?25:Math.max(5,Math.ceil(questions.length*1.5))};}
+let examSelect={mode:'diagnostic',subject:'ma',unit:null};
+function examConfig(parts){const direct=parts[1];const id=parts[2];let mode=direct==='unit'?'unit':SUBJECTS.some(s=>s.id===direct)?'subject':modes.some(m=>m.id===direct)?direct:examSelect.mode;if(mode==='unit'&&!chapter(id))mode='diagnostic';if(mode==='unit')examSelect.unit=id;if(SUBJECTS.some(s=>s.id===direct))examSelect.subject=direct;examSelect.mode=mode;const scope=mode==='unit'?id:mode==='subject'?examSelect.subject:null;const counts=fullCounts();const wrongCount=Object.values(state.wrong).filter(v=>!v.mastered).length;const unavailable=(mode==='wrong'&&!wrongCount)||(mode==='weak'&&!activeWeak().length);const countText=mode==='diagnostic'?'20題':mode==='full'?'40題':mode==='unit'?'5題':mode==='subject'?`${UNITS.filter(u=>u.subject===scope).length*5}題`:mode==='wrong'?`${wrongCount}題`:'依弱點抽題';return `${head('診斷與模擬考','使用本次抽考範圍內的原創題目，考後逐題檢討。',state.attempts.length?button('查看作答紀錄','review','secondary'):'')}${state.exam?`<div class="callout" style="margin-bottom:17px">目前有一份未交卷的「${e(state.exam.title)}」，${button('繼續作答','exam/run','small secondary')}</div>`:''}<div class="columns"><section class="panel"><h2>選擇測驗</h2><div class="exam-config" style="margin:14px 0">${modes.map(m=>`<button class="choice-card ${mode===m.id?'active':''}" data-exam-mode="${m.id}"><strong>${m.name}</strong><small>${m.desc}</small></button>`).join('')}${mode==='unit'?`<div class="choice-card active"><strong>${e(chapter(scope).title)}</strong><small>單章五題理解檢查</small></div>`:''}</div>${mode==='subject'?`<label class="field"><strong>選擇科目</strong><select id="examSubject">${SUBJECTS.map(s=>`<option value="${s.id}" ${s.id===scope?'selected':''}>${s.name}</option>`).join('')}</select></label>`:''}${unavailable?`<p class="notice" style="margin:12px 0">${mode==='wrong'?'目前沒有尚未掌握的錯題。先完成一次診斷。':'尚無低分科目，先做診斷或在設定指定弱項。'}</p>`:''}<div class="actions" style="margin-top:18px"><button class="btn" id="startExam" ${unavailable?'disabled':''}>開始${e(modeName(mode,scope))} · ${countText} →</button></div><p class="small muted" style="margin-top:9px">選擇題每題2分，簡答每題4分，換算百分制。簡答先依關鍵詞初評，再對照答案手動修正分數。</p></section><section class="panel"><h2>全科模考配置</h2><p class="small muted">40 題的建議重點比例，依章節範圍及練習需求分配。</p><div class="chart">${SUBJECTS.map(s=>`<div class="chart-row" ${uiSubject(s)}><strong>${s.name}</strong><div class="chart-line"><span style="width:${percent(counts[s.id],40)}%"></span></div><span>${counts[s.id]}題</span></div>`).join('')}</div><div class="callout" style="margin-top:18px"><strong>命題形式</strong><p class="small">參考課本與活動紀錄簿的文意理解、計算、圖表判讀、實驗操作、史料及生活案例。依教材重點設計，實際老師出題比重未提供。</p></div>${topicAllocation(counts)}</section></div>`;}
+function elapsedText(ms){const seconds=Math.max(0,Math.floor(ms/1000));return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
+function examRun(){const a=state.exam;if(!a)return examConfig(['exam']);const idx=clamp(a.index,0,a.items.length-1);const item=a.items[idx];const q=question(item.id);const u=chapter(q.unit);const answer=a.responses[item.id]||'';const answered=a.items.filter(x=>String(a.responses[x.id]||'').trim()).length;return `${head(a.title,`${a.items.length} 題 · 已答 ${answered} 題 · 建議 ${a.suggested} 分鐘`)}<div class="quiz-layout"><div><section class="panel question-card"><div class="detail-head">${label(u)}${badge(`${idx+1}/${a.items.length}`,'neutral')}</div><h2>${e(q.prompt)}</h2>${q.table?compareTable(q.table.head,q.table.rows):''}<p class="small muted">${q.type==='mc'?'選擇一個最佳答案（2分）':'請自行寫出答案，可附計算或理由（4分）'}</p>${q.type==='mc'?`<div class="quiz-options">${item.options.map((opt,i)=>`<button class="option ${answer===opt?'selected':''}" data-answer-index="${i}" aria-pressed="${answer===opt}"><span class="option-letter">${'ABCD'[i]}</span><span>${e(opt)}</span></button>`).join('')}</div>`:`<textarea class="answer-field" id="shortResponse" aria-label="簡答答案" placeholder="輸入你的答案…">${e(answer)}</textarea>`}</section><div class="actions" style="justify-content:space-between"><button class="btn secondary" id="prevQuestion" ${idx===0?'disabled':''}>← 上一題</button>${idx===a.items.length-1?`<button class="btn" id="submitExam">交卷並查看解析 →</button>`:`<button class="btn" id="nextQuestion">下一題 →</button>`}</div></div><aside class="panel"><h3>作答進度</h3><div class="progress-bar-label"><span>完成 ${answered} / ${a.items.length}</span><b id="examTimer">${elapsedText(Date.now()-a.started)}</b></div>${track(percent(answered,a.items.length))}<div class="q-numbers">${a.items.map((x,i)=>`<button class="q-number ${i===idx?'active':''} ${String(a.responses[x.id]||'').trim()?'answered':''}" data-question-index="${i}" aria-label="第${i+1}題">${i+1}</button>`).join('')}</div><p class="muted small" style="margin-top:12px">點題號可跳題。作答會儲存，可稍後繼續。</p><button class="btn secondary" id="submitExamSide" style="width:100%;margin-top:14px">交卷</button></aside></div>`;}
+function norm(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[−–—]/g,'-').replace(/[\s，。、；：！？,;:!?「」『』（）()]/g,'');}
+function containsAnswer(value,term){const v=norm(value),t=norm(term);if(!t)return false;if(/^\d+(\.\d+)?$/.test(t)){return new RegExp(`(^|[^0-9.+-])${t.replace('.','\\.')}($|[^0-9.])`).test(v);}return v.includes(t);}
+function matchCriteria(value,criteria){return criteria.map(g=>({group:g,hit:g.split('|').some(term=>containsAnswer(value,term))}));}
+function grade(q,response){if(q.type==='mc')return response===q.answer?1:0;if(!String(response||'').trim())return 0;const rub=matchCriteria(response,q.criteria);return rub.filter(r=>r.hit).length/rub.length;}
+function calculateAttempt(a){let total=0,earned=0;const bySubject={};const byUnit={};for(const item of a.results){const q=question(item.id);const points=q.type==='mc'?2:4;total+=points;earned+=points*item.fraction;for(const group of [bySubject[q.subject]??=( {possible:0,score:0} ),byUnit[q.unit]??=( {possible:0,score:0} )]){group.possible+=points;group.score+=points*item.fraction;}}a.total=total;a.earned=Math.round(earned*10)/10;a.score=percent(earned,total);a.bySubject=bySubject;a.byUnit=byUnit;a.units=Object.keys(byUnit);}
+function updateWrong(item,increment=true){const prev=state.wrong[item.id];if(item.fraction<.999){state.wrong[item.id]={count:(prev?.count||0)+(increment?1:!prev?1:0),last:today(),response:item.response,mastered:false};}else if(prev){state.wrong[item.id]={...prev,mastered:true,last:today()};}}
+function submitExam(){if(!state.exam)return;const a=state.exam;const missing=a.items.filter(x=>!String(a.responses[x.id]||'').trim()).length;if(missing&&!confirm(`還有 ${missing} 題未答。確定交卷？`))return;const result={id:a.id,mode:a.mode,title:a.title,scope:a.scope,date:today(),time:Date.now()-a.started,results:a.items.map(item=>({id:item.id,response:a.responses[item.id]||'',fraction:grade(question(item.id),a.responses[item.id])}))};calculateAttempt(result);result.results.forEach(item=>updateWrong(item));state.attempts.push(result);state.exam=null;save();go(`exam/result/${result.id}`);}
+function examResult(id){const a=state.attempts.find(r=>r.id===id);if(!a)return examConfig(['exam']);const scoreStatus=a.score>=85?'掌握穩定':a.score>=60?'持續加強':'需要再練';const wrongUnits=Object.entries(a.byUnit).sort((x,y)=>x[1].score/x[1].possible-y[1].score/y[1].possible).filter(([,v])=>v.score<v.possible).slice(0,6);return `${head('測驗結果',`${e(a.title)} · ${md(a.date)} · 用時 ${elapsedText(a.time)}`,button('返回測驗','exam','secondary'))}<div class="columns"><section class="panel"><span class="tag">${scoreStatus}</span><div class="score-big">${a.score}<span style="font-size:24px;letter-spacing:0"> / 100</span></div><p class="muted">原始分數 ${a.earned} / ${a.total}　·　答對 ${a.results.filter(i=>i.fraction>=.999).length}/${a.results.length} 題</p><div class="actions" style="margin-top:15px">${button('重練錯題','exam/wrong')}${button('到錯題本','review','secondary')}</div><p class="small muted" style="margin-top:12px">簡答是關鍵詞初評。請讀解析後，用「正確／部分／錯誤」調整分數。</p></section><section class="panel"><h2>各科得分</h2><div class="chart">${SUBJECTS.filter(s=>a.bySubject[s.id]).map(s=>{const v=a.bySubject[s.id];const n=percent(v.score,v.possible);return `<div class="chart-row" ${uiSubject(s)}><strong>${s.name}</strong><div class="chart-line"><span style="width:${n}%"></span></div><span>${n}%</span></div>`;}).join('')}</div>${wrongUnits.length?`<p class="small muted" style="margin-top:16px">優先加強</p><div class="actions">${wrongUnits.map(([key])=>button(`${subject(chapter(key).subject).name} ${chapter(key).code}`,`chapters/${chapter(key).subject}/${key}`,'small secondary')).join('')}</div>`:'<p class="small muted" style="margin-top:12px">這份測驗全部掌握，保持間隔回想。</p>'}</section></div><div class="section-head"><h2>答案與每題解析</h2><span class="small muted">選擇2分 / 簡答4分</span></div><div class="result-list">${a.results.map((item,i)=>resultItem(a,item,i)).join('')}</div>`;}
+function resultItem(a,item,i){const q=question(item.id);const u=chapter(q.unit);const solved=item.fraction>=.999;const partial=item.fraction>0&&!solved;return `<article class="panel result-item"><div class="result-head">${label(u)}${badge(solved?'正確':partial?'部分正確':'再加強',solved?'':partial?'warn':'red')}</div><h3>${i+1}. ${e(q.prompt)}</h3>${q.table?compareTable(q.table.head,q.table.rows):''}<p class="small muted">你的答案　${e(item.response||'（未回答）')}</p><div class="answer-box"><strong>參考答案</strong><p>${e(q.answer)}</p><strong>解析</strong><p>${e(q.explain)}</p>${q.type==='short'?`<p class="small muted" style="margin-top:6px">評分要點：${q.criteria.map(g=>e(g.split('|')[0])).join('、')}；每題4分，按要點比例給分。初評 ${Math.round(item.fraction*100)}%。</p>`:''}</div>${q.type==='short'?`<div class="self-grade"><span class="small muted">對照後調整：</span>${[1,.5,0].map((value,j)=>`<button class="btn small secondary ${item.fraction===value?'active':''}" data-self-grade="${value}" data-attempt="${a.id}" data-qid="${q.id}">${['正確 4分','部分 2分','錯誤 0分'][j]}</button>`).join('')}</div>`:''}<a class="small" href="#chapters/${u.subject}/${u.id}">複習此章 ↗</a></article>`;}
+
+let flashSession=null;
+function makeDeck(filter,unit){const available=unit?allCards.filter(c=>c.unit===unit):filter==='all'||filter==='hard'?allCards:allCards.filter(c=>c.subject===filter);const weak=activeWeak();const troublesome=new Set(Object.entries(state.wrong).filter(([,x])=>!x.mastered).map(([id])=>question(id)?.unit));const priority=c=>{const r=state.cards[c.id];return (r?.rating==='hard'?100:r?.rating==='medium'?40:0)+(r?.due<=today()?30:0)+(!r?15:0)+(weak.includes(c.subject)?15:0)+(troublesome.has(c.unit)?10:0);};let collection=available;if(filter==='hard'){collection=available.filter(c=>state.cards[c.id]?.rating==='hard'||state.cards[c.id]?.rating==='medium'||troublesome.has(c.unit));if(!collection.length)collection=available.filter(c=>weak.includes(c.subject)&&!state.cards[c.id]);if(!collection.length)collection=available.filter(c=>!state.cards[c.id]);}else{collection=available.filter(c=>!state.cards[c.id]||state.cards[c.id].due<=today());}if(!collection.length)collection=available;return [...collection].sort((a,b)=>priority(b)-priority(a));}
+function flashcards(parts){const filter=parts[1]==='unit'?'all':parts[1]||'all';const unit=parts[1]==='unit'?parts[2]:null;const key=parts.join('/');if(!flashSession||flashSession.key!==key){const deck=makeDeck(filter,unit);flashSession={key,ids:deck.map(c=>c.id),index:0,flipped:false};}const session=flashSession;const c=cardById(session.ids[session.index]);const hard=allCards.filter(c=>state.cards[c.id]?.rating==='hard').length;const due=allCards.filter(c=>!state.cards[c.id]||state.cards[c.id].due<=today()).length;const title=unit&&chapter(unit)?`${chapter(unit).title} · 記憶卡`:filter==='hard'?'考前加強記憶卡':'記憶閃卡';return `${head(title,'先閉書說出答案，再翻面，按熟悉程度安排下一次複習。')}<div class="metric-grid"><div class="card metric"><span class="metric-label">全套卡片</span><span class="metric-value">${allCards.length}</span></div><div class="card metric"><span class="metric-label">今日待回想</span><span class="metric-value">${due}</span></div><div class="card metric"><span class="metric-label">最難卡片</span><span class="metric-value">${hard}</span></div><div class="card metric"><span class="metric-label">已熟悉</span><span class="metric-value">${allCards.filter(c=>state.cards[c.id]?.rating==='easy').length}</span></div></div><div class="filterbar">${[{id:'all',name:'全部科目'},...SUBJECTS,{id:'hard',name:'考前加強'}].map(s=>`<button class="chip ${!unit&&filter===s.id?'active':''}" data-go="cards/${s.id}">${s.name}</button>`).join('')}</div><div class="flash-wrap">${c?`<div class="detail-head"><div>${label(chapter(c.unit))}<p>${e(chapter(c.unit).title)}</p></div>${badge(`${session.index+1} / ${session.ids.length}`,'neutral')}</div>${track(percent(session.index,session.ids.length))}<button class="flashcard ${session.flipped?'flipped':''}" id="flipCard" aria-label="${session.flipped?'返回問題':'顯示答案'}"><span class="flashface">${session.flipped?'答案':'問題'}</span><span class="flashtext">${e(session.flipped?c.back:c.front)}</span><span class="flash-hint">${session.flipped?'點一下返回問題':'點擊翻面或按空白鍵'}</span></button>${session.flipped?`<div class="rating"><button class="btn hard" data-rate="hard">還不會<small>今天重練</small></button><button class="btn medium" data-rate="medium">快記住<small>隔天複習</small></button><button class="btn easy" data-rate="easy">已熟悉<small>3 天後複習</small></button></div>`:`<button class="btn" id="showAnswer">翻面看答案</button>`}<div class="actions" style="justify-content:space-between"><button class="btn small quiet" id="prevCard" ${session.index===0?'disabled':''}>← 上一張</button><a class="small" href="#chapters/${c.subject}/${c.unit}">看章節講義 ↗</a><button class="btn small quiet" id="skipCard">跳過 →</button></div>`:`<div class="empty"><h2>本輪卡片已完成</h2><p>還不熟的卡片會留在加強卡片中，稍後再回想。</p><button class="btn" id="restartCards" style="margin-top:14px">再複習一輪</button></div>`}<div class="callout"><strong>複習順序</strong>　難卡、已到期卡、診斷失分章節優先。最後一週可選「考前加強」，優先集中複習不熟與錯題相關概念。</div></div>`;}
+function rateCard(rating){const c=cardById(flashSession?.ids[flashSession.index]);if(!c)return;const old=state.cards[c.id]||{};const gap=rating==='hard'?0:rating==='medium'?1:3;const due=addDays(today(),gap);const examEve=addDays(state.settings.exam,-1);state.cards[c.id]={rating,due:examEve>=today()&&due>examEve?examEve:due,last:today(),times:(old.times||0)+1};flashSession.index++;flashSession.flipped=false;save();render();toast(rating==='easy'?'已記熟，已排入間隔複習':rating==='medium'?'已安排隔天複習':'已加入考前加強卡');}
+
+let teachDraft='',teachResult=null,teachKey='';
+// A transparent local rubric supports free-response practice without sending student answers elsewhere.
+function keywordsFor(text){let words=[];try{const seg=new Intl.Segmenter('zh-Hant',{granularity:'word'});words=[...seg.segment(text)].filter(s=>s.isWordLike).map(s=>s.segment);}catch{words=text.split(/[，。；、／ ()]+/);}const stop=new Set(['這個','可以','通常','透過','以及','指的是','主要','作用','例如','包括','之間','而且','過程','進行','發生','代表','一個','不同','成為','再','是','的','為','中','以','或','由','與','等']);const filtered=[...new Set(words.filter(w=>w.length>1&&!stop.has(w)))];return filtered.slice(0,6).length?filtered.slice(0,6):[text];}
+function teachTopic(u,topic){if(topic==='main')return u.teach;const term=u.terms[Number(topic)]||u.terms[0];return T(`不用照課本背誦。請用自己的話解釋「${term[0]}」，並舉一個適合的例子。`,term[1],keywordsFor(term[1]),`試用一個新情境說明 ${term[0]} 的意義或功能。`);}
+function teachView(parts){const u=chapter(parts[1])||UNITS[0];const topic=parts[2]&&parts[2]!=='main'&&u.terms[Number(parts[2])]?parts[2]:'main';const key=`${u.id}:${topic}`;if(teachKey!==key){teachKey=key;teachDraft='';teachResult=null;}const target=teachTopic(u,topic);const saved=state.teach[key];return `${head('從頭講解','像在教同學一樣，閉書說明概念。每次修正後再回答。')}<div class="split-controls"><label class="field"><strong>章節</strong><select id="teachUnit">${SUBJECTS.map(s=>`<optgroup label="${s.name}">${UNITS.filter(x=>x.subject===s.id).map(x=>`<option value="${x.id}" ${x.id===u.id?'selected':''}>${e(x.code)} · ${e(x.title)}</option>`).join('')}</optgroup>`).join('')}</select></label><label class="field"><strong>講解概念</strong><select id="teachTopic"><option value="main" ${topic==='main'?'selected':''}>本章核心觀念</option>${u.terms.map(([term],i)=>`<option value="${i}" ${topic===String(i)?'selected':''}>${e(term)}</option>`).join('')}</select></label></div><div class="columns"><section class="panel"><div class="detail-head"><div>${label(u)}<h2>${e(u.title)}</h2></div>${saved?badge(`最近初評 ${saved.score}/5`):badge('尚未講解','neutral')}</div><div class="teach-topic"><p class="small muted">${teachResult?.next?'補充原講解並回答追問':'講解題目'}</p><h2 style="font-size:20px">${e(teachResult?.next?teachResult.follow:target.prompt)}</h2>${teachResult?.next?'<p class="small muted">在下方原答案中補充缺漏，再加上你對追問的解釋，重新評估完整講解。</p>':''}</div><label class="field"><strong>你的解釋</strong><textarea id="teachAnswer" placeholder="先試著說明原因、過程、關鍵術語與例子…">${e(teachDraft)}</textarea></label><div class="actions" style="margin-top:13px"><button class="btn" id="evaluateTeach">${teachResult?'重新評估講解':'提交講解，查看回饋'}</button><button class="btn secondary" id="clearTeach">重新開始</button></div><p class="small muted" style="margin-top:12px">以本機關鍵詞與教材要點初評。每個要點的意思都需自我核對，分數可供複習參考。</p></section><section class="panel"><h2>講解回饋</h2>${teachResult?teachFeedback(teachResult,target):`<p class="muted" style="margin-top:10px">完成講解後會顯示已涵蓋的要點、可能缺漏或錯誤詞句、精簡解釋與追問。</p><div class="callout" style="margin-top:16px"><strong>成熟度參考</strong><p class="small">0–1：起步　2：部分理解　3：能描述　4：大致完整　5：要點齊全。說得出原因與例子才算真正掌握。</p></div>`}</section></div><div class="section-head"><h2>還有哪些概念要加強？</h2></div><section class="panel"><div class="terms">${[['main','本章核心觀念'],...u.terms.map(([term],i)=>[String(i),term])].map(([t,name])=>{const rec=state.teach[`${u.id}:${t}`];return `<div class="term-row"><a href="#teach/${u.id}/${t}"><strong>${e(name)}</strong></a><span>${rec?`初評 ${rec.score}/5 · ${rec.attempts} 次練習`:'待講解'}</span></div>`;}).join('')}</div></section>`;}
+function teachFeedback(r,t){return `<div class="score-big" style="font-size:50px">${r.score}<span style="font-size:20px;letter-spacing:0"> / 5</span></div><p class="small muted">${r.hits} / ${r.rubric.length} 個關鍵要點命中</p><div class="eval-grid">${r.rubric.map(x=>`<div class="rubric-row"><span>${e(x.group.split('|')[0])}</span>${badge(x.hit?'已提到':'需補充',x.hit?'':'warn')}</div>`).join('')}</div>${r.confusions.length?`<div class="notice" style="margin:14px 0"><strong>可能的錯誤概念</strong><p>${r.confusions.map(e).join('、')}。請逐項核對是否在文中否定了這些說法。</p></div>`:''}<div class="feedback"><h3>簡明糾正與完整解釋</h3><p>${e(t.model)}。</p>${r.hits<r.rubric.length?`<p class="small muted">答題時可補充：${r.rubric.filter(x=>!x.hit).map(x=>e(x.group.split('|')[0])).join('、')}。</p>`:''}<h3>接著回答</h3><p>${e(r.follow)}</p><button class="btn small secondary" id="followTeach" style="margin-top:12px">用自己的話補充／回答追問</button></div>`;}
+function evaluateTeach(){const [,uid,part]=currentRoute();const u=chapter(uid)||UNITS[0];const topic=part&&part!=='main'&&u.terms[Number(part)]?part:'main';const t=teachTopic(u,topic);const value=$('teachAnswer').value.trim();if(!value){toast('請先輸入你的講解內容。');return;}teachDraft=value;const rubric=matchCriteria(value,t.criteria);const hits=rubric.filter(r=>r.hit).length;const confusions=(t.confusions||[]).filter(c=>containsAnswer(value,c));const score=clamp(Math.round(hits/rubric.length*5)-(confusions.length?1:0),0,5);const missing=rubric.filter(r=>!r.hit);const follow=missing.length?`你能補充「${missing[0].group.split('|')[0]}」與這個概念的關係，並用一個例子說明嗎？`:t.follow;teachResult={rubric,hits,confusions,score,follow,next:false};const key=`${u.id}:${topic}`;state.teach[key]={score,attempts:(state.teach[key]?.attempts||0)+1,date:today(),answer:value};if(topic==='main')state.teach[u.id]={score};save();render();}
+
+function reviewPage(){const open=Object.entries(state.wrong).filter(([,v])=>!v.mastered);const mastered=Object.values(state.wrong).filter(v=>v.mastered).length;const diag=state.attempts.findLast(a=>a.mode==='diagnostic');const teachDone=Object.keys(state.teach).filter(k=>k.includes(':')).length;return `${head('錯題與學習紀錄','把失分題目留下來，重新作答直到熟練。',button('重做錯題','exam/wrong','secondary'))}<div class="metric-grid"><div class="card metric"><span class="metric-label">待訂正</span><span class="metric-value">${open.length}</span></div><div class="card metric"><span class="metric-label">已克服錯題</span><span class="metric-value">${mastered}</span></div><div class="card metric"><span class="metric-label">完成測驗</span><span class="metric-value">${state.attempts.length}</span></div><div class="card metric"><span class="metric-label">已講解概念</span><span class="metric-value">${teachDone}</span></div></div>${diag?`<section class="panel"><h2>診斷結果</h2><p class="small muted">最近一次診斷 ${md(diag.date)}　${diag.score} 分</p><div class="chart">${SUBJECTS.map(s=>{const d=diag.bySubject[s.id];const n=d?percent(d.score,d.possible):0;return `<div class="chart-row" ${uiSubject(s)}><strong>${s.name}</strong><div class="chart-line"><span style="width:${n}%"></span></div><span>${n}%</span></div>`;}).join('')}</div><p class="small muted" style="margin-top:12px">目前加強方向：${activeWeak().map(id=>subject(id).name).join('、')||'各科平均複習'}。</p></section>`:''}<div class="section-head"><h2>錯題本</h2></div>${open.length?`<div class="result-list">${open.sort((a,b)=>b[1].count-a[1].count).map(([id,v])=>{const q=question(id);if(!q)return '';const u=chapter(q.unit);return `<details class="panel"><summary>${subject(q.subject).name} ${u.code}　${e(q.prompt)}　${badge(`錯 ${v.count} 次`,'warn')}</summary><p class="small muted" style="margin-top:10px">前次答案：${e(v.response||'未作答')}</p><p><strong>正解</strong>　${e(q.answer)}</p><p>${e(q.explain)}</p><div class="actions" style="margin-top:10px">${button('複習本章',`chapters/${u.subject}/${u.id}`,'small secondary')}</div></details>`;}).join('')}</div>`:`<div class="empty">目前沒有等待訂正的題目。${button('開始診斷','exam/diagnostic','small secondary')}</div>`}<div class="section-head"><h2>測驗紀錄</h2></div><section class="panel">${state.attempts.length?[...state.attempts].reverse().map(a=>`<div class="history-row"><div><strong>${e(a.title)}</strong><p>${md(a.date)} · ${a.results.length}題 · 用時 ${elapsedText(a.time)}</p></div><div class="actions"><strong>${a.score} 分</strong>${button('看解析',`exam/result/${a.id}`,'small secondary')}</div></div>`).join(''):'<p class="muted">完成第一次測驗後會顯示紀錄。</p>'}</section>`;}
+function settings(){const s=state.settings;return `${head('讀書設定','考試日期、每天時間和弱項設定會更新複習日曆。')}<section class="panel"><form id="settingsForm"><div class="field-grid"><label class="field"><strong>抽考日期</strong><input required min="2026-01-01" type="date" name="exam" value="${e(s.exam)}"></label><label class="field"><strong>平日每日（分鐘）</strong><input required type="number" name="regular" min="15" max="360" value="${s.regular}"></label><label class="field"><strong>假日每日（分鐘）</strong><input required type="number" name="holiday" min="30" max="600" value="${s.holiday}"></label><label class="field"><strong>額外複習日（日期用逗號分隔）</strong><input class="input" name="holidays" value="${e(s.holidays.join(', '))}" placeholder="2026-12-25, 2026-12-26"></label></div><h3 style="margin:20px 0 5px">指定困難科目（可以複選）</h3><p class="small muted">完成診斷後，低於80%的科目也會自動成為加強方向。</p><div class="checkbox-grid">${SUBJECTS.map(sub=>`<label><input type="checkbox" name="weak" value="${sub.id}" ${s.weak.includes(sub.id)?'checked':''}>${sub.name}</label>`).join('')}</div><button class="btn" type="submit">儲存讀書設定</button></form></section><div class="section-head"><h2>進度保存</h2></div><div class="panel"><p class="muted">章節、測驗、記憶卡和講解紀錄會儲存在目前瀏覽器。可下載 JSON 備份，之後在同一份網頁匯入接續。</p><div class="actions" style="margin-top:13px"><button class="btn secondary" id="exportData">下載進度備份</button><label class="btn secondary" for="importData" style="cursor:pointer">匯入備份</label><input type="file" id="importData" accept="application/json,.json" hidden></div></div>`;}
+
+function currentRoute(){return (location.hash.slice(1)||'home').split('/').map(x=>{try{return decodeURIComponent(x);}catch{return x;}});}
+function go(route){const target='#'+route;if(location.hash===target)render();else location.hash=target;}
+function render(){const parts=currentRoute();const page=parts[0];let content;switch(page){case 'plan':content=plan(parts[1]);break;case 'chapters':content=chapter(parts[2])?chapterDetail(chapter(parts[2])):chapterList(parts[1]||'all');break;case 'exam':content=parts[1]==='colors'?colorPractice():parts[1]==='run'?examRun():parts[1]==='result'?examResult(parts[2]):examConfig(parts);break;case 'cards':content=flashcards(parts);break;case 'teach':content=teachView(parts);break;case 'review':content=reviewPage();break;case 'settings':content=settings();break;default:content=home();} $('app').innerHTML=content;document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('active',a.dataset.page===page);if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});const progress=percent(UNITS.filter(u=>state.read[u.id]).length,UNITS.length);$('sidebarPercent').textContent=progress+'%';$('sidebarBar').style.width=progress+'%';$('headerDate').textContent=`抽考 ${md(state.settings.exam)}（${week(state.settings.exam)}） · 六科`;}
+let lastPage='';
+window.addEventListener('hashchange',()=>{const page=currentRoute()[0];if(lastPage==='cards'&&page!=='cards')flashSession=null;lastPage=page;render();window.scrollTo({top:0,behavior:'instant'});});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(d.go){go(d.go);return;}if(d.filter){go(`chapters/${d.filter}`);return;}if(d.markRead){state.read[d.markRead]=!state.read[d.markRead];save();render();toast(state.read[d.markRead]?'已記錄章節完成':'已取消完成標記');return;}if(d.examMode){examSelect.mode=d.examMode;go(`exam/${d.examMode==='subject'?examSelect.subject:d.examMode}`);return;}if(d.answerIndex!==undefined&&state.exam){const a=state.exam;const item=a.items[a.index];a.responses[item.id]=item.options[Number(d.answerIndex)];save();render();return;}if(d.questionIndex!==undefined&&state.exam){state.exam.index=Number(d.questionIndex);save();render();return;}if(d.selfGrade!==undefined){const a=state.attempts.find(x=>x.id===d.attempt);const item=a?.results.find(x=>x.id===d.qid);if(item){item.fraction=Number(d.selfGrade);calculateAttempt(a);if(state.attempts.at(-1)===a)updateWrong(item,false);save();const y=window.scrollY;render();window.scrollTo(0,y);}return;}if(d.rate){rateCard(d.rate);return;}
+  switch(b.id){
+    case 'printMemo':window.print();break;
+    case 'startExam':{if(state.exam&&!confirm('你有未完成的測驗。開始新測驗會取代目前未交卷的作答，是否繼續？'))break;const scope=examSelect.mode==='unit'?examSelect.unit:examSelect.subject;const a=buildExam(examSelect.mode,scope);if(a){state.exam=a;save();go('exam/run');}else toast('目前沒有可抽出的題目。');break;}
+    case 'prevQuestion':case 'nextQuestion':if(state.exam){state.exam.index=clamp(state.exam.index+(b.id==='prevQuestion'?-1:1),0,state.exam.items.length-1);save();render();}break;
+    case 'submitExam':case 'submitExamSide':submitExam();break;
+    case 'flipCard':case 'showAnswer':if(flashSession){flashSession.flipped=!flashSession.flipped;render();}break;
+    case 'prevCard':if(flashSession.index>0){flashSession.index--;flashSession.flipped=false;render();}break;
+    case 'skipCard':flashSession.index++;flashSession.flipped=false;render();break;
+    case 'restartCards':flashSession=null;render();break;
+    case 'evaluateTeach':evaluateTeach();break;
+    case 'followTeach':teachResult.next=true;render();$('teachAnswer').focus();break;
+    case 'clearTeach':teachDraft='';teachResult=null;render();break;
+    case 'exportData':{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='期末抽考複習進度.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);break;}
+  }
+});
+document.addEventListener('input',ev=>{const input=ev.target;if(input.id==='unitSearch'){const term=norm(input.value);const filter=currentRoute()[1]||'all';const matched=UNITS.filter(u=>(filter==='all'||u.subject===filter)&&norm([u.title,u.code,u.summary,...u.notes,...u.terms.flat()].join(' ')).includes(term));$('unitGrid').innerHTML=matched.length?matched.map(unitTile).join(''):'<div class="empty">找不到符合的章節</div>';$('unitCount').textContent=`${matched.length} 個單元`;return;}if(input.id==='shortResponse'&&state.exam){state.exam.responses[state.exam.items[state.exam.index].id]=input.value;save();return;}if(input.id==='teachAnswer')teachDraft=input.value;if(input.id==='writingBody'){state.writing??={topic:0,body:'',scores:[0,0,0]};state.writing.body=input.value;$('writingCount').textContent='目前約 '+input.value.replace(/\s/g,'').length+' 字 · 自動儲存';save();}});
+document.addEventListener('change',async ev=>{const t=ev.target;if(t.dataset.task){state.tasks[t.dataset.task]=t.checked;save();render();return;}if(t.id==='examSubject'){examSelect.subject=t.value;go(`exam/${t.value}`);return;}if(t.id==='teachUnit'){go(`teach/${t.value}`);return;}if(t.id==='teachTopic'){go(`teach/${$('teachUnit').value}/${t.value}`);return;}if(t.id==='writingTopic'||t.dataset.writingGrade!==undefined){state.writing??={topic:0,body:'',scores:[0,0,0]};if(t.id==='writingTopic'){state.writing.topic=Number(t.value);}else{state.writing.scores[Number(t.dataset.writingGrade)]=Number(t.value);$('writingScore').textContent=state.writing.scores.reduce((a,b)=>a+b,0)+' / 6';}save();return;}if(t.id==='importData'&&t.files[0]){try{const data=JSON.parse(await t.files[0].text());if(!data.settings||!data.read||!data.tasks||!data.cards||!data.wrong||!Array.isArray(data.attempts)||!data.teach)throw new Error('format');if(!confirm('匯入備份並取代目前進度？'))return;state={...initialState,...data,settings:{...defaultSettings,...data.settings}};save();render();toast('進度已匯入');}catch{toast('無法匯入，請選擇本網頁下載的 JSON 備份。');}}});
+document.addEventListener('submit',ev=>{if(ev.target.id!=='settingsForm')return;ev.preventDefault();const data=new FormData(ev.target);const days=String(data.get('holidays')).split(/[,，\s]+/).filter(Boolean);if(days.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d)||Number.isNaN(asDate(d).getTime()))){toast('額外複習日請用 YYYY-MM-DD 格式。');return;}state.settings={exam:String(data.get('exam')),regular:Number(data.get('regular')),holiday:Number(data.get('holiday')),holidays:[...new Set(days)],weak:data.getAll('weak')};save();go('plan');toast('已更新複習日曆');});
+document.addEventListener('keydown',ev=>{if(currentRoute()[0]==='cards'&&ev.code==='Space'&&!['BUTTON','INPUT','TEXTAREA','SELECT','A'].includes(document.activeElement?.tagName)&&cardById(flashSession?.ids[flashSession.index])){ev.preventDefault();flashSession.flipped=!flashSession.flipped;render();}});
+setInterval(()=>{const timer=$('examTimer');if(timer&&state.exam)timer.textContent=elapsedText(Date.now()-state.exam.started);},1000);
+lastPage=currentRoute()[0];render();
+
+
+</script>
+</body>
+</html>
