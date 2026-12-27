@@ -10,6 +10,7 @@ let session = null;
 let syncing = false;
 let dirty = false;
 let timer;
+let expiryTimer;
 let activeRoute = '';
 let loading = false;
 const originalName = 'grade7-advanced-v1-';
@@ -97,7 +98,7 @@ async function restore() {
       if (item?.changed > (combined[id]?.changed || 0)) combined[id] = item;
     }
   }
-  progress.merge(combined);
+  return combined;
 }
 
 async function upload() {
@@ -119,20 +120,26 @@ async function upload() {
   session.file = result.id;
 }
 
+function expireSession() {
+  if (!session) return;
+  session.token = '';
+  login.hidden = false;
+  login.textContent = '重新登入 Google';
+  status(session.email + ' · 登入已過期，進度已留在本機。請重新登入。');
+}
+
 async function sync() {
   if (!session || syncing || loading || !dirty) return;
   syncing = true;
   dirty = false;
   try {
     await upload();
-    status(session.email + (dirty?' · 儲存中':' · 已同步'));
+    if (session.token) status(session.email + (dirty?' · 儲存中':' · 已同步'));
   } catch (error) {
     dirty = true;
     status(error.message==='expired'?'登入已過期，進度已留在本機。請重新登入。':'雲端同步失敗，已保留本機進度。');
-    if (error.message==='expired') {
-      session.token = '';
-      login.hidden = false;
-    } else timer = setTimeout(()=>{timer=null;sync();},15000);
+    if (error.message==='expired') expireSession();
+    else if (session.token) timer = setTimeout(()=>{timer=null;sync();},15000);
   } finally {
     syncing = false;
     if (dirty && session?.token && !timer) timer = setTimeout(()=>{timer=null;sync();},900);
@@ -153,7 +160,12 @@ progress.onSave(id => {
 });
 
 async function signedIn(response) {
-  if (response.error || !response.access_token || !response.scope?.includes(scope)) {
+  if (response.error || !response.access_token) {
+    status('Google 登入未完成，請重新登入。');
+    setBusy(false);
+    return;
+  }
+  if (!response.scope?.split(/\s+/).includes(scope)) {
     status('請允許儲存應用程式資料，才能跨裝置接續。');
     setBusy(false);
     return;
@@ -168,10 +180,13 @@ async function signedIn(response) {
     auth.id = user.sub;
     auth.email = user.email;
     auth.name = originalName + deviceId() + '.json';
+    const remote = await restore();
     progress.select(auth.id);
-    await restore();
+    progress.merge(remote);
     if (Object.keys(guest).length && !Object.keys(progress.snapshot()).length &&
-        confirm('此帳號還沒有進度。要將本機訪客的作答匯入這個帳號嗎？')) progress.merge(guest);
+        confirm('要將本機訪客進度匯入 '+auth.email+' 嗎？請先確認這些紀錄是你自己的。')) progress.merge(guest);
+    clearTimeout(expiryTimer);
+    expiryTimer = setTimeout(expireSession, Math.max(0, auth.expires-Date.now()));
     dirty = Object.keys(progress.snapshot()).length > 0;
     status(auth.email+' · '+(dirty?'儲存中':'已登入'));
     login.hidden = true;
@@ -182,7 +197,7 @@ async function signedIn(response) {
   } catch (err) {
     session = previous;
     progress.select(previous?.id || 'guest');
-    status(err.message==='drive-403'?'Google Drive 尚未授權，請確認 Drive API 和應用程式資料權限。':'無法讀取雲端進度，請重新登入。');
+    status(err.message==='drive-403'?'請允許 Google 雲端硬碟的應用程式資料權限，再登入一次。':'無法讀取雲端進度，請重新登入。');
   } finally {
     setBusy(false);
     if (dirty) await sync();
@@ -190,6 +205,7 @@ async function signedIn(response) {
 }
 
 function startLogin() {
+  if (loading || syncing) return;
   if (fileMode) { status('本機版會保存進度。Google 登入請使用已發布的 HTTPS 網站。'); return; }
   if (!googleClientId) { status('Google 登入尚未啟用。進度會自動保存在這個瀏覽器。'); return; }
   if (!window.google?.accounts?.oauth2) { status('Google 登入尚未載入，請稍後再試。'); return; }
@@ -204,10 +220,15 @@ function startLogin() {
 
 login.onclick = startLogin;
 logout.onclick = async () => {
+  if (loading || syncing) return;
   clearTimeout(timer);
   if (dirty && session?.token) await sync();
-  if (syncing || dirty) { status('仍有本機進度待同步，請稍後再登出或重新登入。'); return; }
+  if (dirty && !confirm('尚有進度只保存在這個瀏覽器。要先登出，等下次登入同一帳號再同步嗎？')) return;
+  clearTimeout(expiryTimer);
+  clearTimeout(timer);
+  dirty = false;
   session = null;
+  login.textContent = '使用 Google 帳號登入';
   progress.select('guest');
   activeRoute = '';
   frame.src = 'about:blank';
@@ -215,7 +236,7 @@ logout.onclick = async () => {
   status('已登出 · 訪客本機進度');
   route();
 };
-  if (!fileMode && googleClientId) {
+if (!fileMode && googleClientId) {
   const script = document.createElement('script');
   script.src = 'https://accounts.google.com/gsi/client';
   script.async = true;
