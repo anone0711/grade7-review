@@ -1,10 +1,4 @@
 const el = id => document.getElementById(id);
-const subjects = [
-  ['chinese','國文',34,'#8f4728','#f9e7d7'],
-  ['math','數學',25,'#355995','#e4edf9'],
-  ['biology','生物',40,'#286b54','#dfefe6'],
-  ['social','社會',34,'#6b5084','#f0e8f5']
-];
 const fileMode = location.protocol === 'file:';
 const status = message => { el('status').textContent = message; };
 const frame = el('viewer');
@@ -21,31 +15,27 @@ let loading = false;
 const originalName = 'grade7-advanced-v1-';
 
 function board() {
-  let total = 0;
-  const rows = subjects.map(([id, subject, count, tone, tint]) => {
-    const cells = [1,2,3].map(n => {
-      const r = progress.read(id + '-' + n);
-      const done = r?.submitted;
-      const answered = Object.values(r?.answers || {}).filter(v => String(v).trim()).length;
-      let text = answered ? '已答 ' + answered + '/' + count : '開始作答';
-      if (done) {
-        total++;
-        text = r.score + ' 分 · 訂正';
-      }
-      return '<a class="paper '+(done?'done':answered?'working':'')+'" href="#'+id+'/'+n+(done?'/review':'')+'"><div><b>第'+n+'回</b><small>'+text+'</small></div><span>↗</span></a>';
-    });
-    return '<div class="row"><div class="subject" style="--tone:'+tone+';--tint:'+tint+'"><div class="icon">'+subject[1]+'</div><div><strong>'+subject+'</strong><small>每回 '+count+' 題</small></div></div>'+cells.join('')+'</div>';
-  });
-  el('board').innerHTML = '<div class="row"><span>科目</span><span>第一回</span><span>第二回</span><span>第三回</span></div>'+rows.join('');
-  el('completed').textContent = total + ' / 12';
-  el('bar').style.width = 100 * total / 12 + '%';
+  const study = progress.read('study');
+  const age = progress.read('age');
+  const colors = progress.read('chinese-4');
+  const read = Object.values(study?.read || {}).filter(Boolean).length;
+  const known = Object.values(age?.known || {}).filter(Boolean).length;
+  const answered = Object.values(colors?.answers || {}).filter(Number.isInteger).length;
+  el('studyCount').textContent = '已完成 ' + read + ' / 20 章';
+  el('ageCount').textContent = '已熟悉 ' + known + ' 個詞語';
+  el('colorCount').textContent = colors?.submitted ? colors.score + ' 分 · 查看訂正' : '已答 ' + answered + ' / 50 題';
+  el('colorLink').href = colors?.submitted ? '#colors-review' : '#colors';
+  const examDate = study?.settings?.exam || '2026-12-31';
+  el('examDate').textContent = examDate.slice(5).replace('-', '/');
 }
 
 function route() {
   const route = location.hash.slice(1);
-  const match = /^(chinese|math|biology|social)\/([1-3])(\/review)?$/.exec(route);
-  const src = match ? match[1]+'.html#paper-'+match[2]+(match[3]?'-review':'') :
-    ({study:'study.html#plan',age:'age.html',colors:'chinese.html#colors'})[route];
+  const pages = new Map([
+    ['study','study.html#home'], ['plan','study.html#plan'],
+    ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
+  ]);
+  const src = pages.get(route);
   el('home').hidden = Boolean(src);
   frame.hidden = !src;
   login.hidden = Boolean(session?.token);
@@ -201,7 +191,7 @@ async function signedIn(response) {
 
 function startLogin() {
   if (fileMode) { status('本機版會保存進度。Google 登入請使用已發布的 HTTPS 網站。'); return; }
-  if (!googleClientId) { status('此網站尚待設定 Google 網頁用戶端 ID，目前使用本機進度。'); return; }
+  if (!googleClientId) { status('Google 登入尚未啟用。進度會自動保存在這個瀏覽器。'); return; }
   if (!window.google?.accounts?.oauth2) { status('Google 登入尚未載入，請稍後再試。'); return; }
   setBusy(true);
   const client = google.accounts.oauth2.initTokenClient({

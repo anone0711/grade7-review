@@ -54,7 +54,7 @@
         <a href="#home" data-page="home"><span class="nav-icon">⌂</span>學習首頁</a>
         <a href="#plan" data-page="plan"><span class="nav-icon">▤</span>學習日曆</a>
         <a href="#chapters" data-page="chapters"><span class="nav-icon">▧</span>章節講義</a>
-        <a href="#exam" data-page="exam"><span class="nav-icon">✓</span>診斷與模考</a>
+        <a href="#exam" data-page="exam"><span class="nav-icon">✓</span>診斷與練習</a>
         <a href="#cards" data-page="cards"><span class="nav-icon">◇</span>記憶閃卡</a>
         <a href="#teach" data-page="teach"><span class="nav-icon">◎</span>從頭講解</a>
         <a href="#review" data-page="review"><span class="nav-icon">↻</span>錯題與紀錄</a>
@@ -357,54 +357,65 @@ function sourceLine(u){return `<p class="source-line">教材範圍 · ${e(u.page
 function subjectCard(s){const units=UNITS.filter(u=>u.subject===s.id);const read=units.filter(u=>state.read[u.id]).length;return `<a class="card subject-card" href="#chapters/${s.id}" ${uiSubject(s)}><div class="card-top"><span class="subject-icon">${s.symbol}</span><span class="side-arrow">↗</span></div><h3>${s.name} ${activeWeak().includes(s.id)?badge('加強','warn'):''}</h3><p>${e(s.scope)}</p>${track(percent(read,units.length),s.color)}<div class="subject-status"><span>${read}/${units.length} 章節</span><span>${percent(read,units.length)}%</span></div></a>`;}
 
 // Each paper is followed by a separate correction task, so both can be checked off.
-const papersBySubject={
-  '國文':'先找出題幹關鍵字，核對課文或南叢對照表。閱讀題圈出支持答案的句子。',
-  '數學':'遮住詳解重算，寫出出錯的那一步。計算題核對過程分，再代回驗算。',
-  '生物':'重畫循環或神經路徑，對照實驗的操作、控制和應變變因。',
-  '社會':'分公民、歷史、地理整理錯因，回查題組圖表、關鍵年代與議事程序。'
-};
-const rounds=[
-  {title:'第一回 · 找出弱點',order:['數學','國文','生物','社會'],
-    before:['國文與南叢暖身','chapters/ch','回想兩課主旨與修辭，再比對十五歲、十六歲、二十歲的稱謂。'],
-    after:['整理第一回錯題','paper/全部/1','每科挑最不確定的一題，記下錯因、正確觀念和需要回看的章節。']},
-  {title:'第二回 · 檢查進步',order:['生物','數學','社會','國文'],
-    before:['回想第一回失分觀念','chapters/bi','閉書畫出體循環與肺循環，回想第一回最常錯的兩個觀念。'],
-    after:['重做第一回難題','paper/全部/1','遮住答案，重做第一回沒把握的題目。把仍答不出的概念標為難卡。']},
-  {title:'第三回 · 考前演練',order:['國文','社會','數學','生物'],
-    before:['考前圖表與公式','chapters/ge','先看等高線、海岸、氣候圖，再回想指數律和方程式的驗算步驟。'],
-    after:['彙整三回錯題','paper/全部','按科目記下三回重複出錯的題號，圈出接下來三天要重做的題目。']}
-];
-function roundTasks(round){
-  const plan=rounds[round-1];
-  const tasks=[{id:'prep',title:plan.before[0],route:plan.before[1],desc:plan.before[2],weight:40}];
-  plan.order.forEach((name,i)=>{
-    const title=name+'第'+['一','二','三'][round-1]+'回';
-    const paper={name,round};
-    tasks.push({id:'paper-'+name,kind:'paper',paper,title,desc:'閉書作答，先做有把握的題目，交卷前檢查漏答。',weight:50});
-    tasks.push({id:'correct-'+name,kind:'correct',paper,title:title+' · 訂正錯題',desc:papersBySubject[name],weight:35});
-    if(i<3)tasks.push({id:'break-'+i,kind:'break',title:'休息',desc:i===1?'午餐另計，回來再開始下半天的試卷。':'離開座位，讓眼睛休息。',weight:10});
+function holidayPlan(title, sessions){
+  const tasks=[];
+  sessions.forEach(([name,route,desc],i)=>{
+    tasks.push({title:name,route,desc,weight:50});
+    tasks.push({title:name+' · 訂正',route:route.startsWith('chapters/')?'exam/unit/'+route.split('/').at(-1):route,
+      desc:'遮住答案再做一次，對照講義找出錯因，寫下正確的判斷依據。',kind:'correct',weight:20});
+    if(i%2===0)tasks.push({title:'休息',desc:'離開座位，讓眼睛休息。',kind:'break',weight:10});
   });
-  tasks.push({id:'wrap',title:plan.after[0],route:plan.after[1],desc:plan.after[2],weight:40});
-  return tasks;
+  return {title,tasks};
 }
 const fixedPlan=[
-  {title:'診斷與啟動',tasks:[['全科診斷','exam/diagnostic','20個單元各一題，找出弱點'],['訂正診斷與重寫','review','將錯題解釋寫成一句話'],['指數律＋兒時記趣','chapters/ma/ma24','公式、修辭與物外之趣']]},
-  {title:'語文與計算',tasks:[['國文 L7、L8','chapters/ch','閉書說主旨、修辭及例子'],['代數式的化簡','chapters/ma/ma31','分配律與同類項手算'],['生物循環路徑','chapters/bi/bi44','畫出血液路徑；翻卡']]},
-  ...rounds.map((round,i)=>({title:round.title,tasks:roundTasks(i+1)})),
-  {title:'數學與生物 · 錯題重做',tasks:[
-    ['數學三回錯題','paper/數學','重做三回失分最多的計算題與填充題，寫出完整過程。'],
-    ['生物三回錯題','paper/生物','重畫血液與神經傳導路徑，重做實驗圖表題。'],
-    ['訂正重做時仍答錯的題目','weak','對照詳解，寫下哪一步出錯，再閉書說出正確觀念。']
+  {title:'診斷與啟動',tasks:[
+    ['全科診斷','exam/diagnostic','20 個單元各一題，找出弱點。'],
+    ['訂正診斷題','review','找出錯因，將正確觀念寫成一句話。'],
+    ['指數律','chapters/ma/ma24','比較同底數相乘和乘方的乘方。']
   ]},
-  {title:'國文與社會 · 錯題重做',tasks:[
-    ['國文三回錯題','paper/國文','重做字音字形、南叢與閱讀失分題，找出判斷依據。'],
-    ['社會三回錯題','paper/社會','依序檢查公民情境、歷史年代與地理圖表的錯題。'],
-    ['訂正並回想易混淆的詞語','cards/hard','把不熟的詞義、年齡代稱與年代配對再練一次。']
+  {title:'語文與計算',tasks:[
+    ['國文 L7、L8','chapters/ch','閉書說出兩篇課文的主旨，找出修辭例句。'],
+    ['代數式的化簡','chapters/ma/ma31','手算去括號與合併同類項。'],
+    ['練習與訂正','exam/unit/ma31','對照步驟找出符號錯誤，重新算一次。']
   ]},
-  {title:'考前收束 · 最後訂正',tasks:[
-    ['四科反覆出錯的題目','paper/全部','從四科各挑一至兩題，遮住答案重做。'],
-    ['最後一次訂正','weak','逐題核對正解，補上漏掉的公式、條件或判斷依據。'],
-    ['六科重點回想','chapters','用各章一頁備忘錄檢查公式、循環路徑、年代、地圖與班會用語。']
+  holidayPlan('國文、數學與生物',[
+    ['兒時記趣','chapters/ch/ch7','找出物外之趣，對照文言詞義和原文的動作。'],
+    ['紙船印象','chapters/ch/ch8','說明紙船與母親的關係，找出情感轉折的句子。'],
+    ['年齡代稱與時間用語','age','用對照表配對年齡稱謂，再用閃卡回想時間詞。'],
+    ['指數律','chapters/ma/ma24','計算負底數與括號，說明每一步用到的指數律。'],
+    ['人體循環','chapters/bi/bi44','畫體循環與肺循環，標出血液流向。'],
+    ['第四章實驗','chapters/bi/biexp','比較莖的維管束，解讀魚尾血流方向和心音脈搏。']
+  ]),
+  holidayPlan('歷史、地理與公民',[
+    ['清帝國行政改革','chapters/hi/hi4','依時間整理治臺政策、建省與建設。'],
+    ['清帝國農商業','chapters/hi/hi5','比較開港前後的貿易與產業變化。'],
+    ['臺灣地形','chapters/ge/ge3','從等高線判讀坡度、山脊、河谷。'],
+    ['海岸與島嶼','chapters/ge/ge4','畫出四種海岸地形，說明形成原因。'],
+    ['學生權利','chapters/ci/ci51','用校園情境分辨權利與救濟管道。'],
+    ['班會與公共事務','chapters/ci/ci52','依序練習提案、討論、表決與執行。']
+  ]),
+  holidayPlan('生物、數學與南叢',[
+    ['刺激與反應','chapters/bi/bi51','以生活例子配對刺激、受器、動器和反應。'],
+    ['神經系統','chapters/bi/bi52','畫出 反射動作 與意識動作的訊息路徑。'],
+    ['內分泌系統','chapters/bi/bi53','配對腺體與激素，說明血糖調節。'],
+    ['行為與感應','chapters/bi/bi54','比較先天行為、學習行為與植物感應。'],
+    ['一元一次方程式','chapters/ma/ma32','設未知數、列式、解方程式並驗算。'],
+    ['南叢顏色辨正','exam/colors','先讀語境，判斷字詞是否表示顏色，再完成 50 題。']
+  ]),
+  {title:'數學與地理',tasks:[
+    ['方程式應用','exam/unit/ma32','逐題列式並代回檢查。'],
+    ['天氣與氣候','chapters/ge/ge5','讀氣候圖，說明季風對降雨的影響。'],
+    ['訂正與重算','review','重做數學、生物與地理錯題，寫出關鍵步驟。']
+  ]},
+  {title:'作文與社會',tasks:[
+    ['作文練習','chapters/ch/chwrite','列出開頭、轉折與結尾，再寫一段具體描寫。'],
+    ['社會重點回想','cards/all','回想年代、地理名詞和班會程序，標記難卡。'],
+    ['訂正與重練','exam/wrong','回查容易混淆的詞義和史料，重作錯題。']
+  ]},
+  {title:'考前回想',tasks:[
+    ['難卡回想','cards/hard','先說答案再翻卡，記下最後仍不熟的詞語。'],
+    ['最後一次訂正','review','檢查反覆出錯的公式、條件和判斷依據。'],
+    ['六科備忘錄','chapters','依序回顧各章重點，閉書說出每科最重要的觀念。']
   ]}
 ];
 function routeWeak(index=0){
@@ -429,34 +440,23 @@ function calendar(){
     const blocks=p.tasks.map((task,j)=>{
       if(!Array.isArray(task))return task;
       const [title,route,desc]=task;
-      return {id:i<2?String(j):'review-'+j,title,desc,weight:30,route:route==='weak'?routeWeak():route};
+      return {kind:title.includes('訂正')?'correct':'lesson',id:'lesson-'+j,title,desc,weight:30,route:route==='weak'?routeWeak():route};
     });
     const sum=blocks.reduce((n,b)=>n+b.weight,0);
     let cumulative=0;
-    const tasks=blocks.map(b=>{
+    const tasks=blocks.map((b,j)=>{
       const previous=Math.round(cumulative*minutes/sum);
       cumulative+=b.weight;
-      return {...b,id:date+'-'+b.id,minutes:Math.round(cumulative*minutes/sum)-previous};
+      return {...b,id:date+'-study-'+(b.id??j),minutes:Math.round(cumulative*minutes/sum)-previous};
     });
     return {...p,date,holiday,minutes,tasks};
   });
 }
 const selectedPlan = ()=>{const days=calendar();return days.find(d=>d.date===today())||days.find(d=>d.date>today())||days.at(-1);};
-function paperLink(name,round,review,text){
-  const file=({國文:"chinese",數學:"math",生物:"biology",社會:"social"})[name]+".html";
-  const href=assetPrefix+file+'#paper-'+round+(review?'-review':'');
-  return '<a class="paper-link" href="'+href+'" target="_self">'+e(text)+' ↗</a>';
-}
 function taskLinks(t){
-  if(t.paper)return paperLink(t.paper.name,t.paper.round,t.kind==='correct',t.title);
   if(t.kind==='break')return '<strong>'+e(t.title)+'</strong>';
-  if(t.route.startsWith('paper/')){
-    const [,name,roundNumber]=t.route.split('/');
-    const names=name==='全部'?Object.keys(papersBySubject):[name];
-    const numbers=roundNumber?[Number(roundNumber)]:[1,2,3];
-    return '<strong>'+e(t.title)+'</strong><div class="paper-links">'+names.flatMap(subject=>numbers.map(round=>paperLink(subject,round,true,(name==='全部'?subject+' ':'')+'第'+round+'回'))).join('')+'</div>';
-  }
-  return '<a href="#'+e(t.route)+'">'+e(t.title)+' ↗</a>';
+  const href=t.route==='age'?'age.html':'#'+e(t.route);
+  return '<a href="'+href+'">'+e(t.title)+' ↗</a>';
 }
 function taskRows(day){
   const rows=day.tasks.map(t=>{
@@ -466,14 +466,9 @@ function taskRows(day){
   });
   return '<div class="task-list">'+rows.join('')+'</div>';
 }
-function mockProgress(days){
-  const blocks=days.flatMap(day=>day.tasks);
-  const count=kind=>blocks.filter(t=>t.kind===kind&&state.tasks[t.id]).length;
-  return '試卷 '+count('paper')+' / 12 · 訂正 '+count('correct')+' / 12';
-}
-function home(){const day=selectedPlan();const remaining=dateDiff(state.settings.exam,today());const read=UNITS.filter(u=>state.read[u.id]).length;const reviewed=allCards.filter(c=>state.cards[c.id]).length;const hard=allCards.filter(c=>state.cards[c.id]?.rating==='hard').length;const last=state.attempts.at(-1);const weak=activeWeak();const diag=state.attempts.findLast(a=>a.mode==='diagnostic');const done=day.tasks.filter(t=>state.tasks[t.id]).length;return `<section class="hero"><div class="hero-copy"><span class="eyebrow">${md(state.settings.exam)}　期末抽考</span><h1>期末抽考<br>六科學習計畫</h1><p>三天完成十二份進階試卷，每回作答後立即訂正，再用考前三天重做錯題。</p><div class="actions">${button('查看今日計畫 →','plan')}${button('瀏覽章節','chapters','secondary')}</div></div><div class="hero-meta"><div class="count-ring" style="--ring:${clamp((8-Math.max(remaining,0))/8*100,0,100)}%"><div class="ring-content"><b>${Math.max(remaining,0)}</b><small>${remaining===0?'就是今天':'天倒數'}</small></div></div><div><div class="hero-date">${md(state.settings.exam)} ${week(state.settings.exam)}</div><div class="mini">${remaining<0?'考試日期已過':`${day.holiday?'假日加強':'每日練習'} ${day.minutes} 分鐘`}</div></div></div></section><div class="metric-grid"><div class="card metric"><span class="metric-label">已完成講義</span><span class="metric-value">${read}<small>/ ${UNITS.length} 章</small></span></div><div class="card metric"><span class="metric-label">已複習記憶卡</span><span class="metric-value">${reviewed}<small>/ ${allCards.length}</small></span></div><div class="card metric"><span class="metric-label">最近測驗</span><span class="metric-value">${last?last.score:'—'}<small>${last?'分':'尚未作答'}</small></span></div><div class="card metric"><span class="metric-label">最難卡片</span><span class="metric-value">${hard}<small>張</small></span></div></div><div class="section-head"><h2>今日複習 · ${md(day.date)} ${week(day.date)}</h2><a href="#plan/${day.date}">查看完整日曆 ↗</a></div><div class="columns"><section class="panel"><div class="detail-head"><div><h3>${e(day.title)}</h3><p>${day.minutes} 分鐘 · ${done}/${day.tasks.length} 已完成</p></div>${badge(day.holiday?'假日加強':'日常計畫',day.holiday?'warn':'')}</div>${track(percent(done,day.tasks.length))}${taskRows(day)}</section><section class="panel"><h3>你的加強方向</h3>${weak.length?`<p class="muted small">依最近診斷、設定科目安排。</p><div class="chart">${weak.map(id=>{const s=subject(id);const d=diag?.bySubject[id];return `<div class="chart-row" ${uiSubject(s)}><strong>${s.name}</strong><div class="chart-line"><span style="width:${d?percent(d.score,d.possible):20}%"></span></div><span>${d?percent(d.score,d.possible)+'%':'手動'}</span></div>`;}).join('')}</div><div class="actions" style="margin-top:18px">${button('優先加強',routeWeak(),'secondary')}</div>`:`<p class="muted" style="margin:9px 0 14px">先做診斷測驗，系統會依各科答題結果排序低分科目，安排錯題練習與考前難卡複習。</p>${button('做 20 題診斷','exam/diagnostic','secondary')}`}</section></div><div class="section-head"><h2>六科抽考範圍</h2><a href="#chapters">全部 ${UNITS.length} 個單元 ↗</a></div><div class="subject-grid">${SUBJECTS.map(subjectCard).join('')}</div>`;}
+function home(){const day=selectedPlan();const remaining=dateDiff(state.settings.exam,today());const read=UNITS.filter(u=>state.read[u.id]).length;const reviewed=allCards.filter(c=>state.cards[c.id]).length;const hard=allCards.filter(c=>state.cards[c.id]?.rating==='hard').length;const last=state.attempts.at(-1);const weak=activeWeak();const diag=state.attempts.findLast(a=>a.mode==='diagnostic');const done=day.tasks.filter(t=>state.tasks[t.id]).length;return `<section class="hero"><div class="hero-copy"><span class="eyebrow">${md(state.settings.exam)}　期末抽考</span><h1>期末抽考<br>六科學習計畫</h1><p>依日曆複習六科，練習後訂正錯題。考前再回想容易混淆的觀念。</p><div class="actions">${button('查看今日計畫 →','plan')}${button('瀏覽章節','chapters','secondary')}</div></div><div class="hero-meta"><div class="count-ring" style="--ring:${clamp((8-Math.max(remaining,0))/8*100,0,100)}%"><div class="ring-content"><b>${Math.max(remaining,0)}</b><small>${remaining===0?'就是今天':'天倒數'}</small></div></div><div><div class="hero-date">${md(state.settings.exam)} ${week(state.settings.exam)}</div><div class="mini">${remaining<0?'考試日期已過':`${day.holiday?'假日加強':'每日練習'} ${day.minutes} 分鐘`}</div></div></div></section><div class="metric-grid"><div class="card metric"><span class="metric-label">已完成講義</span><span class="metric-value">${read}<small>/ ${UNITS.length} 章</small></span></div><div class="card metric"><span class="metric-label">已複習記憶卡</span><span class="metric-value">${reviewed}<small>/ ${allCards.length}</small></span></div><div class="card metric"><span class="metric-label">最近測驗</span><span class="metric-value">${last?last.score:'—'}<small>${last?'分':'尚未作答'}</small></span></div><div class="card metric"><span class="metric-label">最難卡片</span><span class="metric-value">${hard}<small>張</small></span></div></div><div class="section-head"><h2>今日複習 · ${md(day.date)} ${week(day.date)}</h2><a href="#plan/${day.date}">查看完整日曆 ↗</a></div><div class="columns"><section class="panel"><div class="detail-head"><div><h3>${e(day.title)}</h3><p>${day.minutes} 分鐘 · ${done}/${day.tasks.length} 已完成</p></div>${badge(day.holiday?'假日加強':'日常計畫',day.holiday?'warn':'')}</div>${track(percent(done,day.tasks.length))}${taskRows(day)}</section><section class="panel"><h3>你的加強方向</h3>${weak.length?`<p class="muted small">依最近診斷、設定科目安排。</p><div class="chart">${weak.map(id=>{const s=subject(id);const d=diag?.bySubject[id];return `<div class="chart-row" ${uiSubject(s)}><strong>${s.name}</strong><div class="chart-line"><span style="width:${d?percent(d.score,d.possible):20}%"></span></div><span>${d?percent(d.score,d.possible)+'%':'手動'}</span></div>`;}).join('')}</div><div class="actions" style="margin-top:18px">${button('優先加強',routeWeak(),'secondary')}</div>`:`<p class="muted" style="margin:9px 0 14px">先做診斷測驗，系統會依各科答題結果排序低分科目，安排錯題練習與考前難卡複習。</p>${button('做 20 題診斷','exam/diagnostic','secondary')}`}</section></div><div class="section-head"><h2>六科抽考範圍</h2><a href="#chapters">全部 ${UNITS.length} 個單元 ↗</a></div><div class="subject-grid">${SUBJECTS.map(subjectCard).join('')}</div>`;}
 function colorPractice(){
-  const src=assetPrefix+'chinese.html'+'#colors';
+  const src=assetPrefix+'colors.html#colors';
   return head('南叢 · 顏色辨正','第 8 頁補充卷 · 50 題，作答後可逐題訂正。',button('回學習日曆','plan','secondary'))+
     '<iframe class="color-practice" title="南叢顏色辨正補充卷" src="'+src+'"></iframe>';
 }
@@ -486,19 +481,19 @@ function plan(date){
   const minutesFor=kind=>blocks.filter(t=>t.kind===kind).reduce((n,t)=>n+t.minutes,0);
   const study=day.minutes-minutesFor('break');
   const review=minutesFor('correct');
-  const details=review?'作答 '+minutesFor('paper')+' 分 · 訂正 '+review+' 分 · 暖身與複習 '+(study-review-minutesFor('paper'))+' 分 · 休息 '+minutesFor('break')+' 分':'複習 '+day.minutes+' 分鐘';
+  const details='複習 '+(study-review)+' 分 · 訂正 '+review+' 分 · 休息 '+minutesFor('break')+' 分';
   const dates=days.map(d=>{
     const done=d.tasks.filter(t=>state.tasks[t.id]).length;
     return '<button class="day '+(d.holiday?'holiday ':'')+(d.date===day.date?'active':'')+'" data-go="plan/'+d.date+'"><div class="day-top"><strong>'+md(d.date)+'</strong>'+(d.date===today()?badge('今天'):d.holiday?badge('假日','warn'):'')+'</div><span>'+week(d.date)+' · '+d.minutes+' 分鐘</span><b>'+e(d.title)+'</b>'+track(percent(done,d.tasks.length))+'<span>'+done+'/'+d.tasks.length+' 項完成</span></button>';
   }).join('');
   return head('學習日曆',md(days[0].date)+'–'+md(days.at(-1).date)+' · 考前八天 · '+(total/60).toFixed(1).replace(/\.0$/,'')+' 小時',button('調整時間','settings','secondary'))+
-    '<div class="callout"><strong>'+mockProgress(days)+'</strong><p>點試卷名稱開始作答。交卷後回到日曆，點「訂正錯題」查看該回失分題。作答與訂正完成後分別勾選。</p></div>'+
+    '<div class="callout">點選項目開啟講義或練習，完成後回到日曆勾選。訂正時先遮住答案，重做一次再比對解析。</div>'+
     '<div class="actions" style="margin-top:12px">'+button('南叢補充卷 · 顏色辨正 50 題 →','exam/colors','secondary')+'</div>'+
     '<div class="section-head"><h2>倒數計畫</h2><span class="small muted">已完成 '+completed+' / '+total+' 分鐘</span></div><div class="calendar-grid">'+dates+'</div>'+
     '<section class="panel"><div class="detail-head"><div><h2>'+md(day.date)+' '+week(day.date)+' · '+e(day.title)+'</h2><p>'+details+'</p></div>'+badge('倒數 '+dateDiff(state.settings.exam,day.date)+' 天',day.holiday?'warn':'')+'</div>'+taskRows(day)+'</section>'+
     '<div class="section-head"><h2>訂正方法</h2></div><div class="columns"><div class="panel"><h3>當天訂正</h3><p class="muted small">先遮住詳解再做一次。寫下錯因，核對課本或解析後，標出最需要重做的題號。猜對的題目也要檢查。</p></div><div class="panel"><h3>隔天回想</h3><p class="muted small">挑出反覆失分的題目，先閉書回答，再檢查能否說出做法或判斷依據。</p></div></div>';
 }
-function chapterList(filter='all'){const units=UNITS.filter(u=>filter==='all'||u.subject===filter);return `${head('章節講義','從基本概念到例題、理解檢查，照考試範圍逐一複習。')}${chips(filter)}<div class="searchrow"><input id="unitSearch" type="search" placeholder="搜尋章節關鍵字，例如 胰島素、等高線…" aria-label="搜尋章節"><span class="muted small" id="unitCount">${units.length} 個單元</span></div><div class="unit-grid" id="unitGrid">${units.map(unitTile).join('')}</div><div class="callout" style="margin-top:18px">每章使用課本、教材圖解與練習題型整理，題目為另外編寫。詳細來源可在各章底部開啟。年齡代稱另附常見詞彙，作文練習以 L7、L8 寫作技巧延伸。</div>`;}
+function chapterList(filter='all'){const units=UNITS.filter(u=>filter==='all'||u.subject===filter);return `${head('章節講義','從基本概念到例題、理解檢查，照考試範圍逐一複習。')}${chips(filter)}<div class="searchrow"><input id="unitSearch" type="search" placeholder="搜尋章節關鍵字，例如 胰島素、等高線…" aria-label="搜尋章節"><span class="muted small" id="unitCount">${units.length} 個單元</span></div><div class="unit-grid" id="unitGrid">${units.map(unitTile).join('')}</div><div class="callout" style="margin-top:18px">每章使用課本、教材圖解與練習題型整理，題目為另外編寫。各章標示教材頁碼。年齡代稱另附常見詞彙，作文練習以 L7、L8 寫作技巧延伸。</div>`;}
 function unitTile(u){const st=unitStats(u);return `<article class="card unit-card">${label(u)}<h3><a href="#chapters/${u.subject}/${u.id}" style="color:var(--ink)">${e(u.title)}</a></h3><p>${e(u.summary)}</p><div class="actions">${button('開始閱讀',`chapters/${u.subject}/${u.id}`,'small')}${st.read?badge('已讀完'):badge('未完成','neutral')}${st.checked?badge('已測驗'):''}</div><span class="small muted">${u.terms.length} 概念 · 3 例題 · 5 檢測題</span></article>`;}
 function flow(parts){return `<div class="flow">${parts.map((p,i)=>`${i?'<span class="flow-arrow">→</span>':''}<span class="flow-node">${e(p)}</span>`).join('')}</div>`;}
 function compareTable(headings,rows){return `<div class="compare-scroll"><table class="profile-table"><thead><tr>${headings.map(h=>`<th>${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((v,i)=>`<td>${i===0?'<strong>':''}${e(v)}${i===0?'</strong>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
@@ -521,15 +516,18 @@ function writingPractice(){const w=state.writing||{topic:0,body:'',scores:[0,0,0
 function chapterDetail(u){const s=subject(u.subject);const st=unitStats(u);return `<div class="print-hidden">${head(u.title,`${s.name} · ${u.code} · ${u.pages}`,`<div class="actions">${button('← 章節列表',`chapters/${s.id}`,'secondary')}<button class="btn ${st.read?'secondary':''}" data-mark-read="${u.id}">${st.read?'✓ 已完成閱讀':'標記完成閱讀'}</button></div>`)}<div class="unit-content"><div><section class="panel section"><h2>先讀懂</h2><p style="margin-top:8px">${e(u.summary)}</p><h3 style="margin-top:16px">和前面學過的內容</h3><p class="muted">${e(u.connection)}</p><h3 style="margin-top:16px">必考觀念</h3><ul class="notes-list">${u.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul>${sourceLine(u)}</section>${unitDiagram(u)}${u.id==='chwrite'?writingPractice():''}<section class="panel section"><h2>三個練習例題</h2><p class="muted small">先在心裡作答，再展開解法。</p>${u.examples.map(([p,a],i)=>`<details class="example"><summary>例 ${i+1}　${e(p)}</summary><div class="answer"><strong>解法</strong><p>${e(a)}</p></div></details>`).join('')}</section><section class="panel section"><h2>理解檢查</h2><p class="muted small">五道題目涵蓋基本概念與應用。</p><ol class="check-list">${u.questions.map((q,i)=>`<li><span>${i+1}. ${q.type==='mc'?'選擇':'簡答'}</span>${e(q.prompt)}</li>`).join('')}</ol>${button('開始 5 題檢查',`exam/unit/${u.id}`)}</section></div><div><section class="panel section memo"><div class="detail-head"><div><h2>一頁備忘錄</h2><p class="mini-tip">考前快速回想</p></div><button class="btn small secondary" id="printMemo">列印／PDF</button></div><ul class="notes-list">${u.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul></section><section class="panel section"><h2>術語詞典</h2><div class="terms">${u.terms.map(([a,b])=>`<div class="term-row"><strong>${e(a)}</strong><span>${e(b)}</span></div>`).join('')}</div><div class="actions" style="margin-top:15px">${button('練本章閃卡',`cards/unit/${u.id}`,'secondary')}${button('從頭講解',`teach/${u.id}`,'secondary')}</div></section></div></div></div><section class="memo-print"><h1>${e(s.name)} ${e(u.code)} · ${e(u.title)}</h1><p>${e(u.summary)}</p><h2>重要觀念</h2><ul class="notes-list">${u.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul><h2>必懂術語</h2><div class="terms">${u.terms.map(([a,b])=>`<div class="term-row"><strong>${e(a)}</strong><span>${e(b)}</span></div>`).join('')}</div><p class="small">教材 ${e(u.pages)} · ${md(state.settings.exam)} 期末抽考</p></section>`;}
 
 // Diagnostic, mixed assessments, and chapter practice.
-const modes=[{id:'diagnostic',name:'全科診斷',desc:'20題選擇題 · 約25分鐘 · 每個單元各一題'},{id:'full',name:'全科模擬考',desc:'40題混合 · 建議60分鐘 · 六科依範圍分配'},{id:'subject',name:'單科練習',desc:'該科全部理解題 · 選擇＋簡答'},{id:'weak',name:'弱點加強',desc:'依診斷或手動選擇科目抽題'},{id:'wrong',name:'錯題再測',desc:'從尚未掌握的錯題重新作答'}];
+const modes=[{id:'diagnostic',name:'全科診斷',desc:'20題選擇題 · 約25分鐘 · 每個單元各一題'},{id:'subject',name:'單科練習',desc:'該科全部理解題 · 選擇＋簡答'},{id:'weak',name:'弱點加強',desc:'依診斷或手動選擇科目抽題'},{id:'wrong',name:'錯題再測',desc:'從尚未掌握的錯題重新作答'}];
 const modeName=(mode,id)=>mode==='unit'?`${chapter(id).code} ${chapter(id).title}理解檢查`:mode==='subject'?`${subject(id).name}單科練習`:modes.find(m=>m.id===mode)?.name||'測驗';
-function fullCounts(){const sum=SUBJECTS.reduce((n,s)=>n+s.weight,0);const raw=SUBJECTS.map(s=>({id:s.id,count:Math.floor(40*s.weight/sum),remainder:(40*s.weight/sum)%1}));let missing=40-raw.reduce((n,s)=>n+s.count,0);[...raw].sort((a,b)=>b.remainder-a.remainder).slice(0,missing).forEach(s=>s.count++);return Object.fromEntries(raw.map(s=>[s.id,s.count]));}
-function topicAllocation(counts){return `<details class="example" style="margin-top:14px"><summary>各章主題出題配置</summary>${compareTable(['範圍','每單元約題數'],SUBJECTS.flatMap(s=>{const us=UNITS.filter(u=>u.subject===s.id);const min=Math.floor(counts[s.id]/us.length),max=Math.ceil(counts[s.id]/us.length);return us.map(u=>[`${s.name} ${u.code} ${u.title}`,min===max?String(min):`${min}–${max}`]);}))}<p class="small muted">每個單元至少一題，低分科目可另外進行弱點加強測驗。</p></details>`;}
 function pickMixed(units,count){const picks=[];const queues=units.map(u=>shuffle(u.questions).sort((a,b)=>Number(Boolean(state.wrong[b.id]&&!state.wrong[b.id].mastered))-Number(Boolean(state.wrong[a.id]&&!state.wrong[a.id].mastered))));units.forEach((u,i)=>{const idx=queues[i].findIndex(q=>q.type==='mc');picks.push(queues[i].splice(idx,1)[0]);});while(picks.length<count&&queues.some(q=>q.length)){for(const queue of shuffle(queues)){if(!queue.length||picks.length>=count)continue;const want=picks.filter(q=>q.type==='short').length<picks.length*.33?'short':'mc';const idx=queue.findIndex(q=>q.type===want);picks.push(queue.splice(idx<0?0:idx,1)[0]);}}return picks;}
-function buildExam(mode,id){let questions=[];if(mode==='diagnostic'){questions=UNITS.map(u=>shuffle(u.questions.filter(q=>q.type==='mc'))[0]);}else if(mode==='full'){const counts=fullCounts();for(const s of SUBJECTS)questions.push(...pickMixed(UNITS.filter(u=>u.subject===s.id),counts[s.id]));}else if(mode==='subject'){questions=UNITS.filter(u=>u.subject===id).flatMap(u=>u.questions);}else if(mode==='unit'){questions=chapter(id).questions;}else if(mode==='wrong'){questions=Object.entries(state.wrong).filter(([,v])=>!v.mastered).map(([key])=>question(key)).filter(Boolean);}else if(mode==='weak'){const weak=activeWeak();const units=UNITS.filter(u=>weak.includes(u.subject));questions=units.length?pickMixed(units,Math.min(units.length*5,Math.max(14,units.length*2))):[];}if(!questions.length)return null;
-  return {id:String(Date.now()),mode,scope:id||'',title:modeName(mode,id),items:shuffle(questions).map(q=>({id:q.id,options:q.type==='mc'?shuffle(q.options):[]})),responses:{},index:0,started:Date.now(),suggested:mode==='full'?60:mode==='diagnostic'?25:Math.max(5,Math.ceil(questions.length*1.5))};}
+function buildExam(mode,id){let questions=[];if(mode==='diagnostic'){questions=UNITS.map(u=>shuffle(u.questions.filter(q=>q.type==='mc'))[0]);}else if(mode==='subject'){questions=UNITS.filter(u=>u.subject===id).flatMap(u=>u.questions);}else if(mode==='unit'){questions=chapter(id).questions;}else if(mode==='wrong'){questions=Object.entries(state.wrong).filter(([,v])=>!v.mastered).map(([key])=>question(key)).filter(Boolean);}else if(mode==='weak'){const weak=activeWeak();const units=UNITS.filter(u=>weak.includes(u.subject));questions=units.length?pickMixed(units,Math.min(units.length*5,Math.max(14,units.length*2))):[];}if(!questions.length)return null;
+  return {id:String(Date.now()),mode,scope:id||'',title:modeName(mode,id),items:shuffle(questions).map(q=>({id:q.id,options:q.type==='mc'?shuffle(q.options):[]})),responses:{},index:0,started:Date.now(),suggested:mode==='diagnostic'?25:Math.max(5,Math.ceil(questions.length*1.5))};}
 let examSelect={mode:'diagnostic',subject:'ma',unit:null};
-function examConfig(parts){const direct=parts[1];const id=parts[2];let mode=direct==='unit'?'unit':SUBJECTS.some(s=>s.id===direct)?'subject':modes.some(m=>m.id===direct)?direct:examSelect.mode;if(mode==='unit'&&!chapter(id))mode='diagnostic';if(mode==='unit')examSelect.unit=id;if(SUBJECTS.some(s=>s.id===direct))examSelect.subject=direct;examSelect.mode=mode;const scope=mode==='unit'?id:mode==='subject'?examSelect.subject:null;const counts=fullCounts();const wrongCount=Object.values(state.wrong).filter(v=>!v.mastered).length;const unavailable=(mode==='wrong'&&!wrongCount)||(mode==='weak'&&!activeWeak().length);const countText=mode==='diagnostic'?'20題':mode==='full'?'40題':mode==='unit'?'5題':mode==='subject'?`${UNITS.filter(u=>u.subject===scope).length*5}題`:mode==='wrong'?`${wrongCount}題`:'依弱點抽題';return `${head('診斷與模擬考','使用本次抽考範圍內的原創題目，考後逐題檢討。',state.attempts.length?button('查看作答紀錄','review','secondary'):'')}${state.exam?`<div class="callout" style="margin-bottom:17px">目前有一份未交卷的「${e(state.exam.title)}」，${button('繼續作答','exam/run','small secondary')}</div>`:''}<div class="columns"><section class="panel"><h2>選擇測驗</h2><div class="exam-config" style="margin:14px 0">${modes.map(m=>`<button class="choice-card ${mode===m.id?'active':''}" data-exam-mode="${m.id}"><strong>${m.name}</strong><small>${m.desc}</small></button>`).join('')}${mode==='unit'?`<div class="choice-card active"><strong>${e(chapter(scope).title)}</strong><small>單章五題理解檢查</small></div>`:''}</div>${mode==='subject'?`<label class="field"><strong>選擇科目</strong><select id="examSubject">${SUBJECTS.map(s=>`<option value="${s.id}" ${s.id===scope?'selected':''}>${s.name}</option>`).join('')}</select></label>`:''}${unavailable?`<p class="notice" style="margin:12px 0">${mode==='wrong'?'目前沒有尚未掌握的錯題。先完成一次診斷。':'尚無低分科目，先做診斷或在設定指定弱項。'}</p>`:''}<div class="actions" style="margin-top:18px"><button class="btn" id="startExam" ${unavailable?'disabled':''}>開始${e(modeName(mode,scope))} · ${countText} →</button></div><p class="small muted" style="margin-top:9px">選擇題每題2分，簡答每題4分，換算百分制。簡答先依關鍵詞初評，再對照答案手動修正分數。</p></section><section class="panel"><h2>全科模考配置</h2><p class="small muted">40 題的建議重點比例，依章節範圍及練習需求分配。</p><div class="chart">${SUBJECTS.map(s=>`<div class="chart-row" ${uiSubject(s)}><strong>${s.name}</strong><div class="chart-line"><span style="width:${percent(counts[s.id],40)}%"></span></div><span>${counts[s.id]}題</span></div>`).join('')}</div><div class="callout" style="margin-top:18px"><strong>命題形式</strong><p class="small">參考課本與活動紀錄簿的文意理解、計算、圖表判讀、實驗操作、史料及生活案例。依教材重點設計，實際老師出題比重未提供。</p></div>${topicAllocation(counts)}</section></div>`;}
+function examConfig(parts){const direct=parts[1];const id=parts[2];let mode=direct==='unit'?'unit':SUBJECTS.some(s=>s.id===direct)?'subject':modes.some(m=>m.id===direct)?direct:examSelect.mode;if(mode==='unit'&&!chapter(id))mode='diagnostic';if(mode==='unit')examSelect.unit=id;if(SUBJECTS.some(s=>s.id===direct))examSelect.subject=direct;examSelect.mode=mode;const scope=mode==='unit'?id:mode==='subject'?examSelect.subject:null;const wrongCount=Object.values(state.wrong).filter(v=>!v.mastered).length;const unavailable=(mode==='wrong'&&!wrongCount)||(mode==='weak'&&!activeWeak().length);const countText=mode==='diagnostic'?'20題':mode==='unit'?'5題':mode==='subject'?`${UNITS.filter(u=>u.subject===scope).length*5}題`:mode==='wrong'?`${wrongCount}題`:'依弱點抽題';return `${head('診斷與練習','使用本次抽考範圍內的原創題目，考後逐題檢討。',state.attempts.length?button('查看作答紀錄','review','secondary'):'')}${state.exam?`<div class="callout" style="margin-bottom:17px">目前有一份未交卷的「${e(state.exam.title)}」，${button('繼續作答','exam/run','small secondary')}</div>`:''}<div class="columns"><section class="panel"><h2>選擇測驗</h2><div class="exam-config" style="margin:14px 0">${modes.map(m=>`<button class="choice-card ${mode===m.id?'active':''}" data-exam-mode="${m.id}"><strong>${m.name}</strong><small>${m.desc}</small></button>`).join('')}${mode==='unit'?`<div class="choice-card active"><strong>${e(chapter(scope).title)}</strong><small>單章五題理解檢查</small></div>`:''}</div>${mode==='subject'?`<label class="field"><strong>選擇科目</strong><select id="examSubject">${SUBJECTS.map(s=>`<option value="${s.id}" ${s.id===scope?'selected':''}>${s.name}</option>`).join('')}</select></label>`:''}${unavailable?`<p class="notice" style="margin:12px 0">${mode==='wrong'?'目前沒有尚未掌握的錯題。先完成一次診斷。':'尚無低分科目，先做診斷或在設定指定弱項。'}</p>`:''}<div class="actions" style="margin-top:18px"><button class="btn" id="startExam" ${unavailable?'disabled':''}>開始${e(modeName(mode,scope))} · ${countText} →</button></div><p class="small muted" style="margin-top:9px">選擇題每題2分，簡答每題4分，換算百分制。簡答先依關鍵詞初評，再對照答案手動修正分數。</p></section><section class="panel"><h2>練習後怎麼訂正？</h2>
+      <p>先回想自己怎麼作答，再看解析，找出漏掉的條件或誤解的詞義。</p>
+      <div class="actions" style="margin-top:16px">
+        <a href="#review" class="btn secondary">錯題與紀錄</a>
+        <a href="#chapters" class="btn secondary">回查章節</a>
+      </div></section></div>`;}
 function elapsedText(ms){const seconds=Math.max(0,Math.floor(ms/1000));return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;}
 function examRun(){const a=state.exam;if(!a)return examConfig(['exam']);const idx=clamp(a.index,0,a.items.length-1);const item=a.items[idx];const q=question(item.id);const u=chapter(q.unit);const answer=a.responses[item.id]||'';const answered=a.items.filter(x=>String(a.responses[x.id]||'').trim()).length;return `${head(a.title,`${a.items.length} 題 · 已答 ${answered} 題 · 建議 ${a.suggested} 分鐘`)}<div class="quiz-layout"><div><section class="panel question-card"><div class="detail-head">${label(u)}${badge(`${idx+1}/${a.items.length}`,'neutral')}</div><h2>${e(q.prompt)}</h2>${q.table?compareTable(q.table.head,q.table.rows):''}<p class="small muted">${q.type==='mc'?'選擇一個最佳答案（2分）':'請自行寫出答案，可附計算或理由（4分）'}</p>${q.type==='mc'?`<div class="quiz-options">${item.options.map((opt,i)=>`<button class="option ${answer===opt?'selected':''}" data-answer-index="${i}" aria-pressed="${answer===opt}"><span class="option-letter">${'ABCD'[i]}</span><span>${e(opt)}</span></button>`).join('')}</div>`:`<textarea class="answer-field" id="shortResponse" aria-label="簡答答案" placeholder="輸入你的答案…">${e(answer)}</textarea>`}</section><div class="actions" style="justify-content:space-between"><button class="btn secondary" id="prevQuestion" ${idx===0?'disabled':''}>← 上一題</button>${idx===a.items.length-1?`<button class="btn" id="submitExam">交卷並查看解析 →</button>`:`<button class="btn" id="nextQuestion">下一題 →</button>`}</div></div><aside class="panel"><h3>作答進度</h3><div class="progress-bar-label"><span>完成 ${answered} / ${a.items.length}</span><b id="examTimer">${elapsedText(Date.now()-a.started)}</b></div>${track(percent(answered,a.items.length))}<div class="q-numbers">${a.items.map((x,i)=>`<button class="q-number ${i===idx?'active':''} ${String(a.responses[x.id]||'').trim()?'answered':''}" data-question-index="${i}" aria-label="第${i+1}題">${i+1}</button>`).join('')}</div><p class="muted small" style="margin-top:12px">點題號可跳題。作答會儲存，可稍後繼續。</p><button class="btn secondary" id="submitExamSide" style="width:100%;margin-top:14px">交卷</button></aside></div>`;}
 function norm(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[−–—]/g,'-').replace(/[\s，。、；：！？,;:!?「」『』（）()]/g,'');}
