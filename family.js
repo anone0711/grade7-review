@@ -1,0 +1,170 @@
+// Drive reports use a separate grant. Only a student can create or revoke their share.
+const reportScope = 'https://www.googleapis.com/auth/drive.file';
+const reportTag = {grade7: 'family-summary-v1'};
+const reportName = '國一複習室 · 成績與錯題.txt';
+const reportUpload = 'https://www.googleapis.com/upload/drive/v3/files';
+
+function makeReport() {
+  const records = progress.snapshot();
+  const study = records.study?.value || {};
+  const age = records.age?.value || {};
+  const colors = records['chinese-4']?.value || {};
+  const count = items => Object.values(items||{}).filter(Boolean).length;
+  const lines = [
+    '國一複習室 · 學習紀錄',
+    '更新時間 '+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),
+    '',
+    '六科講義 '+count(study.read)+' / 20 章　閃卡 '+count(study.cards)+' 張',
+    '國文補充講義　已熟悉 '+count(age.known)+' 個詞語',
+    '南叢顏色辨正　已答 '+countAnswers(colors.answers)+' / 50 題'
+  ];
+  const addMistakes = errors => {
+    if(errors?.length)lines.push(...errors.map(item=>'　'+item));
+  };
+  if(colors.submitted){
+    lines.push('顏色辨正 '+colors.score+' 分');
+    addMistakes(colors.mistakes);
+  }
+  lines.push('','每日字音字形');
+  const days = Object.keys(records).filter(id=>/^daily-zhuyin-\d{4}-\d{2}-\d{2}$/.test(id)).sort().reverse();
+  if(!days.length)lines.push('尚未開始');
+  for(const id of days){
+    const day=records[id].value;
+    const date=id.slice(-10);
+    if(!day.submitted){
+      lines.push(date+'　已答 '+countAnswers(day.answers)+' / 20 題');
+      continue;
+    }
+    const wrong=day.wrong||[];
+    lines.push(date+'　'+day.score+' 分　錯題 '+wrong.length+' 題');
+    addMistakes(day.mistakes || wrong.map(n=>'第 '+(n+1)+' 題'));
+    if(day.retry){
+      const retry=day.retry;
+      const total=retry.ids.length;
+      const answered=countAnswers(retry.answers);
+      lines.push('　重練 '+answered+' / '+total+' 題'+(retry.submitted?' · 答對 '+retry.correct+' 題':''));
+    }
+  }
+  lines.push('','六科測驗');
+  for(const attempt of [...(study.attempts||[])].reverse()){
+    lines.push(attempt.date+'　'+attempt.title+'　'+attempt.score+' 分');
+    addMistakes(attempt.results?.flatMap((q,i)=>q.fraction<1?['第 '+(i+1)+' 題 · '+(q.prompt||q.id)]:[]));
+  }
+  lines.push('','國文補充講義測驗');
+  for(const attempt of [...(age.history||[])].reverse()){
+    lines.push(attempt.date+'　'+attempt.score+' 分');
+    addMistakes(attempt.mistakes);
+  }
+  return lines.join('\n');
+}
+function countAnswers(answers) {
+  return Object.values(answers||{}).filter(Number.isInteger).length;
+}
+
+async function updateReport(file) {
+  try {
+    await request(reportUpload+'/'+encodeURIComponent(file)+'?uploadType=media&fields=id',{
+      method:'PATCH',headers:{'Content-Type':'text/plain; charset=UTF-8'},body:makeReport()
+    });
+  } catch(error) {
+    if(error.message==='expired')throw error;
+    throw Error('report');
+  }
+}
+
+// Authorize only the signed-in account. Never swap accounts during an existing session.
+function authorizeReport() {
+  if(!session?.token || loading || syncing)throw Error('busy');
+  if(session.family)return Promise.resolve();
+  const active=session;
+  setBusy(true);
+  return new Promise((resolve,reject)=>{
+    const client=google.accounts.oauth2.initTokenClient({
+      client_id:googleClientId,scope:'openid email '+scope+' '+reportScope,
+      include_granted_scopes:true,login_hint:active.email,
+      error_callback:()=>reject(Error('permission')),
+      callback:async response=>{
+        try {
+          const scopes=response.scope?.split(/\s+/)||[];
+          if(!response.access_token || !scopes.includes(reportScope) || !scopes.includes(scope))throw Error('permission');
+          const auth={token:response.access_token,expires:Date.now()+Number(response.expires_in)*1000-30000};
+          const user=await request('https://openidconnect.googleapis.com/v1/userinfo',{},auth);
+          if(session!==active || user.sub!==active.id)throw Error('account');
+          Object.assign(active,auth,{family:true});
+          if(progress.read('family-share')?.file)dirty=true;
+          clearTimeout(expiryTimer);
+          expiryTimer=setTimeout(expireSession,Math.max(0,auth.expires-Date.now()));
+          resolve();
+        }catch(error){reject(error);}
+      }
+    });
+    client.requestAccessToken({prompt:''});
+  }).finally(()=>setBusy(false));
+}
+
+async function shareReport(email) {
+  if(!session?.token || !session.family || loading || syncing)throw Error('busy');
+  if(progress.read('family-share')?.file)throw Error('linked');
+  if(!email || email.toLowerCase()===session.email.toLowerCase())throw Error('account');
+  setBusy(true);
+  try {
+    const file = await request(drive+'?fields=id',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:reportName,mimeType:'text/plain',appProperties:reportTag,writersCanShare:false})
+    });
+    await updateReport(file.id);
+    const grant=await request(drive+'/'+encodeURIComponent(file.id)+'/permissions?sendNotificationEmail=false&fields=id,role',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'user',role:'reader',emailAddress:email})
+    });
+    if(grant.role!=='reader' || !grant.id)throw Error('permission');
+    progress.write('family-share',{file:file.id,permission:grant.id,email});
+  } finally {
+    setBusy(false);
+    if(dirty)await sync();
+  }
+}
+async function stopSharing(){
+  const shared=progress.read('family-share');
+  if(!session?.token || !session.family || loading || syncing || !shared?.file)throw Error('busy');
+  setBusy(true);
+  try{
+    try{
+      await request(drive+'/'+encodeURIComponent(shared.file)+'/permissions/'+encodeURIComponent(shared.permission),{method:'DELETE'});
+    }catch(error){
+      if(error.message!=='drive-404')throw error;
+    }
+    progress.write('family-share',{stopped:true});
+  }finally{
+    setBusy(false);
+    if(dirty)await sync();
+  }
+}
+async function readReports(){
+  if(!session?.token || !session.family)throw Error('permission');
+  const params=new URLSearchParams({
+    q:"trashed=false and sharedWithMe=true and appProperties has { key='grade7' and value='family-summary-v1' }",
+    fields:'files(id,owners(displayName),modifiedTime),nextPageToken',pageSize:'100'
+  });
+  const results=[];
+  do{
+    const page=await request(drive+'?'+params);
+    for(const file of page.files){
+      const text=await request(drive+'/'+encodeURIComponent(file.id)+'?alt=media',{raw:true});
+      results.push({name:file.owners?.[0]?.displayName||'學生',text,updated:file.modifiedTime});
+    }
+    if(!page.nextPageToken)break;
+    params.set('pageToken',page.nextPageToken);
+  }while(true);
+  return results;
+}
+async function refreshReport(){
+  if(!session?.token || !session.family || !progress.read('family-share')?.file)throw Error('permission');
+  dirty=true;
+  await sync();
+  if(dirty)throw Error('report');
+}
+window.familyReports={
+  account:()=>({email:session?.token?session.email:'',enabled:Boolean(session?.family && session?.token)}),
+  authorizeReport, shareReport, stopSharing, readReports, makeReport, refreshReport
+};

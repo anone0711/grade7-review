@@ -246,9 +246,15 @@ function submit(){
   if(!confirm(remaining?'還有 '+remaining+' 題沒作答。要交卷並查看答案嗎？':'確定交卷並查看答案嗎？'))return;
   record.submitted=true;
   record.current=ids.find(i=>record.answers[i]!==questions[i].answer)??ids[0];
-  if(!retry){
+  if(retry)record.correct=ids.filter(i=>record.answers[i]===questions[i].answer).length;
+  else{
     record.wrong=wrongIds();
     record.score=(20-record.wrong.length)*5;
+    record.mistakes=record.wrong.map(i=>{
+      const q=questions[i], choice=record.answers[i];
+      const key=q.options[q.answer];
+      return '第 '+(i+1)+' 題 '+q.type+' · '+(letters[choice]||'未答')+' → '+letters[q.answer]+' '+pairText(q,key,true)+'（'+explanation(q,key)+'）';
+    });
   }
   save();
   render();

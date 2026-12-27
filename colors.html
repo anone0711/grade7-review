@@ -45,7 +45,7 @@ const record=()=>state.records[state.index];
 const answered=(answers,n)=>Number.isInteger(answers[n]);
 const isRight=(q,r)=>r.answers[q.n]===q.answer;
 const score=(p,r)=>p.questions.reduce((sum,q)=>sum+(isRight(q,r)?q.points:0),0);
-function save(){const r=record();if(r.submitted)r.score=score(paper(),r);progress.write(idFor(state.index),r);}
+function save(){const r=record();if(r.submitted){r.score=score(paper(),r);r.mistakes=paper().questions.filter(q=>!isRight(q,r)).map(q=>q.n+' · '+q.prompt);}progress.write(idFor(state.index),r);}
 function clock(){
   const r=record();
   const duration=r.started?Math.max(0,Math.floor(((r.finished||Date.now())-r.started)/1000)):0;

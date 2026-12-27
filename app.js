@@ -36,7 +36,7 @@ function board() {
 function route() {
   const route = location.hash.slice(1);
   const pages = new Map([
-    ['daily','daily.html'],
+    ['daily','daily.html'], ['family','family.html'],
     ['study','study.html#home'], ['plan','study.html#plan'],
     ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
   ]);
@@ -64,13 +64,13 @@ function setBusy(value) {
   el('home').inert = value;
 }
 
-async function request(url, options = {}) {
-  const auth = session;
+async function request(url, options = {}, auth = session) {
   if (!auth || Date.now() >= auth.expires) throw Error('expired');
   const response = await fetch(url, {...options, headers:{Authorization:'Bearer '+auth.token, ...options.headers}});
   if (response.status === 401) throw Error('expired');
   if (!response.ok) throw Error('drive-'+response.status);
-  return response.json();
+  if (response.status === 204) return;
+  return options.raw ? response.text() : response.json();
 }
 
 function deviceId() {
@@ -140,10 +140,12 @@ async function sync() {
   dirty = false;
   try {
     await upload();
-    if (session.token) status(session.email + (dirty?' · 儲存中':' · 已同步'));
+    const shared = progress.read('family-share');
+    if(shared?.file && session.family)await updateReport(shared.file);
+    if (session.token) status(session.email + (dirty?' · 儲存中':shared?.file&&!session.family?' · 已同步，請到家長檢視恢復報表授權':' · 已同步'));
   } catch (error) {
     dirty = true;
-    status(error.message==='expired'?'登入已過期，進度已留在本機。請重新登入。':'雲端同步失敗，已保留本機進度。');
+    status(error.message==='expired'?'登入已過期，進度已留在本機。請重新登入。':error.message==='report'?'私人進度已存，家長報表更新失敗。請到家長檢視確認。':'雲端同步失敗，已保留本機進度。');
     if (error.message==='expired') expireSession();
     else if (session.token) timer = setTimeout(()=>{timer=null;sync();},15000);
   } finally {
@@ -178,7 +180,8 @@ async function signedIn(response) {
   }
   const previous = session;
   const guest = previous ? {} : progress.snapshot();
-  const auth = {token:response.access_token,expires:Date.now()+Number(response.expires_in)*1000-30000};
+  const auth = {token:response.access_token,expires:Date.now()+Number(response.expires_in)*1000-30000,
+    family:response.scope.split(/\s+/).includes(reportScope)};
   session = auth;
   try {
     const user = await request('https://openidconnect.googleapis.com/v1/userinfo');
@@ -218,7 +221,7 @@ function startLogin() {
   setBusy(true);
   try {
     const client = google.accounts.oauth2.initTokenClient({
-      client_id:googleClientId,scope:'openid email '+scope,include_granted_scopes:false,
+      client_id:googleClientId,scope:'openid email '+scope,include_granted_scopes:true,
       callback:signedIn,error_callback:()=>{setBusy(false);status('登入視窗已關閉，請重試。');}
     });
     client.requestAccessToken({prompt:'select_account'});
