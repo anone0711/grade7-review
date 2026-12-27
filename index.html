@@ -42,6 +42,11 @@ h2{font-size:clamp(21px,2.5vw,27px);line-height:1.4}
 .calendar{font-size:15px;font-weight:700;border-radius:9px;background:#fff;color:var(--green);padding:10px 17px}
 .calendar:hover{background:#e3efea}
 .label{font-size:14px;font-weight:700;color:#96552b}
+.daily{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff7e4;border:1px solid #e6d7b9;padding:18px 26px;border-radius:16px}
+.daily:hover{border-color:#bc9352}
+.daily strong{font-size:17px;color:var(--green)}
+.daily .sub{font-size:14px;color:#655b43}
+.daily b{font-size:15px;white-space:nowrap}
 .palette{display:flex;gap:5px}
 .palette i{width:18px;height:18px;border-radius:50%;background:var(--tone);border:1px solid #0002}
 .foot{font-size:14px;color:#506760;padding:20px 0}
@@ -49,13 +54,14 @@ h2{font-size:clamp(21px,2.5vw,27px);line-height:1.4}
 #viewer{border:0;width:100%;flex:1;min-height:0;background:white}
 body:has(#viewer:not([hidden])){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 @media(max-width:690px){
+.daily{padding:16px;align-items:flex-start;flex-direction:column;gap:7px}
 .shell{padding-inline:15px}.bar,.account{gap:8px}.bar{padding-block:8px}.account{font-size:12px;justify-content:flex-start}.button{padding:6px 9px}
 .grid{grid-template-columns:1fr;gap:12px}.card{min-height:0;padding:18px;gap:7px}.study{gap:14px}.study a:first-child{grid-column:1/-1}.study .detail{grid-column:1;grid-row:2}.calendar{grid-column:2;grid-row:2;padding:7px 10px}.foot{font-size:13px}
 }
 </style>
 <script src="progress.js" defer></script>
 <script src="config.js?v=2" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="shell bar">
@@ -70,6 +76,10 @@ body:has(#viewer:not([hidden])){display:flex;flex-direction:column;height:100dvh
 <a href="#plan" class="calendar">學習日曆 ↗</a>
 <a class="detail" href="#study"><span id="studyCount"></span><span>開啟複習室 ↗</span></a>
 </section>
+<a href="#daily" class="daily">
+<div><h2>每日字音字形 · 20 題</h2><p class="sub">按日期回看成績，訂正或重練錯題。</p></div>
+<b id="dailyCount">開始練習 ↗</b>
+</a>
 <a class="card" href="#age">
 <span class="label">國文補充講義</span>
 <h2>年齡代稱與時間用語</h2>

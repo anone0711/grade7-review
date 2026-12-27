@@ -26,6 +26,9 @@ function board() {
   el('ageCount').textContent = '已熟悉 ' + known + ' 個詞語';
   el('colorCount').textContent = colors?.submitted ? colors.score + ' 分 · 查看訂正' : '已答 ' + answered + ' / 50 題';
   el('colorLink').href = colors?.submitted ? '#colors-review' : '#colors';
+  const dates = Object.keys(progress.snapshot()).filter(id=>id.startsWith('daily-zhuyin-'));
+  const completed = dates.filter(id=>progress.read(id)?.submitted).length;
+  el('dailyCount').textContent = completed ? '已交卷 '+completed+' 天 · 查看紀錄 ↗' : '開始練習 ↗';
   const examDate = study?.settings?.exam || '2026-12-31';
   el('examDate').textContent = examDate.slice(5).replace('-', '/');
 }
@@ -33,14 +36,17 @@ function board() {
 function route() {
   const route = location.hash.slice(1);
   const pages = new Map([
+    ['daily','daily.html'],
     ['study','study.html#home'], ['plan','study.html#plan'],
     ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
   ]);
-  const src = pages.get(route);
+  const day = /^daily\/(\d{4}-\d{2}-\d{2})$/.exec(route);
+  const src = day ? 'daily.html?date='+day[1] : pages.get(route);
   el('home').hidden = Boolean(src);
   frame.hidden = !src;
   login.hidden = Boolean(session?.token);
   logout.hidden = !session;
+  login.disabled = loading;
   if (src && activeRoute !== src) frame.src = src;
   if (!src) {
     if (activeRoute) frame.src = 'about:blank';
@@ -210,11 +216,13 @@ function startLogin() {
   if (!googleClientId) { status('Google 登入尚未啟用。進度會自動保存在這個瀏覽器。'); return; }
   if (!window.google?.accounts?.oauth2) { status('Google 登入尚未載入，請稍後再試。'); return; }
   setBusy(true);
-  const client = google.accounts.oauth2.initTokenClient({
-    client_id:googleClientId,scope:'openid email '+scope,include_granted_scopes:false,
-    callback:signedIn,error_callback:()=>{setBusy(false);status('登入視窗已關閉，請重試。');}
-  });
-  try { client.requestAccessToken({prompt:'select_account'}); }
+  try {
+    const client = google.accounts.oauth2.initTokenClient({
+      client_id:googleClientId,scope:'openid email '+scope,include_granted_scopes:false,
+      callback:signedIn,error_callback:()=>{setBusy(false);status('登入視窗已關閉，請重試。');}
+    });
+    client.requestAccessToken({prompt:'select_account'});
+  }
   catch { setBusy(false); status('無法開啟 Google 登入，請檢查瀏覽器的彈出視窗設定。'); }
 }
 

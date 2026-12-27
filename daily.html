@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>每日字音字形｜國一複習室</title>
+<style>
+:root{font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;line-height:1.65;color:#183831;background:#f7f7f0;--ink:#134d43;--line:#d8e0d7;--sand:#f6e7c6;--red:#983b29}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+button,select,input{font:inherit}
+button{cursor:pointer;font-weight:700;background:var(--ink);border:1px solid var(--ink);border-radius:10px;color:white;padding:9px 16px}
+button:hover{background:#1b6658}
+button:focus-visible,a:focus-visible,label:has(input:focus-visible){outline:3px solid #ce8d21;outline-offset:3px}
+a{color:var(--ink);text-underline-offset:3px}
+button.secondary{background:white;color:var(--ink);border-color:#97b9a9}
+[hidden]{display:none!important}
+main{max-width:950px;margin:auto;padding:34px 24px 65px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(27px,5vw,39px);line-height:1.35}
+h2{font-size:19px}
+.date{font-size:16px;font-weight:700;color:var(--ink)}
+.archive{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.archive select{max-width:100%;border:1px solid #97b9a9;border-radius:9px;background:white;padding:9px;color:var(--ink)}
+.archive button{font-size:15px;padding:9px 12px}
+#wrongList{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+#wrongList button{padding:6px 12px}
+#history button{padding:8px 14px;width:100%;margin-top:9px;display:flex;justify-content:space-between;text-align:left;gap:12px}
+.muted{color:#526d63;font-size:15px}
+.guide{font-size:15px;margin:14px 0 24px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;margin-bottom:18px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+aside{position:sticky;top:14px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0}
+nav button{font-size:14px;padding:6px 0;background:#fff;color:var(--ink);border:1px solid var(--line)}
+nav button.done{background:#e0f0e5;border-color:#9dbda9}
+nav button.bad{background:#fff0e7;color:var(--red);border-color:#cf8c72}
+nav button.current{background:var(--ink);color:white}
+progress{width:100%;accent-color:var(--ink);height:10px}
+#count{font-weight:700;font-variant-numeric:tabular-nums}
+#status{font-size:13px;color:#526d63;min-height:22px}
+#submit{width:100%}
+.qhead,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qhead{margin-bottom:14px}
+.qhead b{color:var(--ink)}
+.qhead span{font-size:14px;font-weight:700;background:var(--sand);border-radius:20px;padding:2px 12px}
+.stem{font-size:21px;line-height:1.65;margin-bottom:18px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+label{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;gap:10px;font-size:18px;cursor:pointer}
+label:has(:checked){border-color:var(--ink);background:#f0f8f1}
+label:hover{border-color:#7bafa1}
+input{margin:0;accent-color:var(--ink);width:18px;height:18px;flex-shrink:0}
+.letter{font-weight:700;color:var(--ink);font-size:16px}
+.terms{flex:1}
+.actions{margin-top:20px}
+.correct{background:#e7f5ea;border-color:#79ad93}
+.incorrect{background:#fff2ed;border-color:#d6998a}
+.right{color:#0a624a}
+.wrong{color:var(--red)}
+.explain{background:#eef4ee;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:16px}
+.explain p{margin-top:6px}
+.review-row{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:25px minmax(0,1fr);gap:6px}
+.review-row p{font-size:15px}
+.review-row small{color:#506760;display:block;font-size:14px}
+#result strong{font-size:32px;color:var(--ink);display:block}
+details{margin-top:18px;color:#4c6257;font-size:14px}
+summary{font-weight:700;cursor:pointer}
+details a{margin-right:12px}
+#paper{display:none}
+@media(max-width:730px){
+main{padding:20px 14px 36px}.layout{display:flex;flex-direction:column;gap:10px}
+aside{position:static;width:100%}.panel{padding:16px;margin-bottom:0;width:100%}
+nav{grid-template-columns:repeat(10,1fr);gap:5px;margin:10px 0}
+label{font-size:17px;gap:7px;padding:12px 9px}.stem{font-size:19px}
+header{align-items:start}.date{font-size:14px}
+#submit{width:auto}#count{display:inline-block;margin-right:12px}
+#status{margin-top:6px}.muted{font-size:14px}.guide{margin-bottom:14px}
+}
+@media print{
+body{background:white;color:black}main{padding:0}header button,.layout,details,.guide,.archive,#history{display:none!important}
+#paper{display:block}#paper section{break-inside:avoid;margin-top:14px}
+#paper p{font-size:14px}#paper h2{font-size:16px}#paper .answers{break-before:page}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="date" id="date"></div><h1>每日字音字形</h1></div><button class="secondary" id="print">列印試題</button></header>
+<div class="archive" id="archive" hidden>
+<select id="dates" aria-label="選擇練習日期"></select>
+<button class="secondary" id="historyButton" aria-expanded="false">歷日紀錄</button>
+</div>
+<section id="history" hidden></section>
+<div class="guide"><p id="coverage"></p><p class="muted">20 題單選，每題 5 分。選好答案後可用題號回看，交卷後查看注音、正字和解析。</p></div>
+<div class="layout">
+<aside class="panel">
+<div id="result" hidden></div>
+<div id="wrongList"></div>
+<span id="count"></span>
+<progress id="track" max="20" value="0" aria-label="作答進度"></progress>
+<nav id="jump" aria-label="題號"></nav>
+<button id="submit">交卷並看解析</button>
+<div id="status" role="status"></div>
+</aside>
+<section class="panel" id="question" aria-live="polite"></section>
+</div>
+<details><summary>選題依據及教材範圍</summary><p id="method"></p><p id="references"></p></details>
+<div id="paper"></div>
+</main>
+<script src="progress.js"></script>
+<script src="daily-data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const letters='ABCD';
+const online=typeof progress!=='undefined';
+if(online && window.top===window)location.replace('index.html#daily');
+const requested=new URLSearchParams(window.location?.search||'').get('date');
+const data=dailySets.find(set=>set.date===requested)||dailySets[0];
+const questions=data.questions;
+const keyFor=date=>'daily-zhuyin-'+date;
+const key=keyFor(data.date);
+const blank=()=>({answers:{},current:0,submitted:false});
+function readRecord(set){
+  try{
+    const saved=online?progress.read(keyFor(set.date)):JSON.parse(localStorage.getItem(keyFor(set.date)));
+    if(saved?.answers && Number.isInteger(saved.current) && set.questions[saved.current])return saved;
+  }catch{}
+  return blank();
+}
+const state=readRecord(data);
+let retry=state.retry||null;
+const current=()=>retry||state;
+const errors=(set,record)=>set.questions.map((q,i)=>record.answers[i]===q.answer?-1:i).filter(i=>i>=0);
+const wrongIds=()=>errors(data,state);
+const count=()=>Object.keys(current().answers).length;
+function save(){
+  state.retry=retry;
+  try{
+    if(online)progress.write(key,state);
+    else localStorage.setItem(key,JSON.stringify(state));
+    $('status').textContent=online?'已儲存，請看上方同步狀態':'進度已存於本機';
+  }
+  catch{$('status').textContent='本次開啟期間保留進度';}
+}
+function historyLabel(set){
+  const record=set===data?state:readRecord(set);
+  if(record.submitted){
+    const wrong=errors(set,record);
+    const summary=(20-wrong.length)*5+' 分 · 錯題 '+wrong.length+' 題';
+    return summary+(record.retry&&!record.retry.submitted?' · 重練中':'');
+  }
+  return '已答 '+Object.keys(record.answers).length+' / 20 題';
+}
+function renderHistory(){
+  if(!online)return;
+  $('dates').innerHTML=dailySets.map(set=>'<option value="'+set.date+'" '+(set===data?'selected':'')+'>'+set.date+' · '+historyLabel(set)+'</option>').join('');
+  if(!$('history').hidden)$('history').innerHTML=dailySets.map(set=>'<button class="secondary" data-date="'+set.date+'"><span>'+set.date+'</span><span>'+historyLabel(set)+'</span></button>').join('');
+}
+function openDate(date){
+  if(!dailySets.some(set=>set.date===date))return;
+  if(date===data.date){
+    $('history').hidden=true;
+    $('historyButton').setAttribute('aria-expanded','false');
+  }else window.top.location.hash='daily/'+date;
+}
+$('date').textContent=data.date;
+$('archive').hidden=!online;
+$('dates').onchange=event=>openDate(event.target.value);
+$('historyButton').onclick=()=>{
+  $('history').hidden=!$('history').hidden;
+  $('historyButton').setAttribute('aria-expanded',String(!$('history').hidden));
+  renderHistory();
+};
+function term(t,form,solution=false){
+  const mark=form&&!solution?t.p:t.char;
+  return t.left+'「'+mark+'」'+t.right;
+}
+function pairText(q,pair,solution=false){
+  return pair.map(t=>term(t,q.type==='字形',solution)).join(' ／ ');
+}
+function explanation(q,pair){
+  const pairInfo=pair.map(t=>t.char+' '+t.p).join(' ／ ');
+  const comparison=q.type==='字音'?(pair[0].p===pair[1].p?'同音':'異音'):(pair[0].char===pair[1].char?'同字':'異字');
+  return pairInfo+'　'+comparison;
+}
+function go(i){
+  current().current=i;
+  save();
+  render();
+  if(window.innerWidth<730)$('question').scrollIntoView({block:'start'});
+}
+function render(){
+  renderHistory();
+  const record=current(), i=record.current, q=questions[i];
+  const ids=retry?retry.ids:questions.map((q,i)=>i);
+  const pos=ids.indexOf(i);
+  const graded=record.submitted;
+  $('count').textContent=(retry?'重練':'已答')+' '+count()+' / '+ids.length+' 題';
+  $('track').max=ids.length;
+  $('track').value=count();
+  $('jump').innerHTML=ids.map(j=>{
+    const cls=record.current===j?'current':graded&&record.answers[j]!==questions[j].answer?'bad':record.answers[j]!==undefined?'done':'';
+    return '<button type="button" data-go="'+j+'" class="'+cls+'" aria-label="第 '+(j+1)+' 題" aria-current="'+(j===i?'step':'false')+'">'+(j+1)+'</button>';
+  }).join('');
+  $('submit').textContent=graded?(retry?'返回原卷':wrongIds().length?'重練錯題':'再練一次'):'交卷並看解析';
+  $('result').hidden=!graded;
+  $('wrongList').innerHTML=graded&&!retry&&wrongIds().length?'<b>錯題</b>'+wrongIds().map(j=>'<button class="secondary" data-go="'+j+'">第 '+(j+1)+' 題</button>').join(''):'';
+  if(graded){
+    const right=ids.filter(j=>record.answers[j]===questions[j].answer).length;
+    const part=type=>questions.filter((q,j)=>q.type===type&&state.answers[j]===q.answer).length;
+    $('result').innerHTML='<strong>'+(retry?right+' / '+ids.length+' 題':right*5+' 分')+'</strong>'+
+      (retry?'重練答對題數':'字音 '+part('字音')+' / 10 · 字形 '+part('字形')+' / 10');
+  }
+  let html='<div class="qhead"><b>第 '+(i+1)+' 題</b><span>'+q.type+'</span></div><h2 class="stem" id="stem">'+q.prompt+'</h2>';
+  if(graded){
+    const answer=record.answers[i];
+    const correct=answer===q.answer;
+    html+='<p class="'+(correct?'right':'wrong')+'"><b>'+(correct?'答對了':('你的答案 '+(letters[answer]||'未答')))+'　正解 '+letters[q.answer]+'</b></p>';
+    html+=q.options.map((pair,j)=>'<div class="review-row '+(j===q.answer?'correct':j===answer?'incorrect':'')+'"><b>'+letters[j]+'</b><div><p>'+pairText(q,pair,true)+'</p><small>'+explanation(q,pair)+'</small></div></div>').join('');
+    html+='<div class="explain"><b>解題關鍵</b><p>'+q.why+'</p></div>';
+    html+='<p class="muted">考點參考 <a rel="noopener noreferrer" target="_blank" href="'+q.source.url+'">'+q.source.name+' 第 '+q.source.number+' 題 ↗</a></p>';
+  }else{
+    html+='<fieldset aria-labelledby="stem">'+q.options.map((pair,j)=>'<label><input type="radio" name="answer" value="'+j+'" '+(record.answers[i]===j?'checked':'')+'><span class="letter">'+letters[j]+'</span><span class="terms">'+pairText(q,pair)+'</span></label>').join('')+'</fieldset>';
+  }
+  html+='<div class="actions">'+(pos>0?'<button class="secondary" data-go="'+ids[pos-1]+'">上一題</button>':'<span></span>')+
+    (pos<ids.length-1?'<button data-go="'+ids[pos+1]+'">下一題</button>':'<button data-submit="1">'+$('submit').textContent+'</button>')+'</div>';
+  $('question').innerHTML=html;
+  $('print').textContent=state.submitted?'列印試題與答案':'列印試題';
+}
+function submit(){
+  const record=current();
+  if(record.submitted){
+    if(retry)retry=null;
+    else{
+      const ids=wrongIds();
+      if(!ids.length)ids.push(...questions.map((q,i)=>i));
+      retry={...blank(),ids,current:ids[0]};
+    }
+    save();
+    render();
+    return;
+  }
+  const ids=retry?retry.ids:questions.map((q,i)=>i);
+  const remaining=ids.length-count();
+  if(!confirm(remaining?'還有 '+remaining+' 題沒作答。要交卷並查看答案嗎？':'確定交卷並查看答案嗎？'))return;
+  record.submitted=true;
+  record.current=ids.find(i=>record.answers[i]!==questions[i].answer)??ids[0];
+  if(!retry){
+    record.wrong=wrongIds();
+    record.score=(20-record.wrong.length)*5;
+  }
+  save();
+  render();
+}
+document.addEventListener('change',e=>{
+  if(e.target.name!=='answer'||current().submitted)return;
+  current().answers[current().current]=Number(e.target.value);
+  save();
+  renderHistory();
+  $('count').textContent=(retry?'重練':'已答')+' '+count()+' / '+(retry?retry.ids.length:questions.length)+' 題';
+  $('track').value=count();
+});
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  if(btn.dataset.date)openDate(btn.dataset.date);
+  if(btn.dataset.go!==undefined)go(Number(btn.dataset.go));
+  if(btn.id==='submit'||btn.dataset.submit)submit();
+});
+$('print').onclick=()=>{
+  const items=questions.map((q,i)=>'<section><h2>'+(i+1)+'. '+q.prompt+'</h2><p>'+q.options.map((p,j)=>letters[j]+'. '+pairText(q,p)).join('　')+'</p></section>').join('');
+  const answers=state.submitted?'<div class="answers"><h2>答案與解析</h2>'+questions.map((q,i)=>'<section><b>'+(i+1)+'. '+letters[q.answer]+'</b> '+q.why+'<p>'+q.options.map((p,j)=>letters[j]+' '+explanation(q,p)).join('　')+'</p></section>').join('')+'</div>':'';
+  $('paper').innerHTML=items+answers;
+  window.print();
+};
+$('coverage').textContent=data.description+' · 10 題字音、10 題字形';
+$('method').textContent='以'+data.exam+'為抽考範圍。參考校內段考和會考題型重編。每組兩個受測字至少一字可由已教教材確認。課程進度按家長提供的資料調整。';
+const refs=[...data.primary,...Object.entries(data.dictionary).map(([term,url])=>['教育部辭典 · '+term,url])];
+$('references').innerHTML=refs.map(([title,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a>').join(' ');
+render();
+</script>
+</body>
+</html>
