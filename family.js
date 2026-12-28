@@ -3,6 +3,9 @@ const reportScope = 'https://www.googleapis.com/auth/drive.file';
 const reportTag = {grade7: 'family-summary-v1'};
 const reportName = '國一複習室 · 成績與錯題.txt';
 const reportUpload = 'https://www.googleapis.com/upload/drive/v3/files';
+const reportFields = 'id,name,mimeType,ownedByMe,trashed,appProperties,owners(displayName),modifiedTime';
+const pickerProject = '493052689822';
+let pickerLibrary;
 
 function makeReport() {
   const records = progress.snapshot();
@@ -140,23 +143,91 @@ async function stopSharing(){
     if(dirty)await sync();
   }
 }
-async function readReports(){
-  if(!session?.token || !session.family)throw Error('permission');
+function loadPicker(){
+  if(window.google?.picker)return Promise.resolve(window.google.picker);
+  if(!pickerLibrary){
+    pickerLibrary=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://apis.google.com/js/api.js';
+      script.onerror=()=>reject(Error('picker'));
+      script.onload=()=>window.gapi.load('picker',{
+        callback:()=>resolve(window.google.picker),
+        onerror:()=>reject(Error('picker')),
+        timeout:15000,ontimeout:()=>reject(Error('picker'))
+      });
+      document.head.appendChild(script);
+    }).catch(error=>{pickerLibrary=undefined;throw error;});
+  }
+  return pickerLibrary;
+}
+async function chooseReports(){
+  const active=session;
+  if(!active?.token || !active.family)throw Error('permission');
+  const picker=await loadPicker();
+  if(session!==active || !active.token)throw Error('expired');
+  const view=new picker.DocsView(picker.ViewId.DOCS)
+    .setOwnedByMe(false).setMimeTypes('text/plain').setMode(picker.DocsViewMode.LIST);
+  return new Promise((resolve,reject)=>{
+    const builder=new picker.PickerBuilder()
+      .setOrigin(location.origin).setLocale('zh-TW').setAppId(pickerProject)
+      .setOAuthToken(active.token).addView(view)
+      .setTitle('請選取孩子的「國一複習室 · 成績與錯題.txt」')
+      .enableFeature(picker.Feature.MULTISELECT_ENABLED)
+      .setCallback(data=>{
+        const action=data[picker.Response.ACTION];
+        if(action===picker.Action.CANCEL)resolve(null);
+        if(action===picker.Action.ERROR)reject(Error('picker'));
+        if(action===picker.Action.PICKED){
+          if(session!==active || !active.token)return reject(Error('expired'));
+          resolve(data[picker.Response.DOCUMENTS].map(doc=>doc[picker.Document.ID]));
+        }
+      });
+    if(window.grade7PickerKey)builder.setDeveloperKey(window.grade7PickerKey);
+    builder.build().setVisible(true);
+  });
+}
+async function readReports(selected=[]){
+  const active=session;
+  if(!active?.token || !active.family)throw Error('permission');
+  const stored=progress.read('family-report-files');
+  const saved=Array.isArray(stored)?stored:[];
+  const ids=new Set([...saved,...selected]);
   const params=new URLSearchParams({
     q:"trashed=false and sharedWithMe=true and appProperties has { key='grade7' and value='family-summary-v1' }",
-    fields:'files(id,owners(displayName),modifiedTime),nextPageToken',pageSize:'100'
+    fields:'files('+reportFields+'),nextPageToken',pageSize:'100'
   });
-  const results=[];
+  const files=new Map();
   do{
-    const page=await request(drive+'?'+params);
-    for(const file of page.files){
-      const text=await request(drive+'/'+encodeURIComponent(file.id)+'?alt=media',{raw:true});
-      results.push({name:file.owners?.[0]?.displayName||'學生',text,updated:file.modifiedTime});
-    }
+    const page=await request(drive+'?'+params,{},active);
+    for(const file of page.files)files.set(file.id,file);
     if(!page.nextPageToken)break;
     params.set('pageToken',page.nextPageToken);
   }while(true);
-  return results;
+  for(const id of ids){
+    if(files.has(id))continue;
+    try{
+      const file=await request(drive+'/'+encodeURIComponent(id)+'?fields='+reportFields,{},active);
+      files.set(id,file);
+    }catch(error){
+      if(!['drive-403','drive-404'].includes(error.message))throw error;
+    }
+  }
+  const reports=[],verified=[];
+  for(const file of files.values()){
+    if(file.trashed || file.ownedByMe || file.mimeType!=='text/plain' || file.name!==reportName)continue;
+    if(file.appProperties?.grade7!==reportTag.grade7 && !ids.has(file.id))continue;
+    try{
+      const text=await request(drive+'/'+encodeURIComponent(file.id)+'?alt=media',{raw:true},active);
+      if(!text.startsWith('國一複習室 · 學習紀錄\n'))continue;
+      reports.push({name:file.owners?.[0]?.displayName||'學生',text,updated:file.modifiedTime});
+      verified.push(file.id);
+    }catch(error){
+      if(!['drive-403','drive-404'].includes(error.message))throw error;
+    }
+  }
+  if(session!==active || !active.token)throw Error('expired');
+  if(selected.length)progress.write('family-report-files',verified.sort());
+  return {reports,skipped:[...ids].filter(id=>!verified.includes(id)).length};
 }
 async function refreshReport(){
   if(!session?.token || !session.family || !progress.read('family-share')?.file)throw Error('permission');
@@ -166,5 +237,5 @@ async function refreshReport(){
 }
 window.familyReports={
   account:()=>({email:session?.token?session.email:'',enabled:Boolean(session?.family && session?.token)}),
-  authorizeReport, shareReport, stopSharing, readReports, makeReport, refreshReport
+  authorizeReport, shareReport, stopSharing, readReports, chooseReports, makeReport, refreshReport
 };

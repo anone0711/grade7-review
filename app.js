@@ -36,7 +36,7 @@ function board() {
 function route() {
   const route = location.hash.slice(1);
   const pages = new Map([
-    ['daily','daily.html'], ['family','family.html'],
+    ['daily','daily.html'], ['family','family.html?v=2'],
     ['study','study.html#home'], ['plan','study.html#plan'],
     ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
   ]);

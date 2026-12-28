@@ -21,6 +21,7 @@ label{font-weight:700;display:block;margin-bottom:6px}
 .muted{color:#506760;font-size:15px}
 #status{color:#964421;font-weight:700;margin:14px 0}
 #reports{margin-top:18px}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 summary{cursor:pointer;font-weight:700}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #d5e1d8;padding-top:14px}
 [hidden]{display:none!important}
@@ -51,10 +52,13 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px soli
 </section>
 <section class="panel">
 <h2>家長 · 查看孩子的紀錄</h2>
-<p>兩個孩子都指定你的帳號後，按下方按鈕讀取最新報表。首次使用時，Google 會要求個別檔案權限。</p>
-<button id="read">更新孩子的報表</button>
-<p class="muted" style="margin-top:16px">也可以用同一個家長帳號到 Google 雲端硬碟的「與我共用」，開啟孩子各自的「國一複習室 · 成績與錯題」文字檔。</p>
-<a href="https://drive.google.com/drive/shared-with-me" target="_blank" rel="noopener noreferrer">前往與我共用 ↗</a>
+<p id="instructions">請用孩子指定的家長帳號，在 Google 雲端硬碟的「與我共用」開啟各自的「國一複習室 · 成績與錯題.txt」。</p>
+<div class="tools">
+<button id="pick" hidden>選取孩子的報表</button>
+<button id="read" class="secondary">更新孩子的報表</button>
+</div>
+<p class="muted" style="margin-top:16px">孩子同步進度後，報表才會更新。請依檔案擁有者分辨兩份同名報表。</p>
+<a id="driveLink" href="https://drive.google.com/drive/shared-with-me" target="_blank" rel="noopener noreferrer">前往與我共用 ↗</a>
 </section>
 </div>
 <div id="status" role="status"></div>
@@ -66,17 +70,22 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px soli
 if(window.top===window)location.replace('index.html#family');
 const $=id=>document.getElementById(id);
 const family=window.top.familyReports;
+const canPick=Boolean(window.top.grade7PickerKey && family.chooseReports);
+if(canPick){
+  $('pick').hidden=false;
+  $('instructions').textContent='第一次請按「選取孩子的報表」，在 Google 選檔視窗選取孩子分享的「國一複習室 · 成績與錯題.txt」。兩份可以一起選，也可以分次選取。';
+}
 function refresh(){
   const account=family.account();
   const link=progress.read('family-share');
   $('loginHint').hidden=Boolean(account.email);
   $('actions').hidden=!account.email;
   $('account').textContent='目前帳號 '+account.email;
+  $('driveLink').href='https://drive.google.com/drive/shared-with-me?authuser='+encodeURIComponent(account.email);
   $('share').hidden=Boolean(link?.file);
   $('shared').hidden=!link?.file;
   $('recipient').textContent=link?.file?'唯讀家長 '+link.email:'';
   $('preview').textContent=family.makeReport();
-  if(link?.file&&!account.enabled)$('status').textContent='請按「恢復報表更新」重新授權。';
   $('resume').hidden=!(link?.file&&!account.enabled);
 }
 async function perform(action){
@@ -91,6 +100,7 @@ async function perform(action){
       busy:'請等上方顯示已同步，再試一次。',
       account:'請確認使用原本的帳號，且孩子和家長的帳號不同。',
       permission:'請允許這個網站使用個別報表檔案。',
+      picker:'Google 選檔視窗無法開啟。請稍後再試，或先到「與我共用」查看報表。',
       'drive-403':'Google 未允許這項操作，請確認帳號的分享設定。',
       'drive-400':'請確認家長帳號的電子郵件地址。',
       expired:'登入已過期，請重新登入。',
@@ -123,20 +133,33 @@ $('stop').onclick=()=>{
     $('status').textContent='已停止分享。';
   });
 };
-$('read').onclick=()=>perform(async()=>{
-  const reports=await family.readReports();
+async function showReports(selected){
+  const {reports,skipped}=await family.readReports(selected);
   $('reports').replaceChildren();
   for(const report of reports){
     const panel=document.createElement('section');
     panel.className='panel';
     const title=document.createElement('h2');
     title.textContent=report.name;
+    const time=document.createElement('p');
+    time.className='muted';
+    time.textContent='雲端檔案更新時間 '+new Date(report.updated).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
     const body=document.createElement('pre');
     body.textContent=report.text;
-    panel.append(title,body);
+    panel.append(title,time,body);
     $('reports').append(panel);
   }
-  $('status').textContent=reports.length?'已讀取 '+reports.length+' 份報表。':'目前沒有可直接讀取的報表。請到 Google 雲端硬碟「與我共用」確認。';
+  const hint=canPick?'請按「選取孩子的報表」，選取每個孩子分享的文字檔。':'請按「前往與我共用」，用目前的家長帳號開啟孩子的報表。';
+  $('status').textContent=reports.length?'已讀取 '+reports.length+' 份報表。':'複習室尚未取得報表的讀取授權。';
+  if(skipped)$('status').textContent+=' 有 '+skipped+' 份無法讀取，請確認分享狀態與檔名。';
+  if(reports.length<2 || skipped)$('status').textContent+=' '+hint;
+}
+$('read').onclick=()=>perform(()=>showReports([]));
+$('pick').onclick=()=>perform(async()=>{
+  const selected=await family.chooseReports();
+  if(!selected){$('status').textContent='已取消選取。';return;}
+  $('status').textContent='正在讀取所選報表…';
+  await showReports(selected);
 });
 refresh();
 </script>
