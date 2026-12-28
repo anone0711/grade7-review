@@ -231,8 +231,12 @@ async function readReports(selected=[]){
 }
 async function refreshReport(){
   if(!session?.token || !session.family || !progress.read('family-share')?.file)throw Error('permission');
+  if(loading || syncing)throw Error('busy');
+  clearTimeout(timer);
+  timer=null;
   dirty=true;
   await sync();
+  if(!session?.token)throw Error('expired');
   if(dirty)throw Error('report');
 }
 window.familyReports={

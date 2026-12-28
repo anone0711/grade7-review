@@ -1,6 +1,9 @@
 const el = id => document.getElementById(id);
 const fileMode = location.protocol === 'file:';
-const status = message => { el('status').textContent = message; };
+const status = message => {
+  el('status').textContent = message;
+  el('sendReport').hidden = !session?.token || !progress.read('family-share')?.file;
+};
 const frame = el('viewer');
 const login = el('login');
 const logout = el('logout');
@@ -36,7 +39,7 @@ function board() {
 function route() {
   const route = location.hash.slice(1);
   const pages = new Map([
-    ['daily','daily.html'], ['family','family.html?v=2'],
+    ['daily','daily.html'], ['family','family.html?v=3'],
     ['study','study.html#home'], ['plan','study.html#plan'],
     ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
   ]);
@@ -60,6 +63,7 @@ function setBusy(value) {
   loading = value;
   login.disabled = value;
   logout.disabled = value;
+  el('sendReport').disabled = value;
   frame.inert = value;
   el('home').inert = value;
 }
@@ -135,21 +139,33 @@ function expireSession() {
 }
 
 async function sync() {
-  if (!session || syncing || loading || !dirty) return;
+  if (!session?.token || syncing || loading || !dirty) return;
   syncing = true;
+  el('sendReport').disabled = true;
   dirty = false;
   try {
     await upload();
     const shared = progress.read('family-share');
     if(shared?.file && session.family)await updateReport(shared.file);
-    if (session.token) status(session.email + (dirty?' · 儲存中':shared?.file&&!session.family?' · 已同步，請到家長檢視恢復報表授權':' · 已同步'));
+    if (!session.token) return;
+    let message = '已同步';
+    if (shared?.file) {
+      message = session.family
+        ? '家長報表已更新 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})
+        : '個人進度已同步，請按「同步家長報表」恢復授權';
+    }
+    status(session.email+' · '+(dirty?'儲存中':message));
   } catch (error) {
     dirty = true;
-    status(error.message==='expired'?'登入已過期，進度已留在本機。請重新登入。':error.message==='report'?'私人進度已存，家長報表更新失敗。請到家長檢視確認。':'雲端同步失敗，已保留本機進度。');
+    status(error.message==='expired'?'登入已過期，進度已留在本機。請重新登入。':error.message==='report'?'個人進度已存，家長報表更新失敗。請按「同步家長報表」重試。':'雲端同步失敗，已保留本機進度。');
     if (error.message==='expired') expireSession();
-    else if (session.token) timer = setTimeout(()=>{timer=null;sync();},15000);
+    else if (session.token) {
+      clearTimeout(timer);
+      timer = setTimeout(()=>{timer=null;sync();},15000);
+    }
   } finally {
     syncing = false;
+    el('sendReport').disabled = loading;
     if (dirty && session?.token && !timer) timer = setTimeout(()=>{timer=null;sync();},900);
   }
 }
@@ -159,13 +175,32 @@ progress.onSave(id => {
     status('瀏覽器無法寫入本機儲存空間。');
     return;
   }
-  if (!session) { status('本機已儲存'); return; }
+  if (!session) { status('本機已儲存。要更新家長報表，請用孩子的 Google 帳號登入。'); return; }
   dirty = true;
   if (!session.token) return;
   status(session.email+' · 儲存中');
   clearTimeout(timer);
+  timer = null;
+  if (id.startsWith('daily-zhuyin-') && progress.read(id)?.submitted) {
+    sync();
+    return;
+  }
   timer = setTimeout(()=>{timer=null;sync();},700);
 });
+
+el('sendReport').onclick = async () => {
+  if (loading || syncing || !session?.token) return;
+  status('正在同步家長報表…');
+  try {
+    await authorizeReport();
+    await refreshReport();
+  } catch (error) {
+    if (error.message==='expired') expireSession();
+    else if (error.message==='permission') status('請允許個別檔案權限，再按「同步家長報表」。');
+    else if (error.message==='account') status('請使用目前登入的孩子帳號授權。');
+    else status('家長報表尚未更新，請稍後再試。');
+  }
+};
 
 async function signedIn(response) {
   if (response.error || !response.access_token) {

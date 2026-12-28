@@ -37,7 +37,7 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px soli
 <div class="grid">
 <section class="panel">
 <h2>孩子 · 分享給家長</h2>
-<p>分享後，家長可以看到這個帳號的講義進度、測驗分數、錯題和重練紀錄。每次同步時更新報表。</p>
+<p>每個孩子只要建立一次。用孩子的帳號登入後，交卷時會更新同一份報表。若上方提示需要授權，請按「同步家長報表」。</p>
 <form id="share">
 <label for="email">家長的 Google 帳號</label>
 <input type="email" id="email" required autocomplete="off" placeholder="家長的電子郵件">
@@ -45,7 +45,7 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px soli
 </form>
 <div id="shared" hidden>
 <p id="recipient"></p>
-<button id="resume" hidden>恢復報表更新</button>
+<button id="resume">同步家長報表</button>
 <button class="secondary" id="stop">停止分享</button>
 </div>
 <details><summary>預覽自己的報表</summary><pre id="preview"></pre></details>
@@ -86,7 +86,6 @@ function refresh(){
   $('shared').hidden=!link?.file;
   $('recipient').textContent=link?.file?'唯讀家長 '+link.email:'';
   $('preview').textContent=family.makeReport();
-  $('resume').hidden=!(link?.file&&!account.enabled);
 }
 async function perform(action){
   const controls=document.querySelectorAll('button');
@@ -114,7 +113,7 @@ async function perform(action){
 }
 $('resume').onclick=()=>perform(async()=>{
   await family.refreshReport();
-  $('status').textContent='已更新家長報表。';
+  $('status').textContent='已更新原本的家長報表。';
 });
 $('share').onsubmit=event=>{
   event.preventDefault();
@@ -136,6 +135,7 @@ $('stop').onclick=()=>{
 async function showReports(selected){
   const {reports,skipped}=await family.readReports(selected);
   $('reports').replaceChildren();
+  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
   for(const report of reports){
     const panel=document.createElement('section');
     panel.className='panel';
@@ -146,7 +146,10 @@ async function showReports(selected){
     time.textContent='雲端檔案更新時間 '+new Date(report.updated).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
     const body=document.createElement('pre');
     body.textContent=report.text;
-    panel.append(title,time,body);
+    const daily=document.createElement('p');
+    const entry=report.text.split('\n').find(line=>line.startsWith(today+'　'));
+    daily.textContent=entry?'今日字音字形　'+entry.slice(11):'尚未收到今天的字音字形紀錄。請在孩子作答的裝置上登入，按「同步家長報表」。';
+    panel.append(title,time,daily,body);
     $('reports').append(panel);
   }
   const hint=canPick?'請按「選取孩子的報表」，選取每個孩子分享的文字檔。':'請按「前往與我共用」，用目前的家長帳號開啟孩子的報表。';
@@ -162,6 +165,7 @@ $('pick').onclick=()=>perform(async()=>{
   await showReports(selected);
 });
 refresh();
+if(family.account().enabled && progress.read('family-report-files')?.length)perform(()=>showReports([]));
 </script>
 </body>
 </html>
