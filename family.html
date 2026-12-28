@@ -19,8 +19,18 @@ label{font-weight:700;display:block;margin-bottom:6px}
 .panel{background:white;padding:22px;border:1px solid #d5e1d8;border-radius:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .muted{color:#506760;font-size:15px}
-#status{color:#964421;font-weight:700;margin:14px 0}
-#reports{margin-top:18px}
+#status{color:#395d55;font-weight:600;margin:14px 0}
+#reports{margin:14px 0 20px;align-items:start}
+.panel h2{overflow-wrap:anywhere}
+.today{background:#edf6f0;border-radius:9px;padding:10px 14px;font-weight:600}
+.report-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.report-tools h2{margin:0}
+.connect{margin:18px 0}
+.connect p,.connect .tools{margin-top:10px}
+.connect input{margin:10px 0 0}
+.student{margin-top:18px}
+.student>summary{font-size:18px}
+.student>p{margin-top:12px}
 .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 summary{cursor:pointer;font-weight:700}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid #d5e1d8;padding-top:14px}
@@ -31,12 +41,31 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px soli
 <body>
 <main>
 <h1>家長檢視與分享進度</h1>
-<p id="loginHint">請先用上方的 Google 按鈕登入。每個孩子分別用自己的帳號設定一次，家長再用自己的帳號查看。</p>
+<p id="loginHint">請用上方的 Google 按鈕登入。家長登入後可查看已連結的報表。</p>
 <div id="actions" hidden>
 <p id="account" class="muted"></p>
-<div class="grid">
 <section class="panel">
-<h2>孩子 · 分享給家長</h2>
+<div class="report-tools">
+<h2>孩子的報表</h2>
+<button id="read">更新孩子的報表</button>
+</div>
+<p id="status" role="status"></p>
+<div id="reports" class="grid"></div>
+<details class="connect" id="connect">
+<summary>連結報表或在此頁預覽文字檔</summary>
+<p id="instructions">只在首次連結時需要 Google 選檔。請選擇「國一複習室 · 成績與錯題.txt」。</p>
+<div class="tools">
+<button id="pick" class="secondary" hidden>連結 Google 報表</button>
+<a id="driveLink" href="https://drive.google.com/drive/shared-with-me" target="_blank" rel="noopener noreferrer">前往與我共用 ↗</a>
+</div>
+<p class="muted">若選檔視窗沒有回傳，請在「與我共用」下載報表，再選取文字檔。預覽只在這個頁面顯示，雲端更新需要先連結。</p>
+<label for="local">預覽已下載的報表</label>
+<input id="local" type="file" accept=".txt,text/plain" multiple>
+<div id="localReports" class="grid"></div>
+</details>
+</section>
+<details class="panel student" id="student">
+<summary>孩子 · 分享給家長</summary>
 <p>每個孩子只要建立一次。用孩子的帳號登入後，交卷時會更新同一份報表。若上方提示需要授權，請按「同步家長報表」。</p>
 <form id="share">
 <label for="email">家長的 Google 帳號</label>
@@ -49,20 +78,7 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px soli
 <button class="secondary" id="stop">停止分享</button>
 </div>
 <details><summary>預覽自己的報表</summary><pre id="preview"></pre></details>
-</section>
-<section class="panel">
-<h2>家長 · 查看孩子的紀錄</h2>
-<p id="instructions">請用孩子指定的家長帳號，在 Google 雲端硬碟的「與我共用」開啟各自的「國一複習室 · 成績與錯題.txt」。</p>
-<div class="tools">
-<button id="pick" hidden>選取孩子的報表</button>
-<button id="read" class="secondary">更新孩子的報表</button>
-</div>
-<p class="muted" style="margin-top:16px">孩子同步進度後，報表才會更新。請依檔案擁有者分辨兩份同名報表。</p>
-<a id="driveLink" href="https://drive.google.com/drive/shared-with-me" target="_blank" rel="noopener noreferrer">前往與我共用 ↗</a>
-</section>
-</div>
-<div id="status" role="status"></div>
-<div id="reports" class="grid"></div>
+</details>
 </div>
 </main>
 <script src="progress.js"></script>
@@ -71,10 +87,9 @@ if(window.top===window)location.replace('index.html#family');
 const $=id=>document.getElementById(id);
 const family=window.top.familyReports;
 const canPick=Boolean(window.top.grade7PickerKey && family.chooseReports);
-if(canPick){
-  $('pick').hidden=false;
-  $('instructions').textContent='第一次請按「選取孩子的報表」，在 Google 選檔視窗選取孩子分享的「國一複習室 · 成績與錯題.txt」。兩份可以一起選，也可以分次選取。';
-}
+$('pick').hidden=!canPick;
+if(!canPick)$('instructions').textContent='請到 Google 雲端硬碟的「與我共用」下載報表，在這裡預覽。';
+let reading=false;
 function refresh(){
   const account=family.account();
   const link=progress.read('family-share');
@@ -86,27 +101,32 @@ function refresh(){
   $('shared').hidden=!link?.file;
   $('recipient').textContent=link?.file?'唯讀家長 '+link.email:'';
   $('preview').textContent=family.makeReport();
+  $('read').textContent=account.enabled?'更新孩子的報表':'授權讀取報表';
 }
-async function perform(action){
+async function perform(action,authorize=true){
+  if(reading)return;
+  reading=true;
   const controls=document.querySelectorAll('button');
   controls.forEach(b=>b.disabled=true);
   $('status').textContent='正在連線至 Google 雲端硬碟…';
   try{
-    await family.authorizeReport();
+    if(authorize)await family.authorizeReport();
     await action();
   }catch(error){
     const messages={
       busy:'請等上方顯示已同步，再試一次。',
       account:'請確認使用原本的帳號，且孩子和家長的帳號不同。',
       permission:'請允許這個網站使用個別報表檔案。',
-      picker:'Google 選檔視窗無法開啟。請稍後再試，或先到「與我共用」查看報表。',
+      picker:'Google 未回傳選取結果。可在下方預覽已下載的報表。',
       'drive-403':'Google 未允許這項操作，請確認帳號的分享設定。',
       'drive-400':'請確認家長帳號的電子郵件地址。',
       expired:'登入已過期，請重新登入。',
       report:'報表更新失敗，請確認雲端硬碟中的報表仍存在。'
     };
     $('status').textContent=messages[error.message]||'操作未完成，請確認連線和 Google 授權後重試。';
+    if(error.message==='picker')$('connect').open=true;
   }finally{
+    reading=false;
     controls.forEach(b=>b.disabled=false);
     refresh();
   }
@@ -132,9 +152,8 @@ $('stop').onclick=()=>{
     $('status').textContent='已停止分享。';
   });
 };
-async function showReports(selected){
-  const {reports,skipped}=await family.readReports(selected);
-  $('reports').replaceChildren();
+function renderReports(container,reports){
+  container.replaceChildren();
   const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
   for(const report of reports){
     const panel=document.createElement('section');
@@ -143,29 +162,58 @@ async function showReports(selected){
     title.textContent=report.name;
     const time=document.createElement('p');
     time.className='muted';
-    time.textContent='雲端檔案更新時間 '+new Date(report.updated).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
+    time.textContent=report.updated?'雲端檔案更新時間 '+new Date(report.updated).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'本機預覽 · '+report.text.split(/\r?\n/)[1];
     const body=document.createElement('pre');
     body.textContent=report.text;
     const daily=document.createElement('p');
-    const entry=report.text.split('\n').find(line=>line.startsWith(today+'　'));
-    daily.textContent=entry?'今日字音字形　'+entry.slice(11):'尚未收到今天的字音字形紀錄。請在孩子作答的裝置上登入，按「同步家長報表」。';
+    daily.className='today';
+    const entry=report.text.split(/\r?\n/).find(line=>line.startsWith(today+'　'));
+    daily.textContent=entry?'今日字音字形　'+entry.slice(11):'這份報表尚無今日的字音字形紀錄。';
     panel.append(title,time,daily,body);
-    $('reports').append(panel);
+    container.append(panel);
   }
-  const hint=canPick?'請按「選取孩子的報表」，選取每個孩子分享的文字檔。':'請按「前往與我共用」，用目前的家長帳號開啟孩子的報表。';
-  $('status').textContent=reports.length?'已讀取 '+reports.length+' 份報表。':'複習室尚未取得報表的讀取授權。';
-  if(skipped)$('status').textContent+=' 有 '+skipped+' 份無法讀取，請確認分享狀態與檔名。';
-  if(reports.length<2 || skipped)$('status').textContent+=' '+hint;
 }
-$('read').onclick=()=>perform(()=>showReports([]));
+async function showReports(selected=[],missingCallback=false){
+  const {reports,skipped}=await family.readReports(selected);
+  renderReports($('reports'),reports);
+  const messages=[reports.length?'已讀取 '+reports.length+' 份報表。':'目前沒有可讀取的報表。'];
+  if(skipped)messages.push('有 '+skipped+' 份無法讀取，請確認分享狀態。');
+  if(missingCallback && reports.length<2)messages.push('Google 未回傳選取結果，已重新查詢可讀取的報表。');
+  if(reports.length<2 && canPick)messages.push('如有缺少，請連結該份報表。');
+  $('status').textContent=messages.join(' ');
+  $('connect').open=reports.length<2 || skipped>0;
+  if(selected.length && reports.length) $('reports').scrollIntoView({block:'nearest'});
+}
+$('read').onclick=()=>perform(()=>showReports(),!family.account().enabled);
 $('pick').onclick=()=>perform(async()=>{
   const selected=await family.chooseReports();
-  if(!selected){$('status').textContent='已取消選取。';return;}
-  $('status').textContent='正在讀取所選報表…';
-  await showReports(selected);
+  $('status').textContent='正在讀取已授權的報表…';
+  await showReports(selected||[],!selected);
 });
+$('local').onchange=async event=>{
+  const files=Array.from(event.target.files);
+  if(!files.length)return;
+  const previews=[];
+  for(const file of files){
+    const text=await file.text().catch(()=>'');
+    if(family.isReport(text))previews.push({name:file.name,text});
+  }
+  renderReports($('localReports'),previews);
+  if(previews.length!==files.length){
+    const message=document.createElement('p');
+    message.textContent='請選擇複習室產生的「成績與錯題」文字檔。';
+    $('localReports').append(message);
+  }
+};
 refresh();
-if(family.account().enabled && progress.read('family-report-files')?.length)perform(()=>showReports([]));
+const account=family.account();
+const student=Boolean(progress.read('family-share')?.file);
+$('student').open=student;
+if(account.enabled && !student)perform(()=>showReports(),false);
+else if(account.email && !student){
+  $('connect').open=true;
+  $('status').textContent='請先授權讀取報表。已連結的報表會直接顯示在這裡。';
+}
 </script>
 </body>
 </html>

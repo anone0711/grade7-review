@@ -39,7 +39,7 @@ function board() {
 function route() {
   const route = location.hash.slice(1);
   const pages = new Map([
-    ['daily','daily.html'], ['family','family.html?v=3'],
+    ['daily','daily.html'], ['family','family.html?v=4'],
     ['study','study.html#home'], ['plan','study.html#plan'],
     ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
   ]);
@@ -133,6 +133,7 @@ async function upload() {
 function expireSession() {
   if (!session) return;
   session.token = '';
+  if (activeRoute.startsWith('family.html')) frame.src = activeRoute;
   login.hidden = false;
   login.textContent = '重新登入 Google';
   status(session.email + ' · 登入已過期，進度已留在本機。請重新登入。');

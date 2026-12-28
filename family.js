@@ -168,6 +168,26 @@ async function chooseReports(){
   const view=new picker.DocsView(picker.ViewId.DOCS)
     .setOwnedByMe(false).setMimeTypes('text/plain').setMode(picker.DocsViewMode.LIST);
   return new Promise((resolve,reject)=>{
+    let dialog;
+    let finished=false;
+    let focusTimer;
+    const finish=(value,error)=>{
+      if(finished)return;
+      finished=true;
+      clearTimeout(focusTimer);
+      clearTimeout(timeout);
+      window.removeEventListener('focus',onReturn);
+      dialog?.dispose();
+      if(error)reject(error);
+      else resolve(value);
+    };
+    // A browser can return focus without delivering the Picker callback.
+    const onReturn=()=>{
+      clearTimeout(focusTimer);
+      focusTimer=setTimeout(()=>finish(null),1800);
+    };
+    const timeout=setTimeout(()=>finish(null),90000);
+    window.addEventListener('focus',onReturn);
     const builder=new picker.PickerBuilder()
       .setOrigin(location.origin).setLocale('zh-TW').setAppId(pickerProject)
       .setOAuthToken(active.token).addView(view)
@@ -175,15 +195,18 @@ async function chooseReports(){
       .enableFeature(picker.Feature.MULTISELECT_ENABLED)
       .setCallback(data=>{
         const action=data[picker.Response.ACTION];
-        if(action===picker.Action.CANCEL)resolve(null);
-        if(action===picker.Action.ERROR)reject(Error('picker'));
+        if(action===picker.Action.CANCEL)finish(null);
+        if(action===picker.Action.ERROR)finish(null,Error('picker'));
         if(action===picker.Action.PICKED){
-          if(session!==active || !active.token)return reject(Error('expired'));
-          resolve(data[picker.Response.DOCUMENTS].map(doc=>doc[picker.Document.ID]));
+          if(session!==active || !active.token)return finish(null,Error('expired'));
+          finish((data[picker.Response.DOCUMENTS]||[]).map(doc=>doc[picker.Document.ID]));
         }
       });
     if(window.grade7PickerKey)builder.setDeveloperKey(window.grade7PickerKey);
-    builder.build().setVisible(true);
+    try{
+      dialog=builder.build();
+      dialog.setVisible(true);
+    }catch{finish(null,Error('picker'));}
   });
 }
 async function readReports(selected=[]){
@@ -193,7 +216,7 @@ async function readReports(selected=[]){
   const saved=Array.isArray(stored)?stored:[];
   const ids=new Set([...saved,...selected]);
   const params=new URLSearchParams({
-    q:"trashed=false and sharedWithMe=true and appProperties has { key='grade7' and value='family-summary-v1' }",
+    q:"trashed=false and sharedWithMe=true and name='"+reportName+"'",
     fields:'files('+reportFields+'),nextPageToken',pageSize:'100'
   });
   const files=new Map();
@@ -215,10 +238,10 @@ async function readReports(selected=[]){
   const reports=[],verified=[];
   for(const file of files.values()){
     if(file.trashed || file.ownedByMe || file.mimeType!=='text/plain' || file.name!==reportName)continue;
-    if(file.appProperties?.grade7!==reportTag.grade7 && !ids.has(file.id))continue;
+    if(file.appProperties?.grade7 && file.appProperties.grade7!==reportTag.grade7)continue;
     try{
       const text=await request(drive+'/'+encodeURIComponent(file.id)+'?alt=media',{raw:true},active);
-      if(!text.startsWith('國一複習室 · 學習紀錄\n'))continue;
+      if(!isReport(text))continue;
       reports.push({name:file.owners?.[0]?.displayName||'學生',text,updated:file.modifiedTime});
       verified.push(file.id);
     }catch(error){
@@ -226,8 +249,11 @@ async function readReports(selected=[]){
     }
   }
   if(session!==active || !active.token)throw Error('expired');
-  if(selected.length)progress.write('family-report-files',verified.sort());
+  if(verified.length)progress.write('family-report-files',verified.sort());
   return {reports,skipped:[...ids].filter(id=>!verified.includes(id)).length};
+}
+function isReport(text){
+  return /^國一複習室 · 學習紀錄\r?\n更新時間 /.test(text) && text.includes('每日字音字形');
 }
 async function refreshReport(){
   if(!session?.token || !session.family || !progress.read('family-share')?.file)throw Error('permission');
@@ -241,5 +267,5 @@ async function refreshReport(){
 }
 window.familyReports={
   account:()=>({email:session?.token?session.email:'',enabled:Boolean(session?.family && session?.token)}),
-  authorizeReport, shareReport, stopSharing, readReports, chooseReports, makeReport, refreshReport
+  authorizeReport, shareReport, stopSharing, readReports, chooseReports, makeReport, refreshReport, isReport
 };
