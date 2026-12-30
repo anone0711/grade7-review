@@ -26,6 +26,11 @@ header{background:white;border-bottom:1px solid var(--rule)}
 .button{border:1px solid #c3d4c8;border-radius:9px;background:#fff;padding:8px 14px;font-weight:700;white-space:nowrap}
 .button:hover{background:#edf4ee}
 .button:disabled{cursor:wait;opacity:.65}
+dialog{border:1px solid var(--rule);border-radius:16px;color:inherit;max-width:min(420px,84vw);padding:22px}
+dialog::backdrop{background:#14363170}
+dialog p{margin:10px 0;overflow-wrap:anywhere}
+dialog .button{white-space:normal;margin-top:8px}
+#guestPapers .button{display:block;width:100%;text-align:left}
 .hero{display:flex;align-items:center;justify-content:space-between;margin:clamp(24px,6vw,64px) 0 22px}
 h1{font-size:clamp(30px,4vw,42px);line-height:1.28;letter-spacing:-.04em}
 h2{font-size:clamp(21px,2.5vw,27px);line-height:1.4}
@@ -59,16 +64,23 @@ body:has(#viewer:not([hidden])){display:flex;flex-direction:column;height:100dvh
 .grid{grid-template-columns:1fr;gap:12px}.card{min-height:0;padding:18px;gap:7px}.study{gap:14px}.study a:first-child{grid-column:1/-1}.study .detail{grid-column:1;grid-row:2}.calendar{grid-column:2;grid-row:2;padding:7px 10px}.foot{font-size:13px}
 }
 </style>
-<script src="progress.js" defer></script>
+<script src="progress.js?v=2" defer></script>
 <script src="config.js?v=3" defer></script>
 <script src="family.js?v=4" defer></script>
-<script src="app.js?v=7" defer></script>
+<script src="app.js?v=8" defer></script>
 </head>
 <body>
 <header><div class="shell bar">
 <a class="brand" href="#home"><span>習</span>國一複習室</a>
-<div class="account"><p id="status" role="status">本機進度</p><button class="button" id="login">使用 Google 帳號登入</button><button class="button" id="sendReport" hidden>同步家長報表</button><button class="button" id="logout" hidden>登出</button></div>
+<div class="account"><p id="status" role="status">本機進度</p><button class="button" id="login">使用 Google 帳號登入</button><button class="button" id="importPaper" hidden>匯入本機作答</button><button class="button" id="sendReport" hidden>同步家長報表</button><button class="button" id="logout" hidden>登出</button></div>
 </div></header>
+<dialog id="importDialog" aria-labelledby="importTitle">
+<h2 id="importTitle">匯入本機作答</h2>
+<p id="importAccount"></p>
+<p>只選自己在這個瀏覽器以訪客身分寫的字音字形。選擇日期後會再請你確認。</p>
+<div id="guestPapers"></div>
+<form method="dialog"><button class="button">取消</button></form>
+</dialog>
 <main class="shell" id="home">
 <div class="hero"><h1>期末抽考</h1><span class="date">考試日 <span id="examDate">12/31</span></span></div>
 <div class="grid">

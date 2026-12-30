@@ -66,7 +66,7 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px soli
 </section>
 <details class="panel student" id="student">
 <summary>孩子 · 分享給家長</summary>
-<p>每個孩子只要建立一次。用孩子的帳號登入後，交卷時會更新同一份報表。若上方提示需要授權，請按「同步家長報表」。</p>
+<p>每個孩子只要建立一次。用孩子的帳號登入後，交卷時會更新同一份報表。若曾以訪客身分作答，請在原本的瀏覽器登入後按「匯入本機作答」。</p>
 <form id="share">
 <label for="email">家長的 Google 帳號</label>
 <input type="email" id="email" required autocomplete="off" placeholder="家長的電子郵件">
@@ -154,7 +154,9 @@ $('stop').onclick=()=>{
 };
 function renderReports(container,reports){
   container.replaceChildren();
-  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+  const taipeiDate = date=>date.toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+  const today=taipeiDate(new Date());
+  const yesterday=taipeiDate(new Date(Date.now()-86400000));
   for(const report of reports){
     const panel=document.createElement('section');
     panel.className='panel';
@@ -167,9 +169,18 @@ function renderReports(container,reports){
     body.textContent=report.text;
     const daily=document.createElement('p');
     daily.className='today';
-    const entry=report.text.split(/\r?\n/).find(line=>line.startsWith(today+'　'));
-    daily.textContent=entry?'今日字音字形　'+entry.slice(11):'這份報表尚無今日的字音字形紀錄。';
-    panel.append(title,time,daily,body);
+    const entries=report.text.split(/\r?\n/).filter(line=>/^\d{4}-\d{2}-\d{2}　/.test(line));
+    const latest=entries[0];
+    const missing=[yesterday,today].filter(date=>!entries.some(line=>line.startsWith(date+'　')));
+    daily.textContent=latest?'最近一份字音字形　'+latest:'尚無字音字形紀錄';
+    panel.append(title,time,daily);
+    if(missing.length) {
+      const note=document.createElement('p');
+      note.className='muted';
+      note.textContent='這份報表沒有 '+missing.map(date=>date.slice(5).replace('-','/')).join('、')+' 的紀錄。若已作答，請在原本的瀏覽器登入孩子帳號，確認上方的同步狀態。';
+      panel.append(note);
+    }
+    panel.append(body);
     container.append(panel);
   }
 }

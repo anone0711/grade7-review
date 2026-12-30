@@ -3,6 +3,9 @@ const fileMode = location.protocol === 'file:';
 const status = message => {
   el('status').textContent = message;
   el('sendReport').hidden = !session?.token || !progress.read('family-share')?.file;
+  const pending = session?.token && progress.guestPapers();
+  el('importPaper').hidden = !pending?.length;
+  if (pending?.length) el('importPaper').textContent = '匯入本機作答 · '+pending[0].date.slice(-5).replace('-','/');
 };
 const frame = el('viewer');
 const login = el('login');
@@ -39,7 +42,7 @@ function board() {
 function route() {
   const route = location.hash.slice(1);
   const pages = new Map([
-    ['daily','daily.html'], ['family','family.html?v=4'],
+    ['daily','daily.html'], ['family','family.html?v=5'],
     ['study','study.html#home'], ['plan','study.html#plan'],
     ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
   ]);
@@ -50,6 +53,9 @@ function route() {
   login.hidden = Boolean(session?.token);
   logout.hidden = !session;
   login.disabled = loading;
+  if (!session && src?.startsWith('daily.html') && !fileMode) {
+    status('訪客作答只存在這個瀏覽器。請用孩子的 Google 帳號登入，才能更新家長報表。');
+  }
   if (src && activeRoute !== src) frame.src = src;
   if (!src) {
     if (activeRoute) frame.src = 'about:blank';
@@ -64,6 +70,7 @@ function setBusy(value) {
   login.disabled = value;
   logout.disabled = value;
   el('sendReport').disabled = value;
+  el('importPaper').disabled = value;
   frame.inert = value;
   el('home').inert = value;
 }
@@ -133,10 +140,11 @@ async function upload() {
 function expireSession() {
   if (!session) return;
   session.token = '';
+  el('importDialog').close();
   if (activeRoute.startsWith('family.html')) frame.src = activeRoute;
   login.hidden = false;
   login.textContent = '重新登入 Google';
-  status(session.email + ' · 登入已過期，進度已留在本機。請重新登入。');
+  status(session.email + ' · 登入已過期。請在此瀏覽器重新登入同一帳號，補送本機進度。');
 }
 
 async function sync() {
@@ -151,9 +159,17 @@ async function sync() {
     if (!session.token) return;
     let message = '已同步';
     if (shared?.file) {
-      message = session.family
-        ? '家長報表已更新 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})
-        : '個人進度已同步，請按「同步家長報表」恢復授權';
+      if (session.family) {
+        const lastDay = Object.keys(progress.snapshot()).filter(id=>id.startsWith('daily-zhuyin-')).sort().pop();
+        const day = lastDay && progress.read(lastDay);
+        message = '家長報表已更新 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+        if (day) {
+          const result = day.submitted ? day.score+' 分' : '已答 '+countAnswers(day.answers)+' 題';
+          message += ' · '+lastDay.slice(-5).replace('-','/')+' '+result;
+        }
+      } else {
+        message = '個人進度已同步，請按「同步家長報表」恢復授權';
+      }
     }
     status(session.email+' · '+(dirty?'儲存中':message));
   } catch (error) {
@@ -176,9 +192,12 @@ progress.onSave(id => {
     status('瀏覽器無法寫入本機儲存空間。');
     return;
   }
-  if (!session) { status('本機已儲存。要更新家長報表，請用孩子的 Google 帳號登入。'); return; }
+  if (!session) { status('已存於此瀏覽器。請用孩子的 Google 帳號登入，再按「匯入本機作答」。'); return; }
   dirty = true;
-  if (!session.token) return;
+  if (!session.token) {
+    status('進度已存於此瀏覽器。請重新登入同一帳號，補送家長報表。');
+    return;
+  }
   status(session.email+' · 儲存中');
   clearTimeout(timer);
   timer = null;
@@ -188,6 +207,34 @@ progress.onSave(id => {
   }
   timer = setTimeout(()=>{timer=null;sync();},700);
 });
+
+el('importPaper').onclick = () => {
+  if (loading || !session?.token) return;
+  const list = el('guestPapers');
+  list.replaceChildren();
+  el('importAccount').textContent = '目前帳號 '+session.email;
+  for (const paper of progress.guestPapers()) {
+    const button = document.createElement('button');
+    button.className = 'button';
+    button.textContent = paper.date+' · '+(paper.day.submitted ? '已交卷 '+paper.day.score+' 分' : '已答 '+paper.answered+' / 20 題');
+    button.onclick = () => {
+      const current = progress.guestPapers().find(item=>item.id===paper.id);
+      if (!session?.token || !current || JSON.stringify(current.day)!==JSON.stringify(paper.day)) {
+        el('importDialog').close();
+        status('本機紀錄已變更，請重新選取日期。');
+        return;
+      }
+      const warning = current.replacing ? '這會取代此帳號當天尚未交卷的作答。' : '';
+      if (!confirm('確認 '+paper.date+' 的作答屬於 '+session.email+'？'+warning+'匯入後會同步至此帳號及已分享的家長報表。')) return;
+      el('importDialog').close();
+      progress.write(paper.id,paper.day);
+      if (activeRoute.startsWith('daily.html') || activeRoute.startsWith('family.html')) frame.src = activeRoute;
+      else if (!activeRoute) board();
+    };
+    list.append(button);
+  }
+  if (list.childElementCount) el('importDialog').showModal();
+};
 
 el('sendReport').onclick = async () => {
   if (loading || syncing || !session?.token) return;

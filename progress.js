@@ -14,10 +14,13 @@ const progress = (() => {
   let profile = 'guest';
   let records = {};
   let onSave = () => {};
+  function load(id) {
+    try { return JSON.parse(localStorage.getItem(prefix + id) || '{}') || {}; }
+    catch { return {}; }
+  }
   function select(id) {
     profile = id;
-    try { records = JSON.parse(localStorage.getItem(prefix + id) || '{}'); }
-    catch { records = {}; }
+    records = load(id);
   }
   select('guest');
   function persist() {
@@ -29,13 +32,29 @@ const progress = (() => {
     select,
     read(id) { return structuredClone(records[id]?.value); },
     snapshot() { return structuredClone(records); },
+    guestPapers() {
+      if (profile === 'guest') return [];
+      const papers = [];
+      for (const [id, item] of Object.entries(load('guest'))) {
+        if (!/^daily-zhuyin-\d{4}-\d{2}-\d{2}$/.test(id)) continue;
+        const day = item?.value;
+        const saved = records[id]?.value;
+        if (!day?.answers || !Number.isInteger(day.current) || saved?.submitted) continue;
+        const answered = Object.values(day.answers).filter(Number.isInteger).length;
+        if (!answered && !day.submitted) continue;
+        if (saved && !day.submitted && answered <= Object.keys(saved.answers || {}).length) continue;
+        papers.push({id, date:id.slice(-10), answered, day, replacing:Boolean(saved)});
+      }
+      return papers.sort((a,b)=>b.date.localeCompare(a.date));
+    },
     write(id, value) {
       const next = structuredClone(value);
       if (JSON.stringify(next) === JSON.stringify(records[id]?.value)) return;
       const changed = Math.max(Date.now(), (records[id]?.changed || 0) + 1);
       records[id] = { changed, value: next };
-      persist();
+      const stored = persist();
       onSave(id);
+      return stored;
     },
     merge(other) {
       for (const [id, item] of Object.entries(other || {})) {
