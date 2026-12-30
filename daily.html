@@ -111,10 +111,37 @@ body{background:white;color:black}main{padding:0}header button,.layout,details,.
 <script src="progress.js"></script>
 <script src="daily-data.js"></script>
 <script>
+async function openPractice(){
 const $=id=>document.getElementById(id);
 const letters='ABCD';
 const online=typeof progress!=='undefined';
-if(online && window.top===window)location.replace('index.html#daily');
+if(online && window.top===window){
+  location.replace('index.html#daily');
+  return;
+}
+if(online && location.protocol==='https:'){
+  // The date changes at 18:00 Taipei time. Keep any open paper on its original date.
+  const releaseDate = new Date(Date.now()-18*3600000).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+  const knownDates = new Set(dailySets.map(set=>set.date));
+  if(!knownDates.has(releaseDate)){
+    const loadArchive = async url=>{
+      const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)});
+      if(!response.ok)throw Error('archive');
+      const sets=await response.json();
+      if(!Array.isArray(sets))throw Error('archive');
+      return sets;
+    };
+    const available=await loadArchive('daily-cloud.json').catch(()=>[]);
+    const archive=available.some(set=>set.date===releaseDate) ? available :
+      await loadArchive('https://raw.githubusercontent.com/anone0711/grade7-review/main/daily-cloud.json').catch(()=>available);
+    for(const set of archive){
+      if(set.date>releaseDate || knownDates.has(set.date) || set.questions?.length!==20)continue;
+      dailySets.push({...set,primary:dailySets[0].primary,dictionary:dailySets[0].dictionary});
+      knownDates.add(set.date);
+    }
+    dailySets.sort((a,b)=>b.date.localeCompare(a.date));
+  }
+}
 const requested=new URLSearchParams(window.location?.search||'').get('date');
 const data=dailySets.find(set=>set.date===requested)||dailySets[0];
 const questions=data.questions;
@@ -285,6 +312,8 @@ $('method').textContent='以'+data.exam+'為抽考範圍。參考校內段考和
 const refs=[...data.primary,...Object.entries(data.dictionary).map(([term,url])=>['教育部辭典 · '+term,url])];
 $('references').innerHTML=refs.map(([title,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a>').join(' ');
 render();
+}
+openPractice();
 </script>
 </body>
 </html>
