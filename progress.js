@@ -49,11 +49,14 @@ const progress = (() => {
     },
     write(id, value) {
       const next = structuredClone(value);
-      if (JSON.stringify(next) === JSON.stringify(records[id]?.value)) return;
+      const previous = records[id]?.value;
+      if (JSON.stringify(next) === JSON.stringify(previous)) return;
+      const submitted = id.startsWith('daily-zhuyin-') &&
+        ((next.submitted && !previous?.submitted) || (next.retry?.submitted && !previous?.retry?.submitted));
       const changed = Math.max(Date.now(), (records[id]?.changed || 0) + 1);
       records[id] = { changed, value: next };
       const stored = persist();
-      onSave(id);
+      onSave(id, submitted);
       return stored;
     },
     merge(other) {

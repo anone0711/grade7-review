@@ -2,6 +2,8 @@ const el = id => document.getElementById(id);
 const fileMode = location.protocol === 'file:';
 const status = message => {
   el('status').textContent = message;
+  remember.hidden = !session?.token && !session?.remembered;
+  remember.textContent = session?.remembered ? '取消記住' : '記住這台裝置';
   el('sendReport').hidden = !session?.token || !progress.read('family-share')?.file;
   const pending = session?.token && progress.guestPapers();
   el('importPaper').hidden = !pending?.length;
@@ -10,6 +12,8 @@ const status = message => {
 const frame = el('viewer');
 const login = el('login');
 const logout = el('logout');
+const remember = el('remember');
+const rememberedKey = 'grade7-review:remembered-profile';
 const scope = 'https://www.googleapis.com/auth/drive.appdata';
 const drive = 'https://www.googleapis.com/drive/v3/files';
 let session = null;
@@ -20,6 +24,38 @@ let expiryTimer;
 let activeRoute = '';
 let loading = false;
 const originalName = 'grade7-advanced-v1-';
+
+function restoreDevice() {
+  if (fileMode || !googleClientId) return;
+  try {
+    const profile = JSON.parse(localStorage.getItem(rememberedKey));
+    if (!profile || !/^\d+$/.test(profile.id) || typeof profile.email !== 'string' || !profile.email) return;
+    progress.select(profile.id);
+    session = {id:profile.id, email:profile.email, remembered:true, token:''};
+    login.textContent = '連線 Google';
+    status(session.email+' · 已接續本機進度。交卷時會連線 Google 同步。');
+  } catch {
+    status('無法讀取本機帳號，請用 Google 登入。');
+  }
+}
+
+remember.onclick = () => {
+  if (!session || loading) return;
+  try {
+    if (session.remembered) {
+      localStorage.removeItem(rememberedKey);
+      session.remembered = false;
+      status('已取消記住帳號。下次開啟時請用 Google 登入。');
+      return;
+    }
+    if (!session.token || !confirm('只在自己使用的裝置上開啟。下次開啟會直接顯示 '+session.email+' 的本機進度，交卷時會向 Google 請求同步。共用裝置請取消。要記住這台裝置嗎？')) return;
+    localStorage.setItem(rememberedKey,JSON.stringify({id:session.id,email:session.email}));
+    session.remembered = true;
+    status('已記住 '+session.email+'。下次可直接接續複習。');
+  } catch {
+    status('瀏覽器無法記住帳號。請確認允許儲存網站資料。');
+  }
+};
 
 function board() {
   const study = progress.read('study');
@@ -69,6 +105,7 @@ function setBusy(value) {
   loading = value;
   login.disabled = value;
   logout.disabled = value;
+  remember.disabled = value;
   el('sendReport').disabled = value;
   el('importPaper').disabled = value;
   frame.inert = value;
@@ -93,21 +130,21 @@ function deviceId() {
   return id;
 }
 
-async function restore() {
+async function restore(auth) {
   const params = new URLSearchParams({
     spaces:'appDataFolder',q:"trashed=false and name contains '"+originalName+"'",
     fields:'nextPageToken,files(id,name,modifiedTime)',pageSize:'100'
   });
   const files = [];
   do {
-    const page = await request(drive+'?'+params);
+    const page = await request(drive+'?'+params,{},auth);
     files.push(...page.files);
     if (!page.nextPageToken) break;
     params.set('pageToken',page.nextPageToken);
   } while (true);
-  const own = files.filter(f=>f.name===session.name).sort((a,b)=>b.modifiedTime.localeCompare(a.modifiedTime));
-  session.file = own[0]?.id;
-  const snapshots = await Promise.all(files.map(f=>request(drive+'/'+encodeURIComponent(f.id)+'?alt=media')));
+  const own = files.filter(f=>f.name===auth.name).sort((a,b)=>b.modifiedTime.localeCompare(a.modifiedTime));
+  auth.file = own[0]?.id;
+  const snapshots = await Promise.all(files.map(f=>request(drive+'/'+encodeURIComponent(f.id)+'?alt=media',{},auth)));
   const combined = {};
   for (const file of snapshots) {
     if (file.version !== 1 || !file.records) continue;
@@ -143,8 +180,8 @@ function expireSession() {
   el('importDialog').close();
   if (activeRoute.startsWith('family.html')) frame.src = activeRoute;
   login.hidden = false;
-  login.textContent = '重新登入 Google';
-  status(session.email + ' · 登入已過期。請在此瀏覽器重新登入同一帳號，補送本機進度。');
+  login.textContent = '連線 Google';
+  status(session.email + ' · Google 連線已到期。進度保存在本機，請按「連線 Google」補送。');
 }
 
 async function sync() {
@@ -187,7 +224,7 @@ async function sync() {
   }
 }
 
-progress.onSave(id => {
+progress.onSave((id, submitted) => {
   if (id === 'localError') {
     status('瀏覽器無法寫入本機儲存空間。');
     return;
@@ -195,7 +232,11 @@ progress.onSave(id => {
   if (!session) { status('已存於此瀏覽器。請用孩子的 Google 帳號登入，再按「匯入本機作答」。'); return; }
   dirty = true;
   if (!session.token) {
-    status('進度已存於此瀏覽器。請重新登入同一帳號，補送家長報表。');
+    if (submitted && session.remembered) {
+      startLogin();
+      return;
+    }
+    status(session.email+' · 已存於本機。按「連線 Google」即可同步。');
     return;
   }
   status(session.email+' · 儲存中');
@@ -265,14 +306,16 @@ async function signedIn(response) {
   const guest = previous ? {} : progress.snapshot();
   const auth = {token:response.access_token,expires:Date.now()+Number(response.expires_in)*1000-30000,
     family:response.scope.split(/\s+/).includes(reportScope)};
-  session = auth;
   try {
-    const user = await request('https://openidconnect.googleapis.com/v1/userinfo');
+    const user = await request('https://openidconnect.googleapis.com/v1/userinfo',{},auth);
     if (!user.sub || !user.email) throw Error('identity');
+    if (previous && user.sub !== previous.id) throw Error('account');
     auth.id = user.sub;
     auth.email = user.email;
+    auth.remembered = Boolean(previous?.remembered);
     auth.name = originalName + deviceId() + '.json';
-    const remote = await restore();
+    const remote = await restore(auth);
+    session = auth;
     progress.select(auth.id);
     progress.merge(remote);
     if (Object.keys(guest).length && !Object.keys(progress.snapshot()).length &&
@@ -289,7 +332,9 @@ async function signedIn(response) {
   } catch (err) {
     session = previous;
     progress.select(previous?.id || 'guest');
-    status(err.message==='drive-403'?'請允許 Google 雲端硬碟的應用程式資料權限，再登入一次。':'無法讀取雲端進度，請重新登入。');
+    if (err.message==='account') status('請選擇 '+previous.email+' 同步。要切換帳號請先登出。');
+    else if (err.message==='drive-403') status('請允許 Google 雲端硬碟的應用程式資料權限，再登入一次。');
+    else status('無法讀取雲端進度，請重新連線 Google。');
   } finally {
     setBusy(false);
     if (dirty) await sync();
@@ -303,11 +348,13 @@ function startLogin() {
   if (!window.google?.accounts?.oauth2) { status('Google 登入尚未載入，請稍後再試。'); return; }
   setBusy(true);
   try {
+    const hint = session?.id;
     const client = google.accounts.oauth2.initTokenClient({
       client_id:googleClientId,scope:'openid email '+scope,include_granted_scopes:true,
-      callback:signedIn,error_callback:()=>{setBusy(false);status('登入視窗已關閉，請重試。');}
+      login_hint:hint,
+      callback:signedIn,error_callback:()=>{setBusy(false);status('Google 連線已取消。進度已保存在本機，可稍後再同步。');}
     });
-    client.requestAccessToken({prompt:'select_account'});
+    client.requestAccessToken({prompt:hint?'':'select_account'});
   }
   catch { setBusy(false); status('無法開啟 Google 登入，請檢查瀏覽器的彈出視窗設定。'); }
 }
@@ -318,6 +365,10 @@ logout.onclick = async () => {
   clearTimeout(timer);
   if (dirty && session?.token) await sync();
   if (dirty && !confirm('尚有進度只保存在這個瀏覽器。要先登出，等下次登入同一帳號再同步嗎？')) return;
+  if (session?.remembered) {
+    try { localStorage.removeItem(rememberedKey); }
+    catch { status('無法清除記住的帳號，請檢查瀏覽器的網站資料設定。'); return; }
+  }
   clearTimeout(expiryTimer);
   clearTimeout(timer);
   dirty = false;
@@ -339,6 +390,7 @@ if (!fileMode && googleClientId) {
 }
 if (fileMode) status('本機版 · 進度儲存在此瀏覽器');
 else if (!googleClientId) status('Google 登入待設定 · 本機進度');
+else restoreDevice();
 window.addEventListener('hashchange',route);
 window.addEventListener('online',sync);
 window.addEventListener('beforeunload',event=>{

@@ -64,15 +64,22 @@ body:has(#viewer:not([hidden])){display:flex;flex-direction:column;height:100dvh
 .grid{grid-template-columns:1fr;gap:12px}.card{min-height:0;padding:18px;gap:7px}.study{gap:14px}.study a:first-child{grid-column:1/-1}.study .detail{grid-column:1;grid-row:2}.calendar{grid-column:2;grid-row:2;padding:7px 10px}.foot{font-size:13px}
 }
 </style>
-<script src="progress.js?v=2" defer></script>
+<script src="progress.js?v=3" defer></script>
 <script src="config.js?v=3" defer></script>
 <script src="family.js?v=4" defer></script>
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 </head>
 <body>
 <header><div class="shell bar">
 <a class="brand" href="#home"><span>習</span>國一複習室</a>
-<div class="account"><p id="status" role="status">本機進度</p><button class="button" id="login">使用 Google 帳號登入</button><button class="button" id="importPaper" hidden>匯入本機作答</button><button class="button" id="sendReport" hidden>同步家長報表</button><button class="button" id="logout" hidden>登出</button></div>
+<div class="account">
+<p id="status" role="status">本機進度</p>
+<button class="button" id="login">使用 Google 帳號登入</button>
+<button class="button" id="remember" hidden>記住這台裝置</button>
+<button class="button" id="importPaper" hidden>匯入本機作答</button>
+<button class="button" id="sendReport" hidden>同步家長報表</button>
+<button class="button" id="logout" hidden>登出</button>
+</div>
 </div></header>
 <dialog id="importDialog" aria-labelledby="importTitle">
 <h2 id="importTitle">匯入本機作答</h2>
