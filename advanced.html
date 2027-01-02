@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三回進階模擬試卷｜國一複習室</title>
+<style>
+:root{font:16px/1.65 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#183a37;background:#f6f7f2;--green:#154b44;--rule:#d5e1d8;--muted:#506760}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,input:focus-visible,textarea:focus-visible,label:has(input:focus-visible){outline:3px solid #bd7d18;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1080px;margin:auto;padding-inline:24px}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+header .shell{display:flex;align-items:center;justify-content:space-between;min-height:58px}
+header a{font-weight:750;text-decoration:none}
+main{padding-block:32px 56px}
+h1{font-size:clamp(28px,4.5vw,43px);line-height:1.22;letter-spacing:-.035em}
+h2{font-size:clamp(20px,3vw,28px);line-height:1.4}
+h3{font-size:17px}
+nav.switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.switch a{display:inline-block;min-width:72px;text-align:center;font-weight:700;border:1px solid var(--rule);border-radius:8px;background:#fff;padding:7px 12px;text-decoration:none}
+.switch a[aria-current=page]{background:var(--green);border-color:var(--green);color:white}
+.switch a:not([aria-current]):hover,.jump a:hover{background:#e5efe6}
+.switch:first-of-type{margin-top:20px}
+.paper-head{margin-top:22px;padding:18px 21px;background:white;border:1px solid var(--rule);border-radius:14px}
+.paper-head p{color:var(--muted);margin-top:5px}
+.paper-head .instructions{margin-top:12px;font-size:14px}
+.layout{display:grid;grid-template-columns:216px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.navigator,.question,.stimulus{border:1px solid var(--rule);border-radius:12px;background:#fff}
+.navigator{position:sticky;top:14px;padding:15px}
+.navigator summary{cursor:pointer;font-weight:700}
+.navigator [role=status]{margin:7px 0 9px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:9px;accent-color:var(--green)}
+.jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:13px}
+.jump a{text-align:center;text-decoration:none;font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:3px;font-variant-numeric:tabular-nums}
+.jump a.done{background:#ddecdf;border-color:#8cb19c;font-weight:700}
+.section-name{font-size:17px;margin:17px 0 9px;color:var(--green)}
+.section-name:first-child{margin-top:0}
+.stimulus{background:#eaf2ec;padding:15px 17px;margin:9px 0}
+.stimulus h3{margin-bottom:5px}
+.stimulus p{white-space:pre-line}
+.table-wrap{margin-top:10px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:white}
+th,td{padding:7px 9px;border:1px solid #c8d9ce;text-align:left;min-width:64px}
+thead th{background:#dfece3}
+.question{margin-bottom:9px;padding:16px 17px;scroll-margin-top:12px}
+.question:target{border-color:#39836b}
+fieldset{border:0;padding:0;margin:0;min-inline-size:0}
+legend{padding:0;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+.q-number{display:inline-block;color:var(--green);margin-right:.35em;font-variant-numeric:tabular-nums}
+.options{display:grid;gap:6px;margin-top:10px}
+.option{display:flex;align-items:baseline;gap:9px;background:#fbfcfa;border:1px solid var(--rule);border-radius:8px;padding:7px 10px;cursor:pointer}
+.option:has(input:checked){background:#e8f4eb;border-color:#5b9a82}
+.option input{margin:0;accent-color:var(--green)}
+.option b{color:var(--green)}
+.response{display:block;width:min(100%,32em);margin-top:9px;padding:8px 10px;color:inherit;border:1px solid #93b2a4;border-radius:8px}
+textarea.response{width:100%;min-height:108px;resize:vertical}
+@media(max-width:700px){
+.shell{padding-inline:14px}
+main{padding-top:23px}
+.switch a{min-width:65px;padding:6px 10px}
+.paper-head,.question,.stimulus{padding:13px}
+.layout{display:block}
+.navigator{position:static;margin-bottom:14px}
+.jump{grid-template-columns:repeat(10,minmax(0,1fr))}
+.jump a{padding:4px 0}
+}
+</style>
+<script src="advanced-data.js" defer></script>
+<script src="advanced.js" defer></script>
+</head>
+<body>
+<header><div class="shell"><a href="index.html#home">← 國一複習室</a></div></header>
+<main class="shell">
+<h1>三回進階模擬試卷</h1>
+<nav class="switch" id="rounds" aria-label="選擇回次"></nav>
+<nav class="switch" id="subjects" aria-label="選擇科目"></nav>
+<section class="paper-head" aria-labelledby="paper-title">
+<h2 id="paper-title"></h2>
+<p id="scope"></p>
+<p class="instructions" id="instructions"></p>
+</section>
+<div class="layout">
+<aside class="navigator">
+<details open>
+<summary>跳到題號</summary>
+<p id="count" role="status"></p>
+<progress id="progress" aria-label="作答進度"></progress>
+<nav class="jump" id="jump" aria-label="試卷題號"></nav>
+</details>
+<p id="storage-error" role="status" hidden>這個瀏覽器無法儲存進度。關閉網頁前請先記下作答。</p>
+</aside>
+<div id="questions"></div>
+</div>
+<noscript><p>請開啟 JavaScript 以顯示試題和作答欄位。</p></noscript>
+</main>
+</body>
+</html>

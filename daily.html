@@ -120,7 +120,7 @@ if(online && window.top===window){
   return;
 }
 let releaseDate;
-if(online && location.protocol==='https:'){
+if(online && /^https?:$/.test(location.protocol)){
   // The date changes at 18:00 Taipei time. Keep any open paper on its original date.
   releaseDate = new Date(Date.now()-18*3600000).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
   const availableThrough = releaseDate < '2027-01-06' ? '2027-01-06' : releaseDate;
@@ -137,7 +137,13 @@ if(online && location.protocol==='https:'){
     await loadArchive('https://raw.githubusercontent.com/anone0711/grade7-review/main/daily-cloud.json').catch(()=>available);
   for(const set of archive){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(set.date) || set.date>availableThrough || knownDates.has(set.date) || set.questions?.length!==20)continue;
-    dailySets.push({...set,primary:dailySets[0].primary,dictionary:dailySets[0].dictionary});
+    const {legacyQuestions,...paper}=set;
+    const saved=progress.read('daily-zhuyin-'+paper.date);
+    if(legacyQuestions && saved && !saved.revision && (saved.submitted || Object.keys(saved.answers||{}).length)){
+      paper.questions=legacyQuestions;
+      delete paper.revision;
+    }
+    dailySets.push({...paper,primary:dailySets[0].primary,dictionary:dailySets[0].dictionary});
     knownDates.add(set.date);
   }
   dailySets.sort((a,b)=>b.date.localeCompare(a.date));
@@ -164,6 +170,7 @@ const wrongIds=()=>errors(data,state);
 const count=()=>Object.keys(current().answers).length;
 function save(){
   state.retry=retry;
+  if(data.revision)state.revision=data.revision;
   try{
     if(online)progress.write(key,state);
     else localStorage.setItem(key,JSON.stringify(state));

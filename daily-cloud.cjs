@@ -10,12 +10,13 @@ const archive = 'daily-cloud.json';
 const published = fs.existsSync(archive) ? JSON.parse(fs.readFileSync(archive, 'utf8')) : [];
 const today = process.argv[2] || new Date().toLocaleDateString('sv-SE', {timeZone:'Asia/Taipei'});
 assert.match(today, /^\d{4}-\d{2}-\d{2}$/);
-const dates = new Set(manual.concat(published).map(set => set.date));
+const todayTime = Date.parse(today);
+assert.ok(Number.isFinite(todayTime) && new Date(todayTime).toISOString().startsWith(today), '日期無效');
 const pool = new Map();
 const seen = new Set();
-const used = new Map();
 const word = t => t.left + t.char + t.right;
 const pairKey = pair => pair.map(word).sort().join('／');
+const familyKey = pair => [...new Set(pair.map(t => t.char))].sort().join('／');
 const questionKey = options => options.map(pairKey).sort().join('|');
 const same = (type, [a,b]) => type === '字音' ? a.p === b.p : a.char === b.char;
 const group = (type, pair) => type + (same(type, pair) ? '同' : '異');
@@ -50,7 +51,7 @@ for (let i=0; i<entries.length; i++) {
   const {term:a, source, relevant} = entries[i];
   for (const {term:b, source:otherSource, relevant:otherRelevant} of entries.slice(i+1)) {
     if (!relevant && !otherRelevant) continue;
-    if (a.char !== b.char && a.p !== b.p) continue;
+    if (a.char !== b.char && a.p.replace(/[ˊˇˋ˙]/g, '') !== b.p.replace(/[ˊˇˋ˙]/g, '')) continue;
     if (word(a).includes(word(b)) || word(b).includes(word(a))) continue;
     const pair = [a,b];
     const types = a.p === b.p ? ['字形','字音'] : ['字音'];
@@ -61,14 +62,12 @@ for (let i=0; i<entries.length; i++) {
   }
 }
 
+const history = [];
 function record(set) {
-  for (const q of set.questions) {
-    seen.add(questionKey(q.options));
-    const id = q.type + pairKey(q.options[q.answer]);
-    used.set(id, set.date);
-  }
+  for (const q of set.questions) seen.add(questionKey(q.options));
+  history.push(set);
 }
-for (const set of manual.concat(published).sort((a,b) => a.date.localeCompare(b.date))) record(set);
+for (const set of [...manual].sort((a,b) => a.date.localeCompare(b.date))) record(set);
 
 const prompts = {
   字音同:'下列哪一組「　」中的兩字，聲母、韻母和聲調都相同？',
@@ -80,37 +79,66 @@ function makeDay(date) {
   const source = manual.find(s => s.date <= date);
   const questions = [];
   const assigned = new Set();
-  const characters = new Set();
+  const familyUse = new Map();
+  const wordUse = new Map();
+  const answerChars = new Set();
+  const recent = new Map();
   const rank = key => createHash('sha256').update(date + key).digest('hex');
+  const add = (map, key, weight = 1) => map.set(key, (map.get(key) || 0) + weight);
+  for (const [i, set] of history.slice(-4).entries()) {
+    const weight = 2 ** i;
+    for (const pair of set.questions.flatMap(q => q.options)) {
+      add(recent, pairKey(pair), weight);
+      add(recent, '字組:' + familyKey(pair), weight / 4);
+    }
+  }
+  const ordered = label => [...pool.get(label).values()].map(item => {
+    const id = pairKey(item.pair);
+    const family = familyKey(item.pair);
+    return {...item, id, family, rank:rank(label + id)};
+  }).sort((a,b) => a.rank.localeCompare(b.rank));
+  const penalty = item => (recent.get(item.id) || 0) * 8 +
+    (recent.get('字組:' + item.family) || 0) * 2 + (familyUse.get(item.family) || 0) * 32 +
+    item.pair.reduce((total, term) => total + (wordUse.get(word(term)) || 0) * 48, 0);
+  function pick(items, eligible) {
+    let best;
+    let cost = Infinity;
+    for (const item of items) {
+      if (assigned.has(item.id) || !eligible(item)) continue;
+      const next = penalty(item);
+      if (next < cost) {
+        best = item;
+        cost = next;
+      }
+    }
+    assert.ok(best, '缺少可用的選項 ' + date);
+    return best;
+  }
   for (const type of ['字音','字形']) {
     for (const match of [true,false]) {
       const key = type + (match ? '同' : '異');
       const opposite = type + (match ? '異' : '同');
-      const ordered = label => [...pool.get(label).values()].map(item => {
-        const id = pairKey(item.pair);
-        return {...item, id, last:used.get(type + id) || '', rank:rank(label + id)};
-      }).sort((a,b) => a.last.localeCompare(b.last) || a.rank.localeCompare(b.rank));
       const correct = ordered(key);
-      const other = ordered(opposite).reverse();
+      const other = ordered(opposite);
       for (let i=0; i<5; i++) {
-        const choice = correct.find(item => !assigned.has(item.id) &&
-          item.pair.every(t => !characters.has(t.char)) && !item.last) ||
-          correct.find(item => !assigned.has(item.id) && item.pair.every(t => !characters.has(t.char)));
-        assert.ok(choice, '題庫不足');
-        choice.pair.forEach(t => characters.add(t.char));
-        const distractors = other.filter(item => !assigned.has(item.id) &&
-          item.pair.every(t => !choice.pair.some(answerTerm => answerTerm.char === t.char)));
-        let options;
-        for (let start=0; start+2<distractors.length; start++) {
-          const candidates = [choice, ...distractors.slice(start,start+3)];
-          const pairs = candidates.map(item => item.pair);
-          if (!seen.has(questionKey(pairs))) {
-            options = pairs;
-            break;
+        const choice = pick(correct, item => item.pair.every(t => !answerChars.has(t.char)));
+        choice.pair.forEach(t => answerChars.add(t.char));
+        const options = [];
+        const characters = new Set();
+        const include = item => {
+          options.push(item.pair);
+          assigned.add(item.id);
+          add(familyUse, item.family);
+          for (const term of item.pair) {
+            add(wordUse, word(term));
+            characters.add(term.char);
           }
+        };
+        include(choice);
+        while (options.length < 4) {
+          include(pick(other, item => item.pair.every(t => !characters.has(t.char)) &&
+            (options.length < 3 || !seen.has(questionKey([...options, item.pair])))));
         }
-        assert.ok(options, '缺少新題組');
-        options.forEach(pair => assigned.add(pairKey(pair)));
         const answer = (questions.length + Number(date.slice(-2))) % 4;
         options.splice(answer, 0, options.shift());
         assert.equal(options.filter(pair => same(type, pair) === match).length, 1);
@@ -126,19 +154,23 @@ function makeDay(date) {
     rank(questionKey(a.options)).localeCompare(rank(questionKey(b.options))));
   assert.equal(questions.length, 20);
   assert.equal(assigned.size, 80);
-  return {date, questions, description:source.description, exam:source.exam};
+  return {date, questions, description:source.description, exam:source.exam, revision:2};
 }
 
 // Generate ahead of the release time so that the 18:00 page is independent of queue delays.
 const first = Date.parse('2026-12-31');
-const end = Date.parse(today) + 7 * 86400000;
+const previous = new Map(published.map(set => [set.date, set]));
+const end = Math.max(todayTime + 7 * 86400000, ...published.map(set => Date.parse(set.date)));
+published.length = 0;
 for (let at = first; at <= end; at += 86400000) {
   const date = new Date(at).toISOString().slice(0,10);
-  if (dates.has(date)) continue;
-  const set = makeDay(date);
+  if (manual.some(set => set.date === date)) continue;
+  const old = previous.get(date);
+  const set = old?.revision === 2 ? old : makeDay(date);
+  if (old && !old.revision) set.legacyQuestions = old.questions;
   record(set);
   published.push(set);
-  console.log(date, set.questions.length);
+  if (old !== set) console.log(date, set.questions.length);
 }
 const signatures = new Set(manual.flatMap(set => set.questions.map(q => questionKey(q.options))));
 for (const set of published) {
@@ -158,4 +190,9 @@ for (const set of published) {
   }
 }
 console.log('驗證完成', published.length, '天', published.length * 80, '組選項');
-fs.writeFileSync(archive, JSON.stringify(published) + '\n');
+const output = JSON.stringify(published) + '\n';
+if (!fs.existsSync(archive) || fs.readFileSync(archive, 'utf8') !== output) {
+  const temp = archive + '.' + process.pid + '.tmp';
+  fs.writeFileSync(temp, output);
+  fs.renameSync(temp, archive);
+}
