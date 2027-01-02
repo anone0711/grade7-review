@@ -14,8 +14,19 @@ const progress = (() => {
   let profile = 'guest';
   let records = {};
   let onSave = () => {};
+  function normalizeDailyRecords(saved) {
+    const normalized = {...saved};
+    for (const id of Object.keys(normalized)) {
+      const item = normalized[id];
+      if (!/^daily-zhuyin-\d{4}-\d{2}-\d{2}$/.test(id) || item?.value?.revision !== 2) continue;
+      const revisedId = 'daily-zhuyin-v2-' + id.slice(-10);
+      if (!normalized[revisedId] || item.changed > normalized[revisedId].changed) normalized[revisedId] = item;
+      delete normalized[id];
+    }
+    return normalized;
+  }
   function load(id) {
-    try { return JSON.parse(localStorage.getItem(prefix + id) || '{}') || {}; }
+    try { return normalizeDailyRecords(JSON.parse(localStorage.getItem(prefix + id) || '{}')); }
     catch { return {}; }
   }
   function select(id) {
@@ -36,7 +47,7 @@ const progress = (() => {
       if (profile === 'guest') return [];
       const papers = [];
       for (const [id, item] of Object.entries(load('guest'))) {
-        if (!/^daily-zhuyin-\d{4}-\d{2}-\d{2}$/.test(id)) continue;
+        if (!/^daily-zhuyin-(?:v2-)?\d{4}-\d{2}-\d{2}$/.test(id)) continue;
         const day = item?.value;
         const saved = records[id]?.value;
         if (!day?.answers || !Number.isInteger(day.current) || saved?.submitted) continue;
@@ -60,7 +71,7 @@ const progress = (() => {
       return stored;
     },
     merge(other) {
-      for (const [id, item] of Object.entries(other || {})) {
+      for (const [id, item] of Object.entries(normalizeDailyRecords(other))) {
         if (item && Number.isSafeInteger(item.changed) && item.value &&
             item.changed > (records[id]?.changed || 0)) {
           records[id] = structuredClone(item);
