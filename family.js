@@ -29,17 +29,19 @@ function makeReport() {
     addMistakes(colors.mistakes);
   }
   lines.push('','每日字音字形');
-  const days = Object.keys(records).filter(id=>/^daily-zhuyin-\d{4}-\d{2}-\d{2}$/.test(id)).sort().reverse();
+  const days = Object.keys(records).filter(id=>/^daily-zhuyin-(?:v2-)?\d{4}-\d{2}-\d{2}$/.test(id))
+    .sort((a,b)=>b.slice(-10).localeCompare(a.slice(-10)) || b.localeCompare(a));
   if(!days.length)lines.push('尚未開始');
   for(const id of days){
     const day=records[id].value;
     const date=id.slice(-10);
+    const label=date+(day.revision === 2 ? '（新版）' : records['daily-zhuyin-v2-'+date] ? '（原卷）' : '');
     if(!day.submitted){
-      lines.push(date+'　已答 '+countAnswers(day.answers)+' / 20 題');
+      lines.push(label+'　已答 '+countAnswers(day.answers)+' / 20 題');
       continue;
     }
     const wrong=day.wrong||[];
-    lines.push(date+'　'+day.score+' 分　錯題 '+wrong.length+' 題');
+    lines.push(label+'　'+day.score+' 分　錯題 '+wrong.length+' 題');
     addMistakes(day.mistakes || wrong.map(n=>'第 '+(n+1)+' 題'));
     if(day.retry){
       const retry=day.retry;

@@ -89,6 +89,7 @@ body{background:white;color:black}main{padding:0}header button,.layout,details,.
 <header><div><div class="date" id="date"></div><h1>每日字音字形</h1></div><button class="secondary" id="print">列印試題</button></header>
 <div class="archive" id="archive" hidden>
 <select id="dates" aria-label="選擇練習日期"></select>
+<button class="secondary" id="editionButton" hidden></button>
 <button class="secondary" id="historyButton" aria-expanded="false">歷日紀錄</button>
 </div>
 <section id="history" hidden></section>
@@ -108,15 +109,23 @@ body{background:white;color:black}main{padding:0}header button,.layout,details,.
 <details><summary>選題依據及教材範圍</summary><p id="method"></p><p id="references"></p></details>
 <div id="paper"></div>
 </main>
-<script src="progress.js"></script>
+<script src="progress.js?v=4"></script>
 <script src="daily-data.js"></script>
 <script>
 async function openPractice(){
 const $=id=>document.getElementById(id);
 const letters='ABCD';
 const online=typeof progress!=='undefined';
+const params=new URLSearchParams(location.search);
+const requested=params.get('date');
+const original=params.get('edition')==='original';
+const keyFor=set=>'daily-zhuyin-'+(set.revision===2?'v2-':'')+set.date;
+const viewId=set=>set.date+(set.original?'/original':'');
+const editionName=set=>set.original?'原卷':set.revision===2?'新版':'';
+const dateLabel=set=>set.date+(editionName(set)?' · '+editionName(set):'');
 if(online && window.top===window){
-  location.replace('index.html#daily');
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(requested)?'/'+requested+(original?'/original':''):'';
+  location.replace('index.html#daily'+date);
   return;
 }
 let releaseDate;
@@ -138,26 +147,26 @@ if(online && /^https?:$/.test(location.protocol)){
   for(const set of archive){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(set.date) || set.date>availableThrough || knownDates.has(set.date) || set.questions?.length!==20)continue;
     const {legacyQuestions,...paper}=set;
-    const saved=progress.read('daily-zhuyin-'+paper.date);
-    if(legacyQuestions && saved && !saved.revision && (saved.submitted || Object.keys(saved.answers||{}).length)){
-      paper.questions=legacyQuestions;
-      delete paper.revision;
+    const sources={primary:dailySets[0].primary,dictionary:dailySets[0].dictionary};
+    dailySets.push({...paper,...sources});
+    const saved=progress.read(keyFor({date:paper.date}));
+    if(legacyQuestions?.length===20 && saved && (saved.submitted || Object.keys(saved.answers||{}).length)){
+      dailySets.push({...paper,...sources,questions:legacyQuestions,revision:undefined,original:true});
     }
-    dailySets.push({...paper,primary:dailySets[0].primary,dictionary:dailySets[0].dictionary});
     knownDates.add(set.date);
   }
   dailySets.sort((a,b)=>b.date.localeCompare(a.date));
 }
-const requested=new URLSearchParams(window.location?.search||'').get('date');
 const defaultSet=dailySets.find(set=>!releaseDate || set.date<=releaseDate)||dailySets[0];
-const data=dailySets.find(set=>set.date===requested)||defaultSet;
+const data=dailySets.find(set=>set.date===requested && Boolean(set.original)===original)||
+  dailySets.find(set=>set.date===requested)||defaultSet;
+const alternate=dailySets.find(set=>set.date===data.date && set!==data);
 const questions=data.questions;
-const keyFor=date=>'daily-zhuyin-'+date;
-const key=keyFor(data.date);
+const key=keyFor(data);
 const blank=()=>({answers:{},current:0,submitted:false});
 function readRecord(set){
   try{
-    const saved=online?progress.read(keyFor(set.date)):JSON.parse(localStorage.getItem(keyFor(set.date)));
+    const saved=online?progress.read(keyFor(set)):JSON.parse(localStorage.getItem(keyFor(set)));
     if(saved?.answers && Number.isInteger(saved.current) && set.questions[saved.current])return saved;
   }catch{}
   return blank();
@@ -191,19 +200,24 @@ function historyLabel(set){
 }
 function renderHistory(){
   if(!online)return;
-  $('dates').innerHTML=dailySets.map(set=>'<option value="'+set.date+'" '+(set===data?'selected':'')+'>'+set.date+' · '+historyLabel(set)+'</option>').join('');
-  if(!$('history').hidden)$('history').innerHTML=dailySets.map(set=>'<button class="secondary" data-date="'+set.date+'"><span>'+set.date+'</span><span>'+historyLabel(set)+'</span></button>').join('');
+  $('dates').innerHTML=dailySets.map(set=>'<option value="'+viewId(set)+'" '+(set===data?'selected':'')+'>'+dateLabel(set)+' · '+historyLabel(set)+'</option>').join('');
+  if(!$('history').hidden)$('history').innerHTML=dailySets.map(set=>'<button class="secondary" data-date="'+viewId(set)+'"><span>'+dateLabel(set)+'</span><span>'+historyLabel(set)+'</span></button>').join('');
 }
-function openDate(date){
-  if(!dailySets.some(set=>set.date===date))return;
-  if(date===data.date){
+function openDate(id){
+  if(!dailySets.some(set=>viewId(set)===id))return;
+  if(id===viewId(data)){
     $('history').hidden=true;
     $('historyButton').setAttribute('aria-expanded','false');
-  }else window.top.location.hash='daily/'+date;
+  }else window.top.location.hash='daily/'+id;
 }
-$('date').textContent=data.date;
+$('date').textContent=dateLabel(data);
 $('archive').hidden=!online;
 $('dates').onchange=event=>openDate(event.target.value);
+if(alternate){
+  $('editionButton').hidden=false;
+  $('editionButton').textContent=data.original?'練習新版題目':'查看原卷紀錄';
+  $('editionButton').onclick=()=>openDate(viewId(alternate));
+}
 $('historyButton').onclick=()=>{
   $('history').hidden=!$('history').hidden;
   $('historyButton').setAttribute('aria-expanded',String(!$('history').hidden));

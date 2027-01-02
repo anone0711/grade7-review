@@ -68,8 +68,8 @@ function board() {
   el('ageCount').textContent = '已熟悉 ' + known + ' 個詞語';
   el('colorCount').textContent = colors?.submitted ? colors.score + ' 分 · 查看訂正' : '已答 ' + answered + ' / 50 題';
   el('colorLink').href = colors?.submitted ? '#colors-review' : '#colors';
-  const dates = Object.keys(progress.snapshot()).filter(id=>id.startsWith('daily-zhuyin-'));
-  const completed = dates.filter(id=>progress.read(id)?.submitted).length;
+  const dates = Object.entries(progress.snapshot()).filter(([id,item])=>id.startsWith('daily-zhuyin-') && item.value?.submitted);
+  const completed = new Set(dates.map(([id])=>id.slice(-10))).size;
   el('dailyCount').textContent = completed ? '已交卷 '+completed+' 天 · 查看紀錄 ↗' : '開始練習 ↗';
   const examDate = study?.settings?.exam || '2026-12-31';
   el('examDate').textContent = examDate.slice(5).replace('-', '/');
@@ -78,12 +78,12 @@ function board() {
 function route() {
   const route = location.hash.slice(1);
   const pages = new Map([
-    ['daily','daily.html'], ['family','family.html?v=5'],
+    ['daily','daily.html?v=2'], ['family','family.html?v=5'],
     ['study','study.html#home'], ['plan','study.html#plan'],
     ['age','age.html'], ['colors','colors.html#colors'], ['colors-review','colors.html#colors-review']
   ]);
-  const day = /^daily\/(\d{4}-\d{2}-\d{2})$/.exec(route);
-  const src = day ? 'daily.html?date='+day[1] : pages.get(route);
+  const day = /^daily\/(\d{4}-\d{2}-\d{2})(\/original)?$/.exec(route);
+  const src = day ? 'daily.html?v=2&date='+day[1]+(day[2]?'&edition=original':'') : pages.get(route);
   el('home').hidden = Boolean(src);
   frame.hidden = !src;
   login.hidden = Boolean(session?.token);
@@ -197,7 +197,8 @@ async function sync() {
     let message = '已同步';
     if (shared?.file) {
       if (session.family) {
-        const lastDay = Object.keys(progress.snapshot()).filter(id=>id.startsWith('daily-zhuyin-')).sort().pop();
+        const lastDay = Object.keys(progress.snapshot()).filter(id=>id.startsWith('daily-zhuyin-'))
+          .sort((a,b)=>a.slice(-10).localeCompare(b.slice(-10)) || a.localeCompare(b)).pop();
         const day = lastDay && progress.read(lastDay);
         message = '家長報表已更新 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
         if (day) {
@@ -257,7 +258,8 @@ el('importPaper').onclick = () => {
   for (const paper of progress.guestPapers()) {
     const button = document.createElement('button');
     button.className = 'button';
-    button.textContent = paper.date+' · '+(paper.day.submitted ? '已交卷 '+paper.day.score+' 分' : '已答 '+paper.answered+' / 20 題');
+    const title = paper.date+(paper.day.revision === 2 ? '（新版）' : '（原卷）');
+    button.textContent = title+' · '+(paper.day.submitted ? '已交卷 '+paper.day.score+' 分' : '已答 '+paper.answered+' / 20 題');
     button.onclick = () => {
       const current = progress.guestPapers().find(item=>item.id===paper.id);
       if (!session?.token || !current || JSON.stringify(current.day)!==JSON.stringify(paper.day)) {
@@ -265,8 +267,8 @@ el('importPaper').onclick = () => {
         status('本機紀錄已變更，請重新選取日期。');
         return;
       }
-      const warning = current.replacing ? '這會取代此帳號當天尚未交卷的作答。' : '';
-      if (!confirm('確認 '+paper.date+' 的作答屬於 '+session.email+'？'+warning+'匯入後會同步至此帳號及已分享的家長報表。')) return;
+      const warning = current.replacing ? '這會取代此帳號同一份試卷尚未交卷的作答。' : '';
+      if (!confirm('確認 '+title+' 的作答屬於 '+session.email+'？'+warning+'匯入後會同步至此帳號及已分享的家長報表。')) return;
       el('importDialog').close();
       progress.write(paper.id,paper.day);
       if (activeRoute.startsWith('daily.html') || activeRoute.startsWith('family.html')) frame.src = activeRoute;
