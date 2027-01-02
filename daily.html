@@ -119,31 +119,32 @@ if(online && window.top===window){
   location.replace('index.html#daily');
   return;
 }
+let releaseDate;
 if(online && location.protocol==='https:'){
   // The date changes at 18:00 Taipei time. Keep any open paper on its original date.
-  const releaseDate = new Date(Date.now()-18*3600000).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+  releaseDate = new Date(Date.now()-18*3600000).toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
+  const availableThrough = releaseDate < '2027-01-06' ? '2027-01-06' : releaseDate;
   const knownDates = new Set(dailySets.map(set=>set.date));
-  if(!knownDates.has(releaseDate)){
-    const loadArchive = async url=>{
-      const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)});
-      if(!response.ok)throw Error('archive');
-      const sets=await response.json();
-      if(!Array.isArray(sets))throw Error('archive');
-      return sets;
-    };
-    const available=await loadArchive('daily-cloud.json').catch(()=>[]);
-    const archive=available.some(set=>set.date===releaseDate) ? available :
-      await loadArchive('https://raw.githubusercontent.com/anone0711/grade7-review/main/daily-cloud.json').catch(()=>available);
-    for(const set of archive){
-      if(set.date>releaseDate || knownDates.has(set.date) || set.questions?.length!==20)continue;
-      dailySets.push({...set,primary:dailySets[0].primary,dictionary:dailySets[0].dictionary});
-      knownDates.add(set.date);
-    }
-    dailySets.sort((a,b)=>b.date.localeCompare(a.date));
+  const loadArchive = async url=>{
+    const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)});
+    if(!response.ok)throw Error('archive');
+    const sets=await response.json();
+    if(!Array.isArray(sets))throw Error('archive');
+    return sets;
+  };
+  const available=await loadArchive('daily-cloud.json').catch(()=>[]);
+  const archive=knownDates.has(releaseDate) || available.some(set=>set.date===releaseDate) ? available :
+    await loadArchive('https://raw.githubusercontent.com/anone0711/grade7-review/main/daily-cloud.json').catch(()=>available);
+  for(const set of archive){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(set.date) || set.date>availableThrough || knownDates.has(set.date) || set.questions?.length!==20)continue;
+    dailySets.push({...set,primary:dailySets[0].primary,dictionary:dailySets[0].dictionary});
+    knownDates.add(set.date);
   }
+  dailySets.sort((a,b)=>b.date.localeCompare(a.date));
 }
 const requested=new URLSearchParams(window.location?.search||'').get('date');
-const data=dailySets.find(set=>set.date===requested)||dailySets[0];
+const defaultSet=dailySets.find(set=>!releaseDate || set.date<=releaseDate)||dailySets[0];
+const data=dailySets.find(set=>set.date===requested)||defaultSet;
 const questions=data.questions;
 const keyFor=date=>'daily-zhuyin-'+date;
 const key=keyFor(data.date);
@@ -177,7 +178,9 @@ function historyLabel(set){
     const summary=(20-wrong.length)*5+' 分 · 錯題 '+wrong.length+' 題';
     return summary+(record.retry&&!record.retry.submitted?' · 重練中':'');
   }
-  return '已答 '+Object.keys(record.answers).length+' / 20 題';
+  const answered=Object.keys(record.answers).length;
+  if(!answered && releaseDate && set.date>releaseDate)return '可提前練習 · 20 題';
+  return '已答 '+answered+' / 20 題';
 }
 function renderHistory(){
   if(!online)return;
