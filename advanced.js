@@ -8,19 +8,26 @@ const subject = Object.hasOwn(advancedPapers, requestedSubject) ? requestedSubje
 const catalog = advancedPapers[subject];
 const paper = catalog.papers[round - 1];
 const key = 'grade7-mock-v2:' + round + ':' + subject;
+const civicsKey = key + ':civics-2';
+const isRevisedCivics = n => subject === 'social' && n <= paper.sections[0].last;
 const get = id => document.getElementById(id);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
 const responses = {};
-try {
-  const saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
-  for (const q of paper.questions) {
-    if (q.options ? /^[A-D]$/.test(saved[q.n]) : typeof saved[q.n] === 'string') {
-      responses[q.n] = saved[q.n];
-    }
+function loadResponses(storageKey) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
+  } catch {
+    get('storage-error').hidden = false;
   }
-} catch {
-  get('storage-error').hidden = false;
+  return {};
+}
+const originalResponses = loadResponses(key);
+const civicsResponses = subject === 'social' ? loadResponses(civicsKey) : {};
+for (const q of paper.questions) {
+  const answer = (isRevisedCivics(q.n) ? civicsResponses : originalResponses)[q.n];
+  if (q.options ? /^[A-D]$/.test(answer) : typeof answer === 'string') responses[q.n] = answer;
 }
 
 function switchLink(label, toRound, toSubject) {
@@ -82,6 +89,9 @@ get('paper-title').textContent = rounds[round - 1]+' · '+catalog.name+'｜'+pap
 get('scope').textContent = catalog.scope;
 get('instructions').textContent = paper.questions.length+' 題｜100 分。'+
   (subject === 'math' ? '計算題請寫出過程。' : '每題選一個最佳答案。')+'作答存於此瀏覽器，可用答案 PDF 核對。';
+if (paper.questions.some(q => isRevisedCivics(q.n) && originalResponses[q.n] && !civicsResponses[q.n])) {
+  get('instructions').textContent += '公民題組已更新，請重新作答。';
+}
 get('jump').innerHTML = paper.questions.map(q => '<a href="#q-'+q.n+'">'+q.n+'</a>').join('');
 get('questions').innerHTML = paper.questions.map(q => {
   const section = paper.sections.find(item => item.first === q.n);
@@ -96,7 +106,11 @@ get('questions').addEventListener('input', event => {
   responses[question] = event.target.value;
   updateProgress();
   try {
-    localStorage.setItem(key, JSON.stringify(responses));
+    // Revised civics responses have a separate key so old choices cannot attach to new questions.
+    const storageKey = isRevisedCivics(Number(question)) ? civicsKey : key;
+    const saved = loadResponses(storageKey);
+    saved[question] = event.target.value;
+    localStorage.setItem(storageKey, JSON.stringify(saved));
   } catch {
     get('storage-error').hidden = false;
   }
